@@ -1,6 +1,6 @@
-# [Project name]
+# FastBilling
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+The public marketing website for FastBilling, a fast invoicing/billing product for small businesses and freelancers — home, features, pricing, about, contact, book-a-demo, download, FAQ, privacy, and terms pages, with working contact/demo-request forms backed by the database.
 
 ## Run & Operate
 
@@ -22,15 +22,19 @@ _Replace the heading above with the project's name, and this line with one sente
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/fastbilling` — the marketing site (React + Vite), served at `/`
+- `lib/api-spec/openapi.yaml` — API contract (contact/demo-request endpoints)
+- `lib/db/src/schema/contactMessages.ts`, `lib/db/src/schema/demoRequests.ts` — lead capture tables
+- `artifacts/api-server/src/routes/leads.ts` — contact/demo-request route handlers
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- The request specified Next.js, but this workspace's supported artifact types are React + Vite (no Next.js scaffold available), so the site was built with React + Vite + Tailwind + shadcn/ui + Framer Motion instead — same visual/feature outcome, different framework.
+- Contact and Book a Demo forms submit real data to the database via `/api/contact-messages` and `/api/demo-requests` rather than being non-functional placeholders.
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+A marketing/brand website for FastBilling with pages: Home, Features, Pricing, About, Contact, Book a Demo, Download, FAQ, Privacy Policy, and Terms. Contact and demo-request forms persist submissions to the database.
 
 ## User preferences
 

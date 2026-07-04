@@ -1,0 +1,266 @@
+Build the official FastBilling website as a completely separate project.
+
+Technology Stack
+
+- Next.js 15 (App Router)
+- TypeScript
+- Tailwind CSS
+- shadcn/ui
+- Framer Motion
+- React Hook Form
+- Zod
+- Lucide Icons
+
+The website must be production-ready, SEO-friendly, fast, and fully responsive.
+
+Do not reuse the Admin Panel application.
+
+Do not modify the Mobile App.
+
+Do not modify the Backend APIs.
+
+This website is the public marketing website for FastBilling.
+
+------------------------------------------------------------
+
+Project Structure
+
+Create a scalable folder structure.
+
+Example:
+
+app/
+components/
+features/
+hooks/
+lib/
+public/
+styles/
+types/
+
+Use reusable components throughout.
+
+------------------------------------------------------------
+
+Create the following pages:
+
+/
+
+Home
+
+/features
+
+Features
+
+/pricing
+
+Pricing
+
+/about
+
+About
+
+/contact
+
+Contact
+
+/book-demo
+
+Book a Demo
+
+/download
+
+Download App
+
+/faq
+
+Frequently Asked Questions
+
+/privacy-policy
+
+Privacy Policy
+
+/terms
+
+Terms & Conditions
+
+------------------------------------------------------------
+
+Global Layout
+
+Sticky Navigation Bar
+
+Logo
+
+Menu
+
+Features
+
+Pricing
+
+About
+
+Contact
+
+Book Demo
+
+Download App
+
+Login button (placeholder only)
+
+Theme Toggle
+
+Responsive Mobile Menu
+
+Footer
+
+Quick Links
+
+Products
+
+Company
+
+Legal
+
+Social Links
+
+Copyright
+
+------------------------------------------------------------
+
+Home Page Sections
+
+Hero
+
+Problem Statement
+
+Why FastBilling
+
+Key Features
+
+How It Works
+
+Industries We Serve
+
+Benefits
+
+Screenshots Section (placeholder)
+
+Pricing Preview
+
+Testimonials (placeholder)
+
+FAQ Preview
+
+Call To Action
+
+Footer
+
+------------------------------------------------------------
+
+Design
+
+Modern SaaS product website.
+
+Premium quality.
+
+Minimal.
+
+Professional.
+
+Large spacing.
+
+Beautiful typography.
+
+Soft shadows.
+
+Subtle animations.
+
+Use Framer Motion where appropriate.
+
+------------------------------------------------------------
+
+SEO
+
+Metadata
+
+Open Graph
+
+Twitter Cards
+
+Robots.txt
+
+Sitemap
+
+Canonical URLs
+
+Structured Data (Schema.org)
+
+------------------------------------------------------------
+
+Performance
+
+Lazy Loading
+
+Optimized Images
+
+Code Splitting
+
+Static Rendering where possible
+
+------------------------------------------------------------
+
+Accessibility
+
+Keyboard Navigation
+
+ARIA labels
+
+Semantic HTML
+
+Color Contrast
+
+------------------------------------------------------------
+
+Coding Standards
+
+Clean Architecture
+
+Reusable Components
+
+Strict TypeScript
+
+No placeholder business logic.
+
+No duplicate components.
+
+------------------------------------------------------------
+
+Acceptance Criteria
+
+Fully responsive.
+
+Lighthouse friendly.
+
+SEO optimized.
+
+Production ready.
+
+No console errors.
+
+No React warnings.
+
+No TypeScript errors.
+
+------------------------------------------------------------
+
+At the end provide:
+
+1. Project Structure
+2. Pages Created
+3. Components Created
+4. SEO Features Implemented
+5. Performance Optimizations
+6. Accessibility Improvements
+7. Manual Testing Steps
+8. Recommendations for Phase 2

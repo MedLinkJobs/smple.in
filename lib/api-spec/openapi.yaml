@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: leads
+    description: Marketing site lead capture (contact + demo requests)
 paths:
   /healthz:
     get:
@@ -24,6 +26,46 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /contact-messages:
+    post:
+      operationId: createContactMessage
+      tags: [leads]
+      summary: Submit a contact form message
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ContactMessageInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContactMessage"
+        "400":
+          description: Invalid input
+  /demo-requests:
+    post:
+      operationId: createDemoRequest
+      tags: [leads]
+      summary: Submit a book-a-demo request
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DemoRequestInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DemoRequest"
+        "400":
+          description: Invalid input
 components:
   schemas:
     HealthStatus:
@@ -33,4 +75,45 @@ components:
           type: string
       required:
         - status
-
+    ContactMessage:
+      type: object
+      required: [id, name, email, subject, message, createdAt]
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        email: { type: string }
+        company: { type: ["string", "null"] }
+        subject: { type: string }
+        message: { type: string }
+        createdAt: { type: string, format: date-time }
+    ContactMessageInput:
+      type: object
+      required: [name, email, subject, message]
+      properties:
+        name: { type: string, minLength: 1 }
+        email: { type: string, format: email }
+        company: { type: string }
+        subject: { type: string, minLength: 1 }
+        message: { type: string, minLength: 1 }
+    DemoRequest:
+      type: object
+      required: [id, name, email, companyName, teamSize, createdAt]
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        email: { type: string }
+        companyName: { type: string }
+        teamSize: { type: string }
+        phone: { type: ["string", "null"] }
+        notes: { type: ["string", "null"] }
+        createdAt: { type: string, format: date-time }
+    DemoRequestInput:
+      type: object
+      required: [name, email, companyName, teamSize]
+      properties:
+        name: { type: string, minLength: 1 }
+        email: { type: string, format: email }
+        companyName: { type: string, minLength: 1 }
+        teamSize: { type: string, minLength: 1 }
+        phone: { type: string }
+        notes: { type: string }
