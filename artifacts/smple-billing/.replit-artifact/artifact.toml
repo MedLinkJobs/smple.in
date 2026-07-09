@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/smple-billing/"
+title = "Smple Billing Website"
+version = "1.0.0"
+id = "artifacts/smple-billing"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/smple-billing/" ]
+localPort = 22536
+
+[services.development]
+run = "pnpm --filter @workspace/smple-billing run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/smple-billing", "run", "build" ]
+publicDir = "artifacts/smple-billing/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22536"
+BASE_PATH = "/smple-billing/"

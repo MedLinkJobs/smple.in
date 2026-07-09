@@ -1,0 +1,154 @@
+Create a new website project called 'smple-billing-website'.
+This is a marketing website for "Smple Billing" - an Android 
+POS billing application for Indian small and medium businesses.
+
+# TECH STACK
+  - Plain HTML, CSS, JavaScript only
+  - No React, no framework, no build tools required
+  - One HTML file per page
+  - One shared CSS file: styles.css
+  - One shared JS file: main.js
+  - Google Fonts: Inter (primary), Noto Sans Devanagari (Hindi text)
+  - Deploy-ready for Vercel (static export)
+
+# FILE STRUCTURE
+  /
+  ├── index.html          (Home)
+  ├── pricing.html
+  ├── food-business.html
+  ├── fashion.html
+  ├── retail.html
+  ├── services.html
+  ├── wholesale.html
+  ├── about.html
+  ├── contact.html
+  ├── styles.css
+  ├── main.js
+  └── assets/
+      └── logo.svg        (placeholder - will be replaced)
+
+# DESIGN SYSTEM - apply these consistently across all pages
+
+Colors:
+  --brand-dark: #1B2B6B      (deep navy - primary brand)
+  --brand-blue: #3B5BDB      (medium blue - primary accent)
+  --brand-light: #4DABF7     (sky blue - secondary accent, 
+                               matches logo dot)
+  --brand-gradient: linear-gradient(135deg, #1B2B6B, #3B5BDB)
+  --text-primary: #0F172A    (near black)
+  --text-secondary: #475569  (slate gray)
+  --text-muted: #94A3B8      (light gray)
+  --bg-white: #FFFFFF
+  --bg-light: #F8FAFF        (very light blue-white)
+  --bg-dark: #0F172A         (footer background)
+  --success: #10B981
+  --border: #E2E8F0
+
+Typography:
+  Font: Inter for all English text
+  Font: Noto Sans Devanagari for Hindi text
+  --text-xs: 12px
+  --text-sm: 14px
+  --text-base: 16px
+  --text-lg: 18px
+  --text-xl: 20px
+  --text-2xl: 24px
+  --text-3xl: 30px
+  --text-4xl: 36px
+  --text-5xl: 48px
+  --text-6xl: 60px
+  Font weights: 400 (regular), 500 (medium), 600 (semibold), 
+                700 (bold)
+
+Spacing: 4px base unit (8, 12, 16, 20, 24, 32, 40, 48, 64, 
+         80, 96, 128px)
+Border radius: 8px (small), 12px (medium), 16px (large), 
+               24px (pill), 9999px (full)
+Shadows:
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08)
+  --shadow-md: 0 4px 16px rgba(27,43,107,0.10)
+  --shadow-lg: 0 8px 32px rgba(27,43,107,0.15)
+  --shadow-xl: 0 16px 48px rgba(27,43,107,0.20)
+
+# SHARED NAVIGATION (include in every page)
+
+Top navigation bar:
+  Height: 72px
+  Background: white, bottom border 1px solid --border
+  Sticky (position: fixed, top: 0, z-index: 100)
+  
+  LEFT: Smple Billing logo (text-based for now since logo 
+  is SVG - use: 
+    <span style="font-weight:700; color:#1B2B6B; 
+    font-size:22px;">smple</span>
+    <span style="font-weight:700; color:#3B5BDB; 
+    font-size:22px;"> billing</span>
+  )
+  
+  CENTER: Navigation links
+    Home | Features | Pricing | Industries | About | Contact
+    "Industries" is a dropdown showing:
+      Food Business, Fashion, Retail, Services, Wholesale
+  
+  RIGHT:
+    [Contact Sales] outlined button (--brand-blue border 
+    and text)
+    [Download App] filled button (--brand-gradient background, 
+    white text)
+    Links to: https://play.google.com/store
+    (placeholder - will be updated with real URL)
+
+  Mobile: hamburger menu, all links in a slide-down panel
+
+# SHARED FOOTER (include in every page)
+
+Background: --bg-dark (#0F172A)
+4-column layout on desktop, stacked on mobile:
+
+  COL 1 - Brand:
+    "smple billing" logo text (white)
+    Tagline: "Digital billing for every Indian business."
+    Hindi: "हर दुकान के लिए डिजिटल बिलिंग।"
+    Social icons (placeholders): Instagram, LinkedIn, YouTube
+
+  COL 2 - Product:
+    Features, Pricing, Download App, Release Notes
+
+  COL 3 - Industries:
+    Food Business, Fashion, Retail, Services, Wholesale
+
+  COL 4 - Support:
+    Contact Us, About Us
+    Phone: +91 87900 85011
+    Email: support@smple.in
+    WhatsApp link (same number)
+
+  Bottom bar:
+    "© 2025 Smple Billing. All rights reserved." (left)
+    "Made with ❤️ in India 🇮🇳" (right)
+
+# SHARED COMPONENTS to define in styles.css:
+
+.btn-primary: filled gradient button
+.btn-secondary: outlined blue button
+.btn-ghost: text-only button
+.section: padding 96px 0
+.container: max-width 1200px, margin auto, padding 0 24px
+.badge: small pill label (used for stats and highlights)
+.card: white card with --shadow-md and 16px border-radius
+.section-tag: small uppercase label above section headings
+  (e.g. "WHY SMPLE BILLING" in --brand-blue, 12px, letter-spacing)
+.stat-card: metric display card (large number + label)
+.gradient-text: text with --brand-gradient as background clip
+
+# ANIMATIONS (subtle, professional):
+  - Fade-up on scroll for sections (use IntersectionObserver)
+  - Hover lift on cards (translateY -4px, shadow increase)
+  - Smooth transitions 0.3s ease on all interactive elements
+  - Counter animation for stats (count up from 0 when in view)
+
+Build only the design system, navigation, footer, and 
+file structure in this first prompt. Create a simple 
+index.html that imports styles.css and main.js and shows 
+the navbar and footer working correctly with the design 
+system applied. Confirm it renders without errors.
