@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-32 -40 608 224" width="608" height="224" font-family="Montserrat, sans-serif">
+  <defs>
+    
+    <linearGradient id="iconGrad" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0b1a4d"/>
+      <stop offset="0.55" stop-color="#2f6bf3"/>
+      <stop offset="1" stop-color="#1fbdef"/>
+    </linearGradient>
+  </defs>
+  
+  <rect x="0" y="0" width="120" height="120" rx="26.4" ry="26.4" fill="url(#iconGrad)"/>
+  <text x="60" y="61" text-anchor="middle" font-weight="700" font-size="112" fill="#ffffff">S</text>
+  
+  <text x="136.8" y="115" font-weight="700" font-size="120" letter-spacing="-2.4">
+    <tspan fill="#0b1a4d">s</tspan><tspan fill="#0b1a4d">m</tspan><tspan fill="#2f6bf3">pl</tspan><tspan fill="#1fbdef">e</tspan>
+  </text>
+  
+  <circle cx="211.9" cy="25.8" r="10.2" fill="#1fbdef"/>
+</svg>
