@@ -3,11 +3,200 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Smple Billing</title>
+  <title>Smple Billing — Zero Typing POS for Indian Businesses</title>
+  <meta name="description" content="Digital billing for every Indian business. Zero typing, Bluetooth printing in under 3 seconds." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tabler Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+
+  <!-- Design system -->
   <link rel="stylesheet" href="./styles.css" />
+
+  <style>
+    /* Test state: dark body so nav/footer read correctly */
+    body { background: var(--brand-dark); }
+    main { min-height: 60vh; }
+  </style>
 </head>
 <body>
-  <!-- content coming soon -->
-  <script src="./main.js"></script>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+
+      <!-- Logo -->
+      <a href="./index.html" class="nav-logo">
+        <img
+          src="./assets/logo.svg"
+          alt="Smple Billing"
+          height="36"
+          onerror="this.style.display='none';document.getElementById('logo-fallback').style.display='inline';"
+        />
+        <span class="logo-text" id="logo-fallback" style="display:none;">smple<span>billing</span></span>
+      </a>
+
+      <!-- Center nav links -->
+      <div class="nav-links">
+        <a href="./index.html" class="active">Home</a>
+        <a href="#features">Features</a>
+        <a href="./pricing.html">Pricing</a>
+
+        <div class="nav-dropdown">
+          <button class="nav-dropdown-toggle">
+            Industries <i class="ti ti-chevron-down" style="font-size:11px;"></i>
+          </button>
+          <div class="nav-dropdown-menu">
+            <a href="./food-business.html"><i class="ti ti-tools-kitchen-2"></i> Food Business</a>
+            <a href="./fashion.html"><i class="ti ti-hanger"></i> Fashion</a>
+            <a href="./retail.html"><i class="ti ti-shopping-cart"></i> Retail</a>
+            <a href="./services.html"><i class="ti ti-scissors"></i> Services</a>
+            <a href="./wholesale.html"><i class="ti ti-package"></i> Wholesale</a>
+          </div>
+        </div>
+
+        <a href="./about.html">About</a>
+        <a href="./contact.html">Contact</a>
+      </div>
+
+      <!-- Right buttons -->
+      <div class="nav-actions">
+        <a href="./contact.html" class="btn btn-glass">Contact Sales</a>
+        <a href="https://play.google.com/store" target="_blank" rel="noopener" class="btn btn-primary">
+          <i class="ti ti-brand-google-play"></i>
+          Download App
+        </a>
+      </div>
+
+      <!-- Hamburger -->
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <i class="ti ti-menu-2"></i>
+      </button>
+
+    </div>
+  </div>
+</nav>
+
+<!-- ===================== MOBILE MENU ===================== -->
+<div class="mobile-menu" id="mobile-menu">
+  <div class="mobile-menu-links">
+    <a href="./index.html" class="active">Home</a>
+    <a href="#features">Features</a>
+    <a href="./pricing.html">Pricing</a>
+
+    <button class="mobile-submenu-toggle" id="mobile-industries-toggle">
+      Industries <i class="ti ti-chevron-down"></i>
+    </button>
+    <div class="mobile-submenu" id="mobile-industries-submenu">
+      <a href="./food-business.html">🍽️&nbsp; Food Business</a>
+      <a href="./fashion.html">👗&nbsp; Fashion</a>
+      <a href="./retail.html">🛒&nbsp; Retail</a>
+      <a href="./services.html">✂️&nbsp; Services</a>
+      <a href="./wholesale.html">📦&nbsp; Wholesale</a>
+    </div>
+
+    <a href="./about.html">About</a>
+    <a href="./contact.html">Contact</a>
+  </div>
+
+  <div class="mobile-menu-actions">
+    <a href="./contact.html" class="btn btn-glass">Contact Sales</a>
+    <a href="https://play.google.com/store" target="_blank" rel="noopener" class="btn btn-primary">
+      <i class="ti ti-brand-google-play"></i> Download App
+    </a>
+  </div>
+</div>
+
+<!-- ===================== MAIN (content added in Prompt 2) ===================== -->
+<main></main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+
+      <!-- Col 1: Brand -->
+      <div class="footer-brand">
+        <a href="./index.html" class="nav-logo">
+          <img
+            src="./assets/logo.svg"
+            alt="Smple Billing"
+            height="32"
+            onerror="this.style.display='none';document.getElementById('footer-logo-fallback').style.display='inline';"
+          />
+          <span class="logo-text" id="footer-logo-fallback" style="display:none;font-size:18px;">smple<span>billing</span></span>
+        </a>
+        <p class="footer-tagline">Digital billing for every Indian business.</p>
+        <span class="footer-hindi hindi">हर दुकान के लिए डिजिटल बिलिंग।</span>
+        <div class="footer-social">
+          <a href="#" class="social-btn" aria-label="Instagram">
+            <i class="ti ti-brand-instagram"></i>
+          </a>
+          <a href="#" class="social-btn" aria-label="LinkedIn">
+            <i class="ti ti-brand-linkedin"></i>
+          </a>
+          <a href="#" class="social-btn" aria-label="YouTube">
+            <i class="ti ti-brand-youtube"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Col 2: Product -->
+      <div>
+        <span class="footer-heading">Product</span>
+        <div class="footer-links">
+          <a href="#features" class="footer-link">Features</a>
+          <a href="./pricing.html" class="footer-link">Pricing</a>
+          <a href="https://play.google.com/store" target="_blank" rel="noopener" class="footer-link">Download App</a>
+        </div>
+      </div>
+
+      <!-- Col 3: Industries -->
+      <div>
+        <span class="footer-heading">Industries</span>
+        <div class="footer-links">
+          <a href="./food-business.html" class="footer-link">Food Business</a>
+          <a href="./fashion.html"       class="footer-link">Fashion</a>
+          <a href="./retail.html"        class="footer-link">Retail</a>
+          <a href="./services.html"      class="footer-link">Services</a>
+          <a href="./wholesale.html"     class="footer-link">Wholesale</a>
+        </div>
+      </div>
+
+      <!-- Col 4: Support -->
+      <div>
+        <span class="footer-heading">Support</span>
+        <div class="footer-links">
+          <a href="./about.html"   class="footer-link">About Us</a>
+          <a href="./contact.html" class="footer-link">Contact Us</a>
+          <a href="tel:+918790085011" class="footer-link">
+            <i class="ti ti-phone"></i> +91 87900 85011
+          </a>
+          <a href="mailto:support@smple.in" class="footer-link">
+            <i class="ti ti-mail"></i> support@smple.in
+          </a>
+          <a href="https://wa.me/918790085011" target="_blank" rel="noopener"
+             class="footer-link footer-link-whatsapp">
+            <i class="ti ti-brand-whatsapp"></i> WhatsApp
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="footer-bottom">
+      <p>© 2025 Smple Billing. All rights reserved.</p>
+      <p>Made with ❤️ in India 🇮🇳</p>
+    </div>
+  </div>
+</footer>
+
+<script src="./animations.js"></script>
 </body>
 </html>

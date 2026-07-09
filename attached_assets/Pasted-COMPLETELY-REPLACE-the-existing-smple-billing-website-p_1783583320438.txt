@@ -1,0 +1,554 @@
+COMPLETELY REPLACE the existing smple-billing-website 
+project. Delete all existing HTML files and start fresh.
+This is a full redesign — Stripe/Linear aesthetic, 
+dark hero sections, glassmorphism, animated elements, 
+premium high-tech feel.
+
+# TECH STACK
+  Plain HTML, CSS, JavaScript only.
+  No frameworks. No build tools.
+  Google Fonts:
+    - Inter (all text)
+    - Noto Sans Devanagari (Hindi only)
+  Tabler Icons via CDN for all icons:
+    <link rel="stylesheet" 
+    href="https://cdn.jsdelivr.net/npm/
+    @tabler/icons-webfont@latest/tabler-icons.min.css">
+  Unsplash images via direct URL for all photography.
+  Deploy-ready for Vercel.
+
+# FILE STRUCTURE
+  /
+  ├── index.html
+  ├── pricing.html
+  ├── food-business.html
+  ├── fashion.html
+  ├── retail.html
+  ├── services.html
+  ├── wholesale.html
+  ├── about.html
+  ├── contact.html
+  ├── styles.css          ← shared design system
+  ├── animations.js       ← all scroll/counter animations
+  └── assets/
+      └── logo.svg        ← placeholder, replaced later
+
+# DESIGN SYSTEM — styles.css
+
+## CSS VARIABLES
+
+:root {
+  /* Brand */
+  --brand-dark: #0A0F1E;
+  --brand-navy: #111827;
+  --brand-blue: #3B5BDB;
+  --brand-indigo: #4C6EF5;
+  --brand-sky: #4DABF7;
+  --brand-glow: rgba(75, 108, 247, 0.35);
+
+  /* Gradients */
+  --grad-hero: linear-gradient(135deg,
+    #0A0F1E 0%, #111827 50%, #0D1B3E 100%);
+  --grad-brand: linear-gradient(135deg,
+    #3B5BDB, #4DABF7);
+  --grad-card: linear-gradient(135deg,
+    rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  --grad-cta: linear-gradient(135deg,
+    #1B2B6B, #3B5BDB, #4DABF7);
+
+  /* Light section colors */
+  --light-bg: #FFFFFF;
+  --light-surface: #F8FAFF;
+  --light-card: #FFFFFF;
+  --light-border: #E2E8F0;
+
+  /* Text on dark */
+  --text-on-dark-primary: #FFFFFF;
+  --text-on-dark-secondary: rgba(255,255,255,0.60);
+  --text-on-dark-muted: rgba(255,255,255,0.35);
+
+  /* Text on light */
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #94A3B8;
+  --text-accent: #3B5BDB;
+
+  /* Glassmorphism */
+  --glass-bg: rgba(255,255,255,0.05);
+  --glass-border: rgba(255,255,255,0.10);
+  --glass-hover: rgba(255,255,255,0.09);
+
+  /* Shadows */
+  --shadow-glow: 0 0 40px rgba(75,108,247,0.25);
+  --shadow-card: 0 4px 24px rgba(0,0,0,0.08);
+  --shadow-card-hover: 0 8px 40px rgba(27,43,107,0.18);
+  --shadow-phone: 0 32px 80px rgba(0,0,0,0.50),
+                  0 0 120px rgba(75,108,247,0.20);
+
+  /* Spacing */
+  --space-xs: 8px;
+  --space-sm: 16px;
+  --space-md: 24px;
+  --space-lg: 48px;
+  --space-xl: 80px;
+  --space-2xl: 128px;
+
+  /* Typography */
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 18px;
+  --text-xl: 20px;
+  --text-2xl: 24px;
+  --text-3xl: 32px;
+  --text-4xl: 44px;
+  --text-5xl: 56px;
+  --text-6xl: 72px;
+  --text-7xl: 88px;
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 9999px;
+}
+
+## GLOBAL RESET & BASE
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--light-bg);
+  color: var(--text-primary);
+  overflow-x: hidden;
+}
+
+.hindi {
+  font-family: 'Noto Sans Devanagari', sans-serif;
+}
+
+## LAYOUT
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+}
+
+.section {
+  padding: var(--space-xl) 0;
+}
+
+.section-dark {
+  background: var(--grad-hero);
+  padding: var(--space-xl) 0;
+}
+
+## TYPOGRAPHY UTILITIES
+
+.text-gradient {
+  background: var(--grad-brand);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.eyebrow {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--brand-sky);
+  margin-bottom: 12px;
+  display: block;
+}
+
+.eyebrow-dark {
+  color: var(--text-accent);
+}
+
+.headline-hero {
+  font-size: clamp(44px, 7vw, 88px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -2px;
+  color: var(--text-on-dark-primary);
+}
+
+.headline-section {
+  font-size: clamp(32px, 4vw, 56px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -1px;
+  color: var(--text-primary);
+}
+
+.stat-number {
+  font-size: clamp(40px, 6vw, 72px);
+  font-weight: 700;
+  letter-spacing: -2px;
+  line-height: 1;
+}
+
+.body-dark {
+  color: var(--text-on-dark-secondary);
+  font-size: var(--text-lg);
+  line-height: 1.7;
+  max-width: 520px;
+}
+
+## BUTTONS
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-base);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  border: none;
+}
+
+.btn-primary {
+  background: var(--grad-brand);
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(75,108,247,0.40);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(75,108,247,0.55);
+}
+
+.btn-glass {
+  background: var(--glass-bg);
+  color: #fff;
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(12px);
+}
+.btn-glass:hover {
+  background: var(--glass-hover);
+  transform: translateY(-2px);
+}
+
+.btn-light {
+  background: #fff;
+  color: var(--brand-blue);
+  box-shadow: var(--shadow-card);
+}
+.btn-light:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+## GLASS CARD
+
+.glass-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: var(--space-md);
+  transition: all 0.3s ease;
+}
+.glass-card:hover {
+  background: var(--glass-hover);
+  border-color: rgba(255,255,255,0.18);
+  transform: translateY(-4px);
+}
+
+## LIGHT CARD
+
+.light-card {
+  background: var(--light-card);
+  border: 1px solid var(--light-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md);
+  box-shadow: var(--shadow-card);
+  transition: all 0.3s ease;
+}
+.light-card:hover {
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-4px);
+}
+
+## NO-TYPE BADGE (zero-typing differentiator)
+
+.badge-notap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: rgba(75,108,247,0.15);
+  border: 1px solid rgba(75,108,247,0.35);
+  border-radius: var(--radius-pill);
+  color: var(--brand-sky);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.badge-notap-light {
+  background: #EFF6FF;
+  border-color: #BFDBFE;
+  color: var(--brand-blue);
+}
+
+## GLOW ORBS (decorative background elements)
+
+.glow-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  opacity: 0.5;
+}
+.glow-blue {
+  background: radial-gradient(circle,
+    rgba(59,91,219,0.6), transparent 70%);
+}
+.glow-sky {
+  background: radial-gradient(circle,
+    rgba(77,171,247,0.4), transparent 70%);
+}
+
+## PHONE MOCKUP
+
+.phone-wrap {
+  position: relative;
+  width: 280px;
+  filter: drop-shadow(var(--shadow-phone));
+  animation: phoneFloat 4s ease-in-out infinite;
+}
+
+@keyframes phoneFloat {
+  0%, 100% { transform: translateY(0px) rotate(-1deg); }
+  50%       { transform: translateY(-16px) rotate(1deg); }
+}
+
+.phone-frame {
+  width: 280px;
+  height: 560px;
+  background: #1C1C2E;
+  border-radius: 44px;
+  border: 6px solid #2D2D44;
+  overflow: hidden;
+  position: relative;
+}
+
+.phone-notch {
+  width: 100px;
+  height: 28px;
+  background: #1C1C2E;
+  border-radius: 0 0 20px 20px;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+}
+
+.phone-screen {
+  width: 100%;
+  height: 100%;
+  background: #F8FAFF;
+  overflow: hidden;
+}
+
+## SCROLL ANIMATION CLASSES
+
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+## NOISE TEXTURE OVERLAY (Stripe-style subtle texture)
+
+.noise-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url(
+    "data:image/svg+xml,%3Csvg viewBox='0 0 256 256' 
+    xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter 
+    id='noise'%3E%3CfeTurbulence type='fractalNoise' 
+    baseFrequency='0.9' numOctaves='4' 
+    stitchTiles='stitch'/%3E%3C/filter%3E%3Crect 
+    width='100%25' height='100%25' 
+    filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E"
+  );
+  pointer-events: none;
+  opacity: 0.4;
+}
+
+# SHARED NAVIGATION
+
+Height: 72px, fixed top, z-index 100
+Default: transparent background
+Scrolled (add class .scrolled via JS): 
+  background rgba(10,15,30,0.85)
+  backdrop-filter: blur(20px)
+  border-bottom: 1px solid var(--glass-border)
+Transition: all 0.3s ease
+
+LEFT — Logo:
+  Use <img> tag with src="assets/logo.svg"
+  height: 36px
+  alt: "Smple Billing"
+  If logo.svg missing, fallback text:
+    <span class="logo-text">smple<span>billing</span>
+    </span>
+  Style .logo-text:
+    font-size: 20px; font-weight: 700;
+    color: white;
+    .logo-text span: color: var(--brand-sky)
+
+CENTER — Nav links (desktop only):
+  color: var(--text-on-dark-secondary)
+  hover: color: white
+  font-size: 14px; font-weight: 500
+  gap: 40px
+  Links: Home Features Pricing Industries▾ About Contact
+  Industries dropdown:
+    background: rgba(17,24,39,0.95)
+    backdrop-filter: blur(20px)
+    border: 1px solid var(--glass-border)
+    border-radius: var(--radius-md)
+    padding: 8px
+    Links: Food Business, Fashion, Retail,
+           Services, Wholesale
+    Each link: 40px height, 16px padding,
+    hover: background var(--glass-hover),
+    border-radius var(--radius-sm)
+
+RIGHT — Two buttons:
+  [Contact Sales] .btn-glass
+  [Download App] .btn-primary with Play Store icon
+    → href placeholder: https://play.google.com/store
+
+MOBILE (< 768px):
+  Hamburger icon (Tabler ti-menu-2, white, 24px)
+  Slide-down panel:
+    background: rgba(10,15,30,0.97)
+    backdrop-filter: blur(20px)
+    full-width, all links stacked
+    padding: 24px
+    border-bottom: 1px solid var(--glass-border)
+
+JS in animations.js:
+  Add .scrolled to nav when window.scrollY > 40
+  Toggle mobile menu on hamburger click
+
+# SHARED FOOTER
+
+Background: #060B18 (darker than hero)
+Border-top: 1px solid var(--glass-border)
+Padding: 80px 0 40px
+
+4-column grid desktop, 2-col tablet, 1-col mobile:
+
+  COL 1 — Brand (wider, 35%):
+    Logo img (height 32px) or fallback text
+    Tagline (--text-on-dark-secondary, 14px):
+      "Digital billing for every Indian business."
+    Hindi (.hindi, --text-on-dark-muted, 13px):
+      "हर दुकान के लिए डिजिटल बिलिंग।"
+    Social row (top margin 24px):
+      Instagram, LinkedIn, YouTube
+      Each: 36px circle, var(--glass-bg) bg,
+      var(--glass-border) border, white icon 16px
+      hover: var(--glass-hover)
+
+  COL 2 — Product:
+    Heading: "Product" 
+      (--text-on-dark-secondary, 11px, 
+       uppercase, letter-spacing 1.5px)
+    Links: Features, Pricing, Download App
+      (--text-on-dark-muted, 14px, hover: white)
+    gap: 12px between links
+
+  COL 3 — Industries:
+    Same heading style: "Industries"
+    Links: Food Business, Fashion, Retail,
+           Services, Wholesale
+
+  COL 4 — Support:
+    Heading: "Support"
+    About Us, Contact Us
+    +91 87900 85011 (with ti-phone icon)
+    support@smple.in (with ti-mail icon)
+    WhatsApp (with WhatsApp icon, #25D366 color)
+
+  BOTTOM BAR (border-top var(--glass-border), 
+  margin-top 64px, padding-top 24px):
+    Flex row, space-between
+    Left: "© 2025 Smple Billing. 
+           All rights reserved."
+           (--text-on-dark-muted, 13px)
+    Right: "Made with ❤️ in India 🇮🇳"
+           (--text-on-dark-muted, 13px)
+
+# animations.js — CORE FUNCTIONS
+
+Write these functions (called from every page):
+
+1. initNavScroll()
+   window scroll listener → toggle .scrolled on nav
+
+2. initReveal()
+   IntersectionObserver on all .reveal elements
+   threshold: 0.15
+   Add .visible class when in view
+
+3. initCounters()
+   IntersectionObserver on elements with 
+   data-count attribute
+   Animate innerHTML from 0 to data-count value
+   Duration: 2000ms, easing: ease-out cubic
+   Support suffixes via data-suffix attribute
+   (e.g. data-count="100000" data-suffix="+" 
+   displays "1,00,000+")
+   Format Indian number system (use toLocaleString
+   with locale 'en-IN')
+
+4. initMobileMenu()
+   Toggle slide-down panel on hamburger tap
+
+Call all 4 on DOMContentLoaded.
+
+# DELIVER
+
+Create index.html with just the navbar and footer 
+to confirm the design system works.
+Include Google Fonts preconnect links.
+Include Tabler icons CDN link.
+Body background: var(--brand-dark) for this test.
+Confirm: logo renders, nav scrolls and turns 
+frosted on scroll, mobile menu works, footer 
+renders correctly.
+No errors in browser console.
