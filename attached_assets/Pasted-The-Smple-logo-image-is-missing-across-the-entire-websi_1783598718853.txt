@@ -1,0 +1,119 @@
+The Smple logo image is missing across the 
+entire website. Fix this properly in all files.
+
+# STEP 1: Save the logo file
+
+The logo has already been provided as 
+SimpleLogoFinal.png.
+
+Copy or move this file to the assets/ folder:
+  assets/SimpleLogoFinal.png
+
+Confirm the file exists at this path before 
+proceeding.
+
+# STEP 2: Replace ALL logo references
+
+Search every HTML file for the logo element.
+It may currently appear as:
+  - <img src="assets/logo.svg" ...>
+  - <img src="assets/logo.png" ...>
+  - Text fallback: 
+    <span class="logo-text">smple...
+  - Any other placeholder
+
+In EVERY HTML file replace with:
+  <a href="index.html" 
+     style="display:inline-flex;
+            align-items:center;
+            text-decoration:none;">
+    <img 
+      src="assets/SimpleLogoFinal.png"
+      alt="Smple Billing"
+      height="40"
+      style="height:40px;
+             width:auto;
+             display:block;
+             object-fit:contain;"
+      onerror="this.style.display='none';
+        this.nextElementSibling.style
+        .display='flex';"
+    />
+    <span 
+      style="display:none;
+             font-weight:700;
+             font-size:20px;
+             color:white;
+             align-items:center;">
+      smple<span style="color:#4DABF7;">
+      billing</span>
+    </span>
+  </a>
+
+The onerror fallback ensures the text version 
+shows if the image fails — never a broken icon.
+
+# STEP 3: Adjust logo for light vs dark sections
+
+The logo PNG has a light background behind 
+the "s" icon square. This looks fine on dark 
+navbar backgrounds but may need adjustment 
+on white/light backgrounds.
+
+In the footer (dark background #060B18):
+  Use the same img tag — logo looks great 
+  on dark.
+  height: 36px (slightly smaller in footer)
+
+On pages where hero background is white 
+or very light (e.g. contact.html, 
+about.html hero if light):
+  Add CSS filter to the logo img for 
+  dark sections only:
+  No filter needed — the logo has its own 
+  dark blue gradient icon which works on 
+  both light and dark.
+
+# STEP 4: Fix navbar logo height on scroll
+
+When the navbar has .scrolled class applied 
+(frosted glass background on scroll), ensure 
+logo stays at height: 40px and does not 
+reflow or jump.
+
+Add to styles.css:
+  .nav-logo img {
+    height: 40px;
+    width: auto;
+    transition: height 0.3s ease;
+  }
+  .nav.scrolled .nav-logo img {
+    height: 36px;
+  }
+
+# STEP 5: Files to update
+
+Apply logo fix to ALL of these files:
+  index.html
+  pricing.html
+  food-business.html
+  fashion.html
+  retail.html
+  services.html
+  wholesale.html
+  about.html
+  contact.html
+
+After fixing, confirm:
+  [ ] Logo image visible in navbar on 
+      every page (not broken icon, not 
+      text fallback)
+  [ ] Logo in footer on every page
+  [ ] Logo links back to index.html 
+      on every page
+  [ ] Logo does not distort or stretch 
+      (width: auto maintained)
+  [ ] On mobile, logo is visible in 
+      hamburger menu header area
+  [ ] No console errors related to 
+      image loading

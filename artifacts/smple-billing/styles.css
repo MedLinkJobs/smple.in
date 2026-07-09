@@ -449,6 +449,16 @@ button { font-family: inherit; }
   text-decoration: none;
   flex-shrink: 0;
 }
+.nav-logo img {
+  height: 40px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  transition: height 0.3s ease;
+}
+.nav.scrolled .nav-logo img {
+  height: 36px;
+}
 
 .logo-text {
   font-size: 20px;
