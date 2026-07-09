@@ -1,0 +1,88 @@
+Two food items in the hero phone mockup have 
+wrong images that do not match the dish name.
+Fix exactly these two items only — do not 
+touch any other cards.
+
+# ITEM 1: Masala Dosa — WRONG IMAGE
+
+Current photo assigned is incorrect.
+Masala Dosa is a crispy thin South Indian 
+crepe, golden-brown, served folded with 
+potato filling visible, alongside sambar 
+and chutneys. It is NOT a pancake, wrap, 
+or any other dish.
+
+Replace the current Unsplash URL for 
+Masala Dosa with this exact URL:
+  https://images.unsplash.com/
+  photo-1668236543090-82eba5ee5976
+  ?w=200&h=260&fit=crop&auto=format&q=80
+
+If this ID returns a 404, use this backup:
+  https://images.unsplash.com/
+  photo-1585937421612-70a008356fbe
+  ?w=200&h=260&fit=crop&auto=format&q=80
+
+If both fail, use this second backup:
+  https://images.unsplash.com/
+  photo-1504674900247-0877df9cc836
+  ?w=200&h=260&fit=crop&auto=format&q=80
+
+Apply the same onerror fallback as all 
+other cards:
+  onerror="this.style.display='none';
+  this.parentElement.style.background=
+  'linear-gradient(135deg,#1B2B6B,#3B5BDB)'"
+
+# ITEM 2: Butter Naan — WRONG IMAGE
+
+Current image is showing samosa which is 
+completely wrong. Butter Naan is a soft 
+leavened Indian flatbread, golden with 
+butter/ghee on top, served from a tandoor.
+It is NOT a samosa, paratha, or any 
+filled pastry.
+
+Replace the current Unsplash URL for 
+Butter Naan with this exact URL:
+  https://images.unsplash.com/
+  photo-1585937421612-70a008356fbe
+  ?w=200&h=260&fit=crop&auto=format&q=80
+
+If this returns a 404, use this backup:
+  https://images.unsplash.com/
+  photo-1565557623262-b51c2513a641
+  ?w=200&h=260&fit=crop&auto=format&q=80
+
+If both fail, use second backup:
+  https://images.unsplash.com/
+  photo-1606491956689-2ea866880c84
+  ?w=200&h=260&fit=crop&auto=format&q=80
+
+Apply the same onerror fallback as above.
+
+# WHAT NOT TO CHANGE
+
+Do not modify:
+  - Any other food item card images
+  - Fashion, Kirana, Services, or 
+    Wholesale panel images
+  - Card layout, overlay gradient, 
+    name text, price text
+  - Phone mockup frame or animations
+  - Any other file except index.html
+
+# VERIFY after fix:
+  [ ] Masala Dosa card shows a golden 
+      crispy South Indian dosa — not a 
+      pancake, wrap, or generic food
+  [ ] Butter Naan card shows soft Indian 
+      flatbread with butter — not a samosa
+      or any filled pastry
+  [ ] Both cards still have the dark 
+      gradient overlay with white name 
+      and blue price
+  [ ] Tap animation still works on 
+      food cards
+  [ ] All other 7 food cards unchanged
+  [ ] Zero console errors
