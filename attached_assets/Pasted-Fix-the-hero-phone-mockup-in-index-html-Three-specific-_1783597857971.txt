@@ -1,0 +1,246 @@
+Fix the hero phone mockup in index.html.
+Three specific changes only — do not touch 
+anything else on the page.
+
+════════════════════════════════════════════
+CHANGE 1: Replace emoji cards with real food 
+photography using full-bleed images
+════════════════════════════════════════════
+
+Each item card in the phone mockup grid must 
+be redesigned from the current emoji+circle 
+style to a full-bleed photo card.
+
+NEW CARD STRUCTURE (replace existing card HTML):
+
+  .menu-card {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    aspect-ratio: 3/4;
+    cursor: pointer;
+    background: #1a1a2e;
+  }
+
+  .menu-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+  }
+
+  .menu-card:hover img {
+    transform: scale(1.05);
+  }
+
+  .menu-card-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 8px 7px 6px;
+    background: linear-gradient(
+      to top,
+      rgba(0,0,0,0.85) 0%,
+      rgba(0,0,0,0.40) 60%,
+      transparent 100%
+    );
+  }
+
+  .menu-card-name {
+    font-size: 9px;
+    font-weight: 700;
+    color: white;
+    line-height: 1.2;
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .menu-card-price {
+    font-size: 9px;
+    font-weight: 600;
+    color: #93C5FD;
+    display: block;
+    margin-top: 2px;
+  }
+
+REMOVE COMPLETELY from every card:
+  - The minus button (−)
+  - The quantity count display
+  - The plus button (+)
+  - The .quantity-row div entirely
+  Do not replace with anything — just remove.
+  The card shows only: full photo + name + price.
+
+════════════════════════════════════════════
+CHANGE 2: Assign correct matching Unsplash 
+photos for FOOD industry (9 items)
+════════════════════════════════════════════
+
+Use these exact Unsplash URLs for each food 
+item. These are real food photos that closely 
+match each dish. Use the format:
+https://images.unsplash.com/photo-{ID}
+?w=200&h=260&fit=crop&auto=format&q=80
+
+Item 1 — Masala Dosa:
+  photo-1630383249896-424e482df921
+  (crispy golden dosa on banana leaf)
+
+Item 2 — Idli Sambar:
+  photo-1589301760014-d929f3979dbc
+  (white soft idlis with sambar bowl)
+
+Item 3 — Medu Vada:
+  photo-1625944525533-473f1a3d54e7
+  (crispy vada with coconut chutney)
+
+Item 4 — Filter Coffee:
+  photo-1509042239860-f550ce710b93
+  (coffee in glass tumbler, South Indian style)
+
+Item 5 — Chicken Biryani:
+  photo-1563379091339-03b21ab4a4f8
+  (aromatic biryani with raita)
+
+Item 6 — Veg Thali:
+  photo-1546833999-b9f581a1996d
+  (full Indian thali spread)
+
+Item 7 — Butter Naan:
+  photo-1601050690597-df0568f70950
+  (soft buttered naan on plate)
+
+Item 8 — Paneer Curry:
+  photo-1631452180519-c014fe946bc7
+  (rich orange paneer gravy)
+
+Item 9 — Fresh Juice:
+  photo-1622597467836-f3285f2131b8
+  (fresh fruit juice in glass)
+
+If any Unsplash photo ID fails to load 
+(returns 404), replace with this fallback:
+  background: linear-gradient(135deg, 
+    #1B2B6B, #3B5BDB)
+  and show the item name centered in white.
+Do NOT show a broken image icon.
+Add onerror handler on every img tag:
+  onerror="this.style.display='none';
+  this.parentElement.style.background=
+  'linear-gradient(135deg,#1B2B6B,#3B5BDB)'"
+
+════════════════════════════════════════════
+CHANGE 3: Assign correct photos for remaining 
+4 industry panels (Fashion, Kirana, Services, 
+Wholesale)
+════════════════════════════════════════════
+
+FASHION (9 items with matching photos):
+
+  Kurti:
+    photo-1571513722275-4ad2f3de9b38
+  Saree:
+    photo-1610030469983-98e550d6193c
+  Jeans:
+    photo-1542272604-787c3835535d
+  T-Shirt:
+    photo-1521572163474-6864f9cf17ab
+  Lehenga:
+    photo-1583391733956-6c78276477e2
+  Shirt:
+    photo-1596755389378-c31d21fd1273
+  Dupatta:
+    photo-1617870952348-7524edfb61b7
+  Blazer:
+    photo-1507679799987-c73779587ccf
+  Sandals:
+    photo-1543163521-1bf539c55dd2
+
+KIRANA / RETAIL (9 items):
+
+  Atta 5kg:
+    photo-1574323347407-f5e1ad6d020b
+    (wheat flour bag)
+  Rice 1kg:
+    photo-1536304993881-ff86d42818e2
+    (white rice grains)
+  Dal 500g:
+    photo-1548681528-6a5c45b66063
+    (lentils/dal)
+  Milk 1L:
+    photo-1550583724-b2692b85b150
+    (milk bottle/glass)
+  Sugar 1kg:
+    photo-1550159930-40066082a4fc
+    (sugar crystals)
+  Oil 1L:
+    photo-1474979266404-7eaacbcd87c5
+    (cooking oil bottle)
+  Soap:
+    photo-1584949091598-c31dce47ffd4
+    (soap bar)
+  Biscuits:
+    photo-1558961363-fa8fdf82db35
+    (biscuit pack)
+  Tea 250g:
+    photo-1556742049-0cfed4f6a45d
+    (tea leaves/packet)
+
+SERVICES / SALON (9 items):
+
+  Haircut:
+    photo-1560066984-138dadb4c035
+    (hair cutting at salon)
+  Beard Trim:
+    photo-1503951914875-452162b0f3f1
+    (beard grooming)
+  Facial:
+    photo-1570172619644-dfd03ed5d881
+    (facial treatment)
+  Hair Colour:
+    photo-1522337360788-8b13dee7a37e
+    (hair coloring)
+  Waxing:
+    photo-1487412947147-5cebf100ffc2
+    (beauty treatment)
+  Head Massage:
+    photo-1544161515-4ab6ce6db874
+    (head massage)
+  Manicure:
+    photo-1604654894610-df63bc536371
+    (nail manicure)
+  Pedicure:
+    photo-1519415510236-718bdfcd89c8
+    (foot pedicure)
+  Hair Spa:
+    photo-1521590832167-7bcbfaa6381f
+    (hair spa treatment)
+
+WHOLESALE (9 items):
+  For wholesale, use the same Kirana photos 
+  since products are identical — just larger 
+  quantities. Same photo IDs as Kirana above,
+  same onerror fallback.
+
+════════════════════════════════════════════
+VERIFY after all changes:
+  [ ] All 9 food cards show real photos 
+      filling the full card area
+  [ ] Dark gradient overlay on each card 
+      with white item name and blue price
+  [ ] Zero quantity buttons visible 
+      anywhere in the phone mockup
+  [ ] All 5 industry tabs switch correctly 
+      showing their respective photos
+  [ ] No broken image icons — fallback 
+      gradient shows if photo fails
+  [ ] Tap animation still works on food 
+      cards (ring effect only, no qty change 
+      since qty display is removed)
+  [ ] Phone still floats, receipt card 
+      still animates
+  [ ] Zero console errors
