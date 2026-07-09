@@ -1,0 +1,306 @@
+Build the complete index.html home page for Smple Billing 
+website. Use the design system, navbar, and footer from 
+Prompt 1 exactly. The home page has 8 sections in this order:
+
+# SECTION 1: HERO
+
+Full viewport height (min-height: 100vh)
+Background: --bg-light with subtle dot-grid pattern 
+(CSS radial-gradient dots, very subtle)
+Padding top: 72px (navbar height)
+
+LEFT SIDE (60% width on desktop):
+
+  Section tag: "India's Fastest Billing App"
+  
+  H1 headline (--text-6xl, 700 weight, --text-primary):
+    "Bill Faster.
+     Grow Smarter."
+  
+  Gradient accent: make "Faster" and "Smarter" use 
+  --brand-gradient as gradient text
+  
+  Hindi subline (Noto Sans Devanagari, 20px, --brand-blue,
+  font-weight 500):
+    "हर दुकान के लिए — डिजिटल बिलिंग, अभी से।"
+  
+  Body paragraph (--text-lg, --text-secondary, max-width 
+  520px, line-height 1.7):
+    "Smple Billing turns any Android phone into a powerful 
+    POS system. Add items, generate bills, and print 
+    receipts in seconds — no training needed."
+  
+  3 TRUST BADGES in a row (icon + text):
+    ⚡ "Bill in under 3 seconds"
+    🖨️ "Bluetooth thermal printing"
+    📱 "Works offline, always"
+  
+  CTA BUTTONS (two, side by side):
+    [Download on Play Store]  →  play.google.com/store
+      (filled --brand-gradient, 52px height, pill shape, 
+      Google Play icon SVG inline)
+    [See how it works]  →  #how-it-works
+      (outlined --brand-blue, same height)
+  
+  STATS ROW (4 metrics, separated by vertical lines):
+    1,00,000+    |    ₹999/month*    |    <3 sec    |    4.8★
+    Businesses     Starting price      Bill speed     Rating
+    (* contact for pricing, asterisk note below)
+    Note below stats in --text-xs --text-muted:
+      "* Pricing based on plan. Contact us for details."
+
+RIGHT SIDE (40% width on desktop):
+  Phone mockup showing the billing screen
+  Use a simple CSS-drawn phone frame (rounded rectangle, 
+  dark border, notch at top) containing a screenshot-style 
+  illustration of the billing UI:
+    - Top bar: "Fast Billing" text, dark blue
+    - Category chips: Tiffins, Lunch, Chicken Centre
+    - 2x3 grid of item cards (colored squares with names 
+      and prices like ₹50, ₹100, ₹280/kg)
+    - Bottom: UPI | Cash buttons + Print KOT + Print Bill
+  Style this as pure HTML/CSS - no images needed, 
+  use colored divs to suggest the UI
+
+  Below the phone: "Available on Android" badge with 
+  Play Store icon
+
+# SECTION 2: SOCIAL PROOF / TRUST BAR
+
+Background: white, border top and bottom 1px --border
+Height: 80px, single row
+Content: "Trusted by businesses across India" (left, 
+--text-muted, --text-sm) followed by 5 business type 
+icons/labels: 🍽️ Restaurants  👗 Fashion  🛒 Kirana  
+✂️ Salons  📦 Wholesale
+Subtle scrolling marquee effect on mobile
+
+# SECTION 3: HOW IT WORKS
+
+id="how-it-works"
+Section tag: "SIMPLE AS 1-2-3"
+H2: "Start billing in minutes, not days"
+
+3-step horizontal flow with connecting arrows between 
+steps on desktop (stacked on mobile):
+
+  STEP 1:
+    Icon: large circle with 📱 inside (--brand-gradient bg)
+    Title: "Download & Setup"
+    Body: "Install Smple Billing from Play Store. Add your 
+    shop name, GST number, and logo in 2 minutes."
+
+  STEP 2:
+    Icon: large circle with 🍽️ inside (--brand-gradient bg)
+    Title: "Add Your Menu"
+    Body: "Upload item photos, set prices, and organise by 
+    category. Supports count, weight (kg), and egg-count 
+    billing."
+
+  STEP 3:
+    Icon: large circle with 🖨️ inside (--brand-gradient bg)
+    Title: "Bill & Print"
+    Body: "Tap items, select payment mode, hit Print Bill. 
+    Receipt prints on your Bluetooth thermal printer in 
+    under 3 seconds."
+
+Below steps: a single CTA button [Download Free Trial]
+
+# SECTION 4: FEATURES GRID
+
+Background: --bg-light
+Section tag: "FEATURES"
+H2: "Everything your business needs"
+H2 accent word "business" in gradient text
+
+6-card grid (3 columns desktop, 2 tablet, 1 mobile):
+Each card: white bg, --shadow-md, 16px radius, 
+24px padding, icon top-left, hover lift
+
+  CARD 1 - Superfast Billing
+    Icon: ⚡ in --brand-blue circle
+    Title: "3-Second Billing"
+    Body: "Icon-first interface. Tap items, adjust 
+    quantity, print — no keyboard typing needed during 
+    rush hours."
+    Badge: "Most Popular"
+
+  CARD 2 - KOT Printing
+    Icon: 🍳 in green circle
+    Title: "Kitchen Order Tickets"
+    Body: "Instantly print KOT to a second kitchen 
+    printer. Cook starts before billing is complete."
+
+  CARD 3 - Weight Billing
+    Icon: ⚖️ in --brand-blue circle
+    Title: "Weight & Kg Billing"
+    Body: "Enter weight in kg or by rupee amount. 
+    Perfect for chicken centres, meat shops, and 
+    provision stores."
+
+  CARD 4 - Offline First
+    Icon: 📡 in purple circle
+    Title: "Works Without Internet"
+    Body: "Bills are saved locally first. Syncs to 
+    cloud automatically when connection returns. 
+    Never lose a transaction."
+
+  CARD 5 - Multi-Device
+    Icon: 📱 in orange circle
+    Title: "Multiple Devices"
+    Body: "Owner's phone, manager's tablet, staff 
+    device — all synced to one account in real time."
+
+  CARD 6 - Reports
+    Icon: 📊 in teal circle
+    Title: "Daily Sales Reports"
+    Body: "See total sales, payment-wise breakup, 
+    top items, and bill history for any date. 
+    Share via WhatsApp in one tap."
+
+# SECTION 5: INDUSTRIES
+
+Section tag: "INDUSTRIES WE SERVE"
+H2: "Built for every Indian business"
+Hindi accent: "हर व्यापार के लिए बना"
+
+5-card horizontal scroll (on mobile) or 
+5-column grid (desktop):
+Each card links to its dedicated page
+
+  FOOD BUSINESS  → /food-business.html
+    Icon: 🍽️
+    Color accent: orange (#F97316)
+    Stat: "Serve 200+ customers/day"
+    CTA: "See how →"
+
+  FASHION  → /fashion.html
+    Icon: 👗
+    Color accent: pink (#EC4899)
+    Stat: "GST billing + barcode ready"
+    CTA: "See how →"
+
+  RETAIL / KIRANA  → /retail.html
+    Icon: 🛒
+    Color accent: green (#10B981)
+    Stat: "10,000+ items supported"
+    CTA: "See how →"
+
+  SERVICES  → /services.html
+    Icon: ✂️
+    Color accent: purple (#8B5CF6)
+    Stat: "Perfect for salons & spas"
+    CTA: "See how →"
+
+  WHOLESALE  → /wholesale.html
+    Icon: 📦
+    Color accent: --brand-blue
+    Stat: "GST invoices in seconds"
+    CTA: "See how →"
+
+# SECTION 6: METRICS / SOCIAL PROOF
+
+Background: --brand-gradient
+Text: white throughout
+Section tag (white, 60% opacity): "BY THE NUMBERS"
+H2 (white): "Businesses across India trust Smple Billing"
+
+4 large stat cards in a row (dark semi-transparent bg, 
+white text, animated count-up):
+  1,00,000+          ₹500 Cr+           3 Sec            4.8/5
+  Businesses         Transactions        Average          App
+  Empowered          Processed           Bill Time        Rating
+
+Below stats, a row of 3 testimonial quotes 
+(white cards with slight transparency):
+  Quote 1:
+    "Billing jo pehle 10 minute leta tha, ab 30 second 
+    mein hota hai."
+    — Ravi Kumar, Restaurant Owner, Hyderabad
+
+  Quote 2:
+    "Customer queue manage karna ab bahut easy ho gaya. 
+    Smple Billing ne sab badal diya."
+    — Priya Sharma, Salon Owner, Chennai
+
+  Quote 3:
+    "Wholesale invoices with GST — ab manually kuch 
+    nahi karna padta."
+    — Suresh Patel, Distributor, Surat
+
+# SECTION 7: PRICING TEASER
+
+Background: --bg-light
+Section tag: "PRICING"
+H2: "Simple pricing. No hidden charges."
+Hindi: "साफ दाम, कोई छुपा हुआ चार्ज नहीं।"
+
+3 pricing card row:
+  BASIC:
+    Label: "Basic"
+    Price display: "Contact Us"
+    --text-muted subtext: "For single-device shops"
+    Features list (5 items with ✓):
+      ✓ Unlimited billing
+      ✓ Bluetooth printing
+      ✓ Daily reports
+      ✓ 1 device
+      ✓ Email support
+    CTA: [Contact for Price] → /contact.html
+
+  PRO (highlighted - --brand-gradient border, 
+  "Most Popular" badge):
+    Label: "Pro"
+    Price display: "Contact Us"
+    --text-muted subtext: "For growing businesses"
+    Features list (8 items with ✓):
+      ✓ Everything in Basic
+      ✓ 3 devices
+      ✓ Cloud sync
+      ✓ KOT printing
+      ✓ Weight & kg billing
+      ✓ Customer management
+      ✓ Advanced reports
+      ✓ Priority support
+    CTA: [Get Started] → /contact.html (filled button)
+
+  BUSINESS:
+    Label: "Business"
+    Price display: "Contact Us"
+    --text-muted subtext: "For large operations"
+    Features list (5 items with ✓):
+      ✓ Everything in Pro
+      ✓ Unlimited devices
+      ✓ Multi-branch support
+      ✓ GST invoicing
+      ✓ Dedicated support
+    CTA: [Contact for Price] → /contact.html
+
+Below cards: 
+  "All plans include a 14-day free trial. 
+   No credit card required."
+
+# SECTION 8: FINAL CTA
+
+Background: --brand-gradient
+Center-aligned, white text
+
+H2 (white, --text-4xl):
+  "Ready to go digital?"
+
+Hindi (Noto Sans Devanagari, white, 22px):
+  "आज ही शुरू करें — मुफ्त में।"
+  (Start today — for free.)
+
+Body (white, 70% opacity):
+  "Join thousands of Indian businesses already 
+   billing faster with Smple."
+
+TWO BUTTONS centered:
+  [Download on Play Store] white filled, dark text
+  [Talk to us on WhatsApp] green (#25D366), white text
+  WhatsApp link: https://wa.me/918790085011
+
+Build this complete index.html now. Use the navbar and 
+footer from Prompt 1. All animations and counter effects 
+in main.js. Confirm it renders correctly with no errors.
