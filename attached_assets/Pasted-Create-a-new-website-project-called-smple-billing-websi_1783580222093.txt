@@ -1,0 +1,161 @@
+Create a new website project called 'smple-billing-website'.
+This is a marketing website for "Smple Billing" — an Android 
+POS billing application for Indian small and medium businesses.
+
+# TECH STACK
+  Plain HTML, CSS, JavaScript only.
+  No React, no framework, no build tools.
+  One HTML file per page.
+  One shared CSS file: styles.css
+  One shared JS file: main.js
+  Google Fonts: Inter (primary), 
+                Noto Sans Devanagari (Hindi text)
+  Deploy-ready for Vercel (static export)
+
+# FILE STRUCTURE
+  /
+  ├── index.html
+  ├── pricing.html
+  ├── food-business.html
+  ├── fashion.html
+  ├── retail.html
+  ├── services.html
+  ├── wholesale.html
+  ├── about.html
+  ├── contact.html
+  ├── styles.css
+  ├── main.js
+  └── assets/
+      └── logo-placeholder.svg
+
+# DESIGN SYSTEM
+
+Colors:
+  --brand-dark: #1B2B6B
+  --brand-blue: #3B5BDB
+  --brand-light: #4DABF7
+  --brand-gradient: linear-gradient(135deg, #1B2B6B, #3B5BDB)
+  --text-primary: #0F172A
+  --text-secondary: #475569
+  --text-muted: #94A3B8
+  --bg-white: #FFFFFF
+  --bg-light: #F8FAFF
+  --bg-dark: #0F172A
+  --success: #10B981
+  --border: #E2E8F0
+  --highlight: #FFF7ED
+  --highlight-border: #FED7AA
+
+Typography:
+  Inter for all English text
+  Noto Sans Devanagari for all Hindi text
+  Scale: 12px / 14px / 16px / 18px / 20px / 24px /
+         30px / 36px / 48px / 60px
+  Weights: 400 / 500 / 600 / 700
+
+Spacing: 4px base unit
+  (8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96, 128px)
+
+Border radius:
+  8px (small) / 12px (medium) / 16px (large) /
+  24px (pill) / 9999px (full)
+
+Shadows:
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08)
+  --shadow-md: 0 4px 16px rgba(27,43,107,0.10)
+  --shadow-lg: 0 8px 32px rgba(27,43,107,0.15)
+  --shadow-xl: 0 16px 48px rgba(27,43,107,0.20)
+
+# SHARED NAVIGATION (include on every page)
+
+Height: 72px
+Background: white
+Border-bottom: 1px solid --border
+Position: fixed, top 0, z-index 100
+
+  LEFT:
+    Logo text:
+    <span style="font-weight:700;color:#1B2B6B;
+    font-size:22px;">smple</span>
+    <span style="font-weight:700;color:#3B5BDB;
+    font-size:22px;"> billing</span>
+
+  CENTER links:
+    Home | Features | Pricing | Industries | About | Contact
+    Industries = dropdown:
+      Food Business, Fashion, Retail, Services, Wholesale
+
+  RIGHT:
+    [Contact Sales] — outlined --brand-blue button
+    [Download App] — --brand-gradient filled button
+    → href: https://play.google.com/store (placeholder)
+
+  Mobile: hamburger icon, full-width slide-down panel
+
+# SHARED FOOTER (include on every page)
+
+Background: --bg-dark
+4-column desktop, stacked mobile:
+
+  COL 1 — Brand:
+    "smple billing" in white
+    "Digital billing for every Indian business."
+    Hindi: "हर दुकान के लिए डिजिटल बिलिंग।"
+    Social placeholders: Instagram, LinkedIn, YouTube
+
+  COL 2 — Product:
+    Features, Pricing, Download App
+
+  COL 3 — Industries:
+    Food Business, Fashion, Retail, Services, Wholesale
+
+  COL 4 — Support:
+    Contact Us, About Us
+    +91 87900 85011
+    support@smple.in
+    WhatsApp link (same number)
+
+  Bottom bar:
+    Left: "© 2025 Smple Billing. All rights reserved."
+    Right: "Made with ❤️ in India 🇮🇳"
+
+# SHARED CSS COMPONENTS
+
+.btn-primary       — filled gradient button
+.btn-secondary     — outlined blue button
+.btn-ghost         — text-only link button
+.section           — padding 96px 0
+.container         — max-width 1200px, auto margin, 
+                     24px side padding
+.badge             — small pill label
+.card              — white, --shadow-md, 16px radius
+.section-tag       — 12px uppercase --brand-blue label
+                     above headings, letter-spacing 1.5px
+.stat-card         — large number + description label
+.gradient-text     — --brand-gradient as background-clip text
+.no-type-badge     — special highlight badge used across 
+                     the site to call out the 
+                     "zero typing" advantage:
+                     Background: #FFF7ED
+                     Border: 1.5px solid #FED7AA
+                     Text: #C2410C (burnt orange)
+                     Icon: 👆 prefix
+                     Pill shape, 14px, font-weight 600
+                     Content: "👆 Zero Typing. Just Tap."
+
+# ANIMATIONS
+
+  Fade-up on scroll: IntersectionObserver, 
+    translateY(24px)→(0), opacity 0→1, 0.5s ease
+  Card hover lift: translateY(-4px), shadow increase, 
+    0.3s ease
+  All transitions: 0.3s ease
+  Counter animation: count up from 0 on scroll 
+    (for all stat numbers)
+  .no-type-badge: subtle pulse animation on page load
+    to draw the eye (scale 1→1.04→1, 1.5s, 2 times only)
+
+Build only the design system, navigation, footer, 
+and file structure in this prompt. Create index.html 
+showing the navbar and footer working. 
+Confirm it renders without errors.

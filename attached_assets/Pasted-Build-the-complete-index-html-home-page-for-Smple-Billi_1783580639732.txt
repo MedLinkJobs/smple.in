@@ -1,0 +1,361 @@
+Build the complete index.html home page for Smple Billing.
+Use the exact design system, navbar, and footer from Prompt 1.
+
+The single most important message of this entire website is:
+  "NO TYPING REQUIRED — just tap icon cards to bill."
+This must appear prominently in the hero, in the features 
+section, and be reinforced in the CTA. It is the core 
+differentiator over every competitor.
+
+# SECTION 1: HERO
+
+min-height: 100vh
+Background: --bg-light with subtle CSS dot-grid pattern
+Padding-top: 72px (navbar offset)
+
+LEFT SIDE (60% desktop):
+
+  .no-type-badge at the very top (pulsing):
+    "👆 Zero Typing. Just Tap."
+
+  H1 (--text-6xl, weight 700, --text-primary):
+    "Bill Faster.
+     Grow Smarter."
+  "Faster" and "Smarter" use .gradient-text
+
+  Hindi (Noto Sans Devanagari, 20px, --brand-blue, 
+  weight 500):
+    "हर दुकान के लिए — डिजिटल बिलिंग, अभी से।"
+
+  DIFFERENTIATOR CALLOUT BOX:
+    Styled box, background #FFF7ED, border 2px solid 
+    #FED7AA, border-radius 12px, padding 20px 24px
+    Icon left: 👆 (40px)
+    Title (18px, weight 700, #C2410C):
+      "No keyboard. No typing. Ever."
+    Body (15px, #92400E, line-height 1.6):
+      "Every item in your menu is a clickable image card. 
+       Tap the item. Tap the quantity. Hit Print. 
+       That's it. Your staff needs zero training."
+
+  Body paragraph (--text-lg, --text-secondary, 
+  max-width 520px):
+    "Smple Billing turns any Android phone into a 
+    powerful billing machine. Add items, generate bills, 
+    and print receipts via Bluetooth in under 3 seconds."
+
+  3 TRUST BADGES (icon + text, inline row):
+    ⚡ "Bill in under 3 seconds"
+    🖨️ "Bluetooth thermal printing"
+    📱 "Works offline, always"
+
+  CTA BUTTONS:
+    [Download on Play Store] — --brand-gradient, 
+      52px height, pill, Google Play SVG icon
+      → https://play.google.com/store
+    [See how it works] — outlined --brand-blue
+      → #how-it-works
+
+  STATS ROW (3 metrics, vertical dividers):
+    5,000+  |  0 Typing  |  <3 Sec  
+    Businesses    Required     Bill 
+    Empowered                  Speed
+
+    Note below (--text-xs, --text-muted):
+      "* Contact us for pricing details."
+
+RIGHT SIDE (40% desktop):
+  CSS phone frame (rounded rectangle, dark border, 
+  notch top). Inside, draw a pure HTML/CSS mockup 
+  of the billing screen:
+
+    Top bar: dark navy, "Fast Billing" white text
+    Category chips row: "Tiffins" "Lunch" "Chicken"
+    Item card grid (2×3):
+      Each card = white rounded square, food emoji 
+      centred (🍚 🥞 ☕ 🍗 🥚 🍱), name below, 
+      price in --brand-blue (₹50, ₹100, etc.)
+    Bottom bar: UPI | Cash chips, 
+      green KOT button, navy Bill button
+
+  CAPTION below phone (centered, --text-sm, 
+  --text-secondary, font-style italic):
+    "Every item is a tap — no keyboard, no typing."
+
+  "Available on Android" badge below caption
+
+# SECTION 2: TRUST BAR
+
+Background: white
+Border: top and bottom 1px --border
+Height: 80px, single centered row
+Left text (--text-muted, --text-sm):
+  "Trusted by businesses across India"
+Right: 5 items with emoji + label, spaced evenly:
+  🍽️ Restaurants  👗 Fashion  🛒 Kirana  
+  ✂️ Salons  📦 Wholesale
+Mobile: CSS marquee/scroll animation
+
+# SECTION 3: THE ZERO-TYPING ADVANTAGE
+
+id="zero-typing"
+Background: --bg-dark (dark section for contrast)
+Text: white throughout
+
+Section tag (--brand-light color):
+  "THE SMPLE DIFFERENCE"
+
+H2 (white, --text-4xl):
+  "Your competitors are still typing.
+   You're already done."
+
+Hindi (Noto Sans Devanagari, white, 20px):
+  "टाइपिंग नहीं — बस एक टैप।"
+
+TWO-COLUMN comparison layout:
+
+LEFT — "Old Way" card (red-tinted dark bg):
+  Title: "❌ Traditional billing software"
+  List of pain points (each with ✗):
+    ✗ Type item name manually every bill
+    ✗ Remember prices by heart
+    ✗ 1–2 minutes per transaction
+    ✗ Staff needs weeks of training
+    ✗ Errors during rush hours
+    ✗ Customer queue grows longer
+
+RIGHT — "Smple Way" card (green-tinted dark bg):
+  Title: "✅ Smple Billing"
+  List (each with ✓ in --success color):
+    ✓ Tap an image card — item added instantly
+    ✓ Prices pre-set, auto-calculated
+    ✓ Bill printed in under 3 seconds
+    ✓ Zero training — anyone can use it in minutes
+    ✓ Zero errors — no manual calculations
+    ✓ Queue clears faster, customers happy
+
+BELOW the two columns, a single centered stat:
+
+  Large number: "83%"
+  (animated count-up, white, --text-6xl, bold)
+  Label: "faster than keyboard-based billing"
+  Sub-label (--text-muted): 
+    "Average across 1,000+ Smple Billing users"
+
+CTA below stat:
+  [See it in action — Download Free]
+  → https://play.google.com/store
+  White filled button, dark text
+
+# SECTION 4: HOW IT WORKS
+
+id="how-it-works"
+Background: --bg-light
+Section tag: "AS SIMPLE AS 1-2-3"
+H2: "Start billing in minutes, not days"
+
+3-step horizontal flow, arrows between on desktop:
+
+  STEP 1 — Download & Setup
+    Icon circle: 📱 --brand-gradient bg
+    Title: "Download & Setup"
+    Body: "Install Smple Billing from Play Store. 
+    Add your shop name and logo in 2 minutes."
+
+  STEP 2 — Add Your Menu
+    Icon circle: 🖼️ --brand-gradient bg
+    Title: "Add Items as Image Cards"
+    Body: "Upload a photo for each item — or use 
+    the built-in emoji. Set the price once. 
+    Never type it again."
+    .no-type-badge below body text
+
+  STEP 3 — Tap & Print
+    Icon circle: 🖨️ --brand-gradient bg
+    Title: "Tap. Confirm. Print."
+    Body: "Cashier taps the item image. Bill 
+    totals automatically. Bluetooth printer 
+    prints the receipt in under 3 seconds."
+
+CTA below: [Download Free Trial]
+→ https://play.google.com/store
+
+# SECTION 5: FEATURES GRID
+
+Background: white
+Section tag: "FEATURES"
+H2: "Everything your business needs"
+"business" in .gradient-text
+
+6-card grid (3 col desktop, 2 tablet, 1 mobile):
+
+  CARD 1 — Zero Typing Billing (FIRST, most prominent)
+    Icon: 👆 in --brand-blue circle
+    Title: "Zero Typing. Always."
+    Body: "Every item is an image card. Tap to add. 
+    Tap +/- for quantity. That's the entire billing 
+    flow. No keyboard ever appears during a sale."
+    Badge: .no-type-badge "👆 Zero Typing. Just Tap."
+    Card border: 2px solid --brand-blue 
+    (make this card visually stand out)
+
+  CARD 2 — 3-Second Bill
+    Icon: ⚡ in orange circle
+    Title: "Bill Printed in 3 Seconds"
+    Body: "From first tap to printed receipt — 
+    under 3 seconds. Handle 200+ customers 
+    daily without any slowdown."
+
+  CARD 3 — KOT Printing
+    Icon: 🍳 in green circle
+    Title: "Kitchen Order Tickets"
+    Body: "KOT prints to a second kitchen printer 
+    the moment the order is confirmed. Cook starts 
+    before billing is even complete."
+
+  CARD 4 — Offline First
+    Icon: 📡 in purple circle
+    Title: "Works Without Internet"
+    Body: "Bills save locally first. Syncs to 
+    cloud when connected. Never lose a transaction, 
+    even during network outages."
+
+  CARD 5 — Weight & Kg Billing
+    Icon: ⚖️ in teal circle
+    Title: "Weight & Kg Billing"
+    Body: "Enter weight in kg or by rupee amount. 
+    Price is calculated automatically. Perfect for 
+    chicken centres, meat shops, and kirana stores."
+
+  CARD 6 — Daily Reports
+    Icon: 📊 in navy circle
+    Title: "Daily Sales Reports"
+    Body: "Total sales, payment-wise breakup, 
+    top-selling items, bill history. Share your 
+    day's report on WhatsApp in one tap."
+
+# SECTION 6: INDUSTRIES
+
+Section tag: "INDUSTRIES WE SERVE"
+H2: "Built for every Indian business"
+Hindi: "हर व्यापार के लिए बना"
+
+5-card row (horizontal scroll mobile, 
+5-col desktop):
+Each card links to its page.
+
+  FOOD BUSINESS → food-business.html
+    Emoji: 🍽️, Accent: #F97316
+    Stat: "Bill 200+ customers/day"
+    Sub: "Zero typing, even at peak hours"
+    CTA: "See how →"
+
+  FASHION → fashion.html
+    Emoji: 👗, Accent: #EC4899
+    Stat: "GST billing + barcode"
+    Sub: "Image cards for every outfit"
+    CTA: "See how →"
+
+  RETAIL / KIRANA → retail.html
+    Emoji: 🛒, Accent: #10B981
+    Stat: "10,000+ items supported"
+    Sub: "Search, tap, done"
+    CTA: "See how →"
+
+  SERVICES → services.html
+    Emoji: ✂️, Accent: #8B5CF6
+    Stat: "Digital receipts, pro branding"
+    Sub: "Service cards, one tap billing"
+    CTA: "See how →"
+
+  WHOLESALE → wholesale.html
+    Emoji: 📦, Accent: #1B2B6B
+    Sub: "GST invoices in seconds"
+    CTA: "See how →"
+
+# SECTION 7: METRICS
+
+Background: --brand-gradient
+Text: white
+
+Section tag (white 60% opacity):
+  "BY THE NUMBERS"
+H2 (white):
+  "Businesses across India trust Smple Billing"
+
+4 large stat cards (dark semi-transparent bg, 
+white text, count-up animation):
+  1,00,000+         0              <3 Sec        4.8/5
+  Businesses     Keys Typed      Average Bill    App
+  Empowered      Per Bill        Print Speed     Rating
+
+NOTE: "0 Keys Typed Per Bill" is intentional — 
+make this the most visually prominent of the 4 stats.
+Larger font, subtle animated underline, 
+.no-type-badge variant below it:
+  "👆 The world's first truly zero-typing POS"
+
+3 TESTIMONIAL CARDS below stats:
+  Quote 1:
+    "Billing jo pehle 10 minute leta tha, ab 30 
+    second mein hota hai. Staff ko sikhana bhi 
+    nahi pada."
+    — Ravi Kumar, Restaurant Owner, Hyderabad
+
+  Quote 2:
+    "Meri dukaan mein koi bhi cashier ban sakta 
+    hai — bas photo pe tap karo, bill print ho 
+    jaata hai."
+    — Priya Sharma, Salon Owner, Chennai
+
+  Quote 3:
+    "Pehle customers queue mein frustrate hote 
+    the. Ab bill itni jaldi aata hai, unhe pata 
+    bhi nahi chalta."
+    — Suresh Patel, Kirana Owner, Surat
+
+# SECTION 8: PRICING TEASER
+
+Background: --bg-light
+Section tag: "PRICING"
+H2: "Simple pricing. No hidden charges."
+Hindi: "साफ दाम, कोई छुपा हुआ चार्ज नहीं।"
+
+3 pricing cards (Basic / Pro / Business):
+  All show "Contact Us" for price
+  Pro card: --brand-blue border 2px, 
+  "Most Popular" badge, slightly elevated shadow
+
+Features lists as defined in original structure.
+All CTAs → /contact.html
+
+Below cards:
+  "All plans include a 14-day free trial. 
+   No credit card required."
+
+# SECTION 9: FINAL CTA
+
+Background: --brand-gradient
+Center-aligned, white text
+
+H2 (white, --text-4xl):
+  "Ready to go digital?"
+Hindi (white, 22px):
+  "आज ही शुरू करें — मुफ्त में।"
+
+Body (white, 70% opacity):
+  "No keyboard. No training. No complexity.
+   Just tap, print, and bill — from day one."
+
+TWO BUTTONS:
+  [Download on Play Store]
+    White filled, dark text
+    → https://play.google.com/store
+  [Talk to us on WhatsApp]
+    #25D366 green, white text
+    → https://wa.me/918790085011
+
+Build complete index.html now using navbar and 
+footer from Prompt 1. All animations in main.js. 
+Confirm it renders without errors.
+
