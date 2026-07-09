@@ -1,0 +1,337 @@
+Completely rebuild pricing.html with 2 plans 
+only: PRO and ENTERPRISE.
+No prices displayed anywhere on this page.
+Instead, each plan has a [Contact Sales] 
+button that opens a modal form.
+
+════════════════════════════════════════════
+PAGE STRUCTURE
+════════════════════════════════════════════
+
+Use shared navbar and footer from styles.css.
+Page background: var(--light-surface) #F8FAFF.
+
+# HERO (400px, dark gradient bg):
+
+  .eyebrow: "PRICING"
+
+  H1 (.headline-section, white):
+    "The right plan for
+     every business."
+
+  Hindi (.hindi, white 70% opacity, 18px):
+    "अपने व्यापार के लिए सही प्लान।"
+
+  Single line below (white 60% opacity, 16px):
+    "Contact us — we'll recommend the 
+     right plan for your business size."
+
+# PLAN CARDS SECTION
+
+Two cards side by side centered on page.
+Max-width: 960px, margin: auto.
+Padding: 80px 24px.
+Gap: 32px between cards.
+
+CARD SHARED STYLE:
+  background: white
+  border-radius: 24px
+  padding: 48px 40px
+  box-shadow: var(--shadow-card)
+  border: 1px solid var(--light-border)
+  position: relative
+  transition: transform 0.3s ease,
+              box-shadow 0.3s ease
+  hover: transform translateY(-6px),
+         box-shadow: var(--shadow-card-hover)
+
+─────────────────────────────────
+CARD 1 — PRO
+─────────────────────────────────
+
+Top label pill:
+  "PRO"
+  background: var(--grad-brand)
+  color: white
+  padding: 4px 16px
+  border-radius: 9999px
+  font-size: 13px
+  font-weight: 700
+  display: inline-block
+  margin-bottom: 24px
+
+Tagline (24px, weight 700, var(--text-primary)):
+  "For growing businesses"
+
+Description (15px, var(--text-secondary),
+margin-top: 8px, line-height: 1.6):
+  "Up to 5 devices. Everything you need 
+   to run a fast, modern billing counter."
+
+Divider (1px, var(--light-border), margin: 32px 0)
+
+FEATURES LIST (gap: 16px between items):
+  Each item: flex row, gap 12px, 
+  align-items flex-start
+
+  Icon: 20px circle, background #DBEAFE,
+  ti-check icon, color var(--brand-blue),
+  12px, flex-shrink: 0, margin-top: 2px
+
+  Text: 15px, var(--text-primary), 
+  line-height: 1.4
+
+  Features:
+    Up to 5 devices
+    Cloud sync across all devices
+    KOT kitchen printing
+    Weight & kg billing
+    Customer management
+    Daily & monthly reports
+    WhatsApp bill sharing
+    Bluetooth thermal printing
+    Offline billing — always works
+    Email support
+
+[Contact Sales — PRO] button:
+  Full width, margin-top: 40px
+  .btn .btn-primary
+  font-size: 16px, padding: 16px
+  border-radius: 12px
+  onClick: opens modal with 
+  plan="PRO" pre-filled
+
+─────────────────────────────────
+CARD 2 — ENTERPRISE
+─────────────────────────────────
+
+Top label pill:
+  "ENTERPRISE"
+  background: #0F172A
+  color: white
+  Same pill style as PRO
+
+  "Most Popular" badge 
+  (absolute, top: -14px, right: 24px):
+    background: var(--grad-brand)
+    color: white
+    font-size: 11px
+    font-weight: 700
+    padding: 4px 14px
+    border-radius: 9999px
+    box-shadow: 0 4px 12px rgba(75,108,247,0.4)
+
+CARD BORDER override (ENTERPRISE only):
+  border: 2px solid var(--brand-blue)
+  box-shadow: 0 0 0 4px rgba(59,91,219,0.08),
+              var(--shadow-card)
+
+Tagline: "For large operations"
+
+Description:
+  "Unlimited devices. Multi-branch support. 
+   GST invoicing. Built for scale."
+
+FEATURES LIST:
+  Everything in PRO (shown as inherited, 
+  slightly muted — color: var(--text-secondary))
+  Plus these in full --text-primary:
+    Unlimited devices
+    Multi-branch management
+    GST-compliant invoicing
+    Dedicated support manager
+    Custom onboarding & training
+    API access for integrations
+    Priority 4-hour response
+    Custom receipt branding
+
+[Contact Sales — Enterprise] button:
+  Full width, margin-top: 40px
+  background: #0F172A
+  color: white
+  Same sizing as PRO button
+  onClick: opens modal with 
+  plan="ENTERPRISE" pre-filled
+
+─────────────────────────────────
+BELOW CARDS — Trust line
+─────────────────────────────────
+
+Center-aligned, var(--text-muted), 14px:
+  "No pricing listed — because your plan 
+   depends on your business. 
+   Talk to us and we'll get you started."
+
+# CONTACT SALES MODAL
+
+One modal used for both plans.
+Plan name changes dynamically based on 
+which button was clicked.
+
+MODAL OVERLAY:
+  position: fixed
+  inset: 0
+  background: rgba(10,15,30,0.75)
+  backdrop-filter: blur(8px)
+  z-index: 1000
+  display: flex
+  align-items: center
+  justify-content: center
+  opacity: 0, pointer-events: none
+  transition: opacity 0.3s ease
+
+  .modal-open class:
+    opacity: 1
+    pointer-events: all
+
+MODAL BOX:
+  background: white
+  border-radius: 24px
+  padding: 48px
+  width: 100%
+  max-width: 520px
+  max-height: 90vh
+  overflow-y: auto
+  position: relative
+  box-shadow: 0 32px 80px rgba(0,0,0,0.3)
+  transform: translateY(20px)
+  transition: transform 0.3s ease
+  .modal-open: transform: translateY(0)
+
+  CLOSE BUTTON (absolute, top: 20px, right: 20px):
+    40px circle, background: #F1F5F9
+    ti-x icon, 18px, color: var(--text-secondary)
+    hover: background #E2E8F0
+    onClick: closes modal
+
+  MODAL HEADER:
+    Plan badge (same pill style, 
+    dynamic — PRO or ENTERPRISE):
+      id="modal-plan-badge"
+    
+    H2 (22px, weight 700, margin-top: 12px):
+      "Talk to our sales team"
+    
+    Subtitle (14px, var(--text-secondary),
+    margin-top: 6px):
+      "We'll set you up on the 
+       <strong id='modal-plan-name'>PRO</strong> 
+       plan. Fill in your details below."
+
+  FORM (margin-top: 32px, gap: 20px, 
+  display: flex, flex-direction: column):
+
+    Hidden input: name="plan" 
+      id="modal-plan-input" value=""
+
+    Full Name *
+      type: text
+      placeholder: "Your full name"
+      required
+
+    Business Name *
+      type: text
+      placeholder: "Shop or company name"
+      required
+
+    Phone Number *
+      type: tel
+      placeholder: "10-digit mobile number"
+      pattern: "[6-9][0-9]{9}"
+      required
+
+    Email Address
+      type: email
+      placeholder: "your@email.com"
+      (not required — phone is primary)
+
+    Business Type *
+      type: select
+      Options:
+        Select your business type
+        Restaurant / Hotel
+        Fashion / Garments
+        Kirana / Retail
+        Salon / Spa / Services
+        Wholesale / Distribution
+        Other
+
+    Number of Devices
+      type: select
+      Options:
+        How many billing devices?
+        1 device
+        2-3 devices
+        4-5 devices
+        6-10 devices
+        10+ devices
+
+    Message
+      type: textarea
+      rows: 3
+      placeholder: "Anything specific you'd 
+      like us to know about your business..."
+      not required
+
+    [Send Request] button:
+      full width, .btn .btn-primary
+      font-size: 16px, padding: 16px,
+      border-radius: 12px
+
+    Privacy note (12px, var(--text-muted),
+    text-align: center, margin-top: 12px):
+      "We'll call or WhatsApp you within 
+       4 hours on business days."
+
+  FORM VALIDATION:
+    Required fields: Full Name, Business Name,
+    Phone, Business Type
+    Phone: must match [6-9][0-9]{9}
+    On invalid submit: red border on empty 
+    fields + red helper text below each
+    On valid submit: replace form with 
+    success state (no actual API call needed)
+
+  SUCCESS STATE (shown after valid submit):
+    Green checkmark circle (60px, 
+    background: #D1FAE5, #059669 icon)
+    H3: "Request received!"
+    P: "We'll contact you on WhatsApp at 
+       {phone number entered} within 4 hours."
+    [Close] button → closes modal
+
+JAVASCRIPT for modal:
+  Function openModal(plan):
+    Sets #modal-plan-input value to plan
+    Sets #modal-plan-name text to plan
+    Sets #modal-plan-badge styling 
+    (gradient for PRO, dark for ENTERPRISE)
+    Adds .modal-open to overlay
+    Locks body scroll
+
+  Function closeModal():
+    Removes .modal-open
+    Unlocks body scroll
+    Resets form after 300ms (transition)
+
+  Both PRO and ENTERPRISE buttons call 
+  openModal('PRO') and openModal('ENTERPRISE')
+  Click overlay background: closeModal()
+  Escape key: closeModal()
+
+════════════════════════════════════════════
+VERIFY:
+  [ ] Only 2 plan cards visible (PRO + ENTERPRISE)
+  [ ] No prices anywhere on the page
+  [ ] PRO button opens modal with PRO badge
+  [ ] ENTERPRISE button opens modal with 
+      ENTERPRISE badge and dark styling
+  [ ] Form validates correctly — phone must 
+      be 10 digits starting 6-9
+  [ ] Success state shows after valid submit
+  [ ] Close button, escape key, and overlay 
+      click all close the modal
+  [ ] Page works on mobile (modal is 
+      full-width on small screens)
+  [ ] No free trial mentions anywhere
+  [ ] Hindi text renders correctly
