@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Smple Billing — Digital Billing for Every Indian Business</title>
-  <meta name="description" content="Smple Billing is a fast, modern Android POS billing app built for Indian small and medium businesses." />
+  <title>Smple Billing — Zero Typing POS for Indian Businesses</title>
+  <meta name="description" content="Bill faster with zero typing. Smple Billing is an Android POS app — tap image cards to bill, print via Bluetooth in under 3 seconds." />
   <link rel="icon" type="image/svg+xml" href="./assets/logo-placeholder.svg" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
 
-<!-- NAVBAR -->
+<!-- ===================== NAVBAR ===================== -->
 <nav class="navbar">
   <div class="container">
     <a href="./index.html" class="nav-logo">
@@ -18,14 +18,11 @@
     </a>
     <div class="nav-links">
       <a href="./index.html" class="active">Home</a>
-      <a href="./index.html#features">Features</a>
+      <a href="#features">Features</a>
       <a href="./pricing.html">Pricing</a>
       <div class="nav-dropdown">
-        <button class="nav-dropdown-toggle">
-          Industries
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-            <path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
+        <button class="nav-dropdown-toggle">Industries
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
         <div class="nav-dropdown-menu">
           <a href="./food-business.html"><span class="menu-icon">🍽️</span> Food Business</a>
@@ -48,16 +45,15 @@
   </div>
 </nav>
 
-<!-- MOBILE MENU -->
+<!-- ===================== MOBILE MENU ===================== -->
 <div class="mobile-menu" id="mobileMenu">
   <div class="mobile-menu-inner">
     <div class="mobile-menu-links">
       <a href="./index.html" class="active">Home</a>
-      <a href="./index.html#features">Features</a>
+      <a href="#features">Features</a>
       <a href="./pricing.html">Pricing</a>
       <button class="mobile-dropdown-toggle">
-        Industries
-        <span class="mob-arrow" style="display:inline-block;transition:transform 0.2s;">▾</span>
+        Industries <span class="mob-arrow" style="display:inline-block;transition:transform 0.2s;margin-left:auto;">▾</span>
       </button>
       <div class="mobile-submenu" id="mobileSubmenu">
         <a href="./food-business.html">🍽️ Food Business</a>
@@ -76,36 +72,483 @@
   </div>
 </div>
 
-<!-- MAIN CONTENT PLACEHOLDER -->
-<main style="padding-top: 72px;">
-  <section class="section" style="background: var(--bg-light); text-align: center;">
-    <div class="container">
-      <span class="badge fade-up">🇮🇳 India's Fastest Billing App</span>
-      <h1 class="fade-up fade-up-delay-1" style="margin: 20px 0 16px;">
-        Bill <span class="gradient-text">Faster.</span> Grow <span class="gradient-text">Smarter.</span>
-      </h1>
-      <p class="fade-up fade-up-delay-2 hindi" style="font-size:20px; color:var(--brand-blue); margin-bottom:16px;">
-        हर दुकान के लिए — डिजिटल बिलिंग, अभी से।
-      </p>
-      <p class="fade-up fade-up-delay-2" style="max-width:520px; margin:0 auto 32px; color:var(--text-secondary); font-size:18px;">
-        Smple Billing turns any Android phone into a powerful POS system. Create invoices in seconds — no training needed.
-      </p>
-      <div class="fade-up fade-up-delay-3" style="display:inline-flex; gap:16px; flex-wrap:wrap; justify-content:center; margin-bottom:24px;">
-        <span class="no-type-badge">👆 Zero Typing. Just Tap.</span>
+<main>
+
+<!-- ===================== SECTION 1: HERO ===================== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+
+      <!-- LEFT -->
+      <div class="hero-left">
+        <div class="fade-up">
+          <span class="no-type-badge">👆 Zero Typing. Just Tap.</span>
+        </div>
+
+        <h1 class="fade-up fade-up-delay-1">
+          Bill <span class="gradient-text">Faster.</span><br>
+          Grow <span class="gradient-text">Smarter.</span>
+        </h1>
+
+        <p class="fade-up fade-up-delay-1 hindi" style="font-size:20px;color:var(--brand-blue);font-weight:500;margin:0;">
+          हर दुकान के लिए — डिजिटल बिलिंग, अभी से।
+        </p>
+
+        <div class="differentiator-box fade-up fade-up-delay-2">
+          <div class="diff-icon">👆</div>
+          <div>
+            <p class="diff-title">No keyboard. No typing. Ever.</p>
+            <p class="diff-body">Every item in your menu is a clickable image card. Tap the item. Tap the quantity. Hit Print. That's it. Your staff needs zero training.</p>
+          </div>
+        </div>
+
+        <p class="fade-up fade-up-delay-2" style="font-size:17px;color:var(--text-secondary);max-width:520px;margin:0;line-height:1.7;">
+          Smple Billing turns any Android phone into a powerful billing machine. Add items, generate bills, and print receipts via Bluetooth in under 3 seconds.
+        </p>
+
+        <div class="trust-badges fade-up fade-up-delay-3">
+          <span class="trust-badge">⚡ Bill in under 3 seconds</span>
+          <span class="trust-badge">🖨️ Bluetooth thermal printing</span>
+          <span class="trust-badge">📱 Works offline, always</span>
+        </div>
+
+        <div class="hero-ctas fade-up fade-up-delay-3">
+          <a href="https://play.google.com/store" target="_blank" rel="noopener" class="btn-primary-lg">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.18 23.76c.28.16.6.24.93.24.36 0 .72-.1 1.04-.3L17 16.56l-3.03-3.03-10.79 10.23zm-1.55-20.4C1.24 3.7 1 4.13 1 4.6V19.4c0 .47.24.9.63 1.24l.1.08 8.26-8.26v-.2L1.73 3.28l-.1.08zm17.33 7.07l-2.36-1.33-3.37 3.38 3.37 3.37 2.38-1.34c.68-.38.68-1.7-.02-2.08zM4.11.54C3.79.34 3.43.24 3.07.24c-.33 0-.65.08-.93.24L13.9 11.24l3.03-3.03L4.11.54z"/></svg>
+            Download on Play Store
+          </a>
+          <a href="#how-it-works" class="btn-secondary-lg">See how it works</a>
+        </div>
+
+        <div class="fade-up fade-up-delay-4">
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <div class="stat-num" data-count="5000" data-suffix="+">5,000+</div>
+              <div class="stat-label">Businesses<br>Empowered</div>
+            </div>
+            <div class="hero-stat">
+              <div class="stat-num" style="color:var(--brand-blue);">0</div>
+              <div class="stat-label">Typing<br>Required</div>
+            </div>
+            <div class="hero-stat">
+              <div class="stat-num" data-count="3" data-prefix="&lt;" data-suffix=" Sec">&lt;3 Sec</div>
+              <div class="stat-label">Bill<br>Speed</div>
+            </div>
+          </div>
+          <p class="hero-stats-note">* Contact us for pricing details.</p>
+        </div>
       </div>
-      <div class="fade-up fade-up-delay-3" style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
-        <a href="https://play.google.com/store" target="_blank" rel="noopener" class="btn-primary" style="height:52px; padding:0 28px; font-size:16px;">
-          Download on Play Store
-        </a>
-        <a href="./pricing.html" class="btn-secondary" style="height:52px; padding:0 28px; font-size:16px;">
-          View Pricing
-        </a>
+
+      <!-- RIGHT: CSS Phone Mockup -->
+      <div class="hero-right fade-up fade-up-delay-2">
+        <div class="phone-frame">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="pscreen-bar">
+              <span style="font-size:13px;font-weight:700;">Fast Billing</span>
+              <span>12:45</span>
+            </div>
+            <div class="pscreen-chips">
+              <div class="pchip active">Tiffins</div>
+              <div class="pchip">Lunch</div>
+              <div class="pchip">Chicken</div>
+              <div class="pchip">Drinks</div>
+            </div>
+            <div class="pscreen-grid">
+              <div class="pitem">
+                <div class="pitem-emoji">🍚</div>
+                <div class="pitem-name">Idli (2pc)</div>
+                <div class="pitem-price">₹50</div>
+              </div>
+              <div class="pitem">
+                <div class="pitem-emoji">🥞</div>
+                <div class="pitem-name">Dosa</div>
+                <div class="pitem-price">₹80</div>
+              </div>
+              <div class="pitem">
+                <div class="pitem-emoji">☕</div>
+                <div class="pitem-name">Coffee</div>
+                <div class="pitem-price">₹30</div>
+              </div>
+              <div class="pitem" style="border-color:var(--brand-blue);box-shadow:0 0 0 1px var(--brand-blue);">
+                <div class="pitem-emoji">🍗</div>
+                <div class="pitem-name">Chicken</div>
+                <div class="pitem-price">₹180</div>
+              </div>
+              <div class="pitem">
+                <div class="pitem-emoji">🥚</div>
+                <div class="pitem-name">Egg Rice</div>
+                <div class="pitem-price">₹100</div>
+              </div>
+              <div class="pitem">
+                <div class="pitem-emoji">🍱</div>
+                <div class="pitem-name">Thali</div>
+                <div class="pitem-price">₹120</div>
+              </div>
+            </div>
+            <div class="pscreen-bottom">
+              <div class="ppay-chip active">UPI</div>
+              <div class="ppay-chip">Cash</div>
+              <div class="pkot-btn">KOT</div>
+              <div class="pbill-btn">Bill ▶</div>
+            </div>
+          </div>
+        </div>
+        <p class="phone-caption">Every item is a tap — no keyboard, no typing.</p>
+        <div class="android-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#3DDC84"><path d="M17.523 15.34l1.57 2.72c.1.17.04.39-.13.49-.17.1-.39.04-.49-.13l-1.59-2.74c-1.17.53-2.5.83-3.9.83s-2.73-.3-3.9-.83l-1.59 2.74c-.1.17-.32.23-.49.13-.17-.1-.23-.32-.13-.49l1.57-2.72C6.44 14.12 5 11.85 5 9.25h14c0 2.6-1.44 4.87-3.477 6.09zM10.25 11.5c0 .414-.336.75-.75.75s-.75-.336-.75-.75.336-.75.75-.75.75.336.75.75zm5 0c0 .414-.336.75-.75.75s-.75-.336-.75-.75.336-.75.75-.75.75.336.75.75zM7.4 8.5L5.8 5.8c-.1-.17-.04-.39.13-.49.17-.1.39-.04.49.13l1.62 2.8C9.09 7.77 10.5 7.5 12 7.5s2.91.27 3.96.74l1.62-2.8c.1-.17.32-.23.49-.13.17.1.23.32.13.49L16.6 8.5H7.4z"/></svg>
+          Available on Android
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SECTION 2: TRUST BAR ===================== -->
+<div class="trust-bar">
+  <div class="container">
+    <span class="trust-bar-label">Trusted by businesses across India</span>
+    <div class="trust-bar-items">
+      <span class="trust-bar-item"><span class="tbi-emoji">🍽️</span> Restaurants</span>
+      <span class="trust-bar-item"><span class="tbi-emoji">👗</span> Fashion</span>
+      <span class="trust-bar-item"><span class="tbi-emoji">🛒</span> Kirana</span>
+      <span class="trust-bar-item"><span class="tbi-emoji">✂️</span> Salons</span>
+      <span class="trust-bar-item"><span class="tbi-emoji">📦</span> Wholesale</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SECTION 3: ZERO-TYPING ADVANTAGE ===================== -->
+<section class="section zero-typing-section" id="zero-typing">
+  <div class="container">
+    <div style="text-align:center; margin-bottom:12px;">
+      <span class="section-tag fade-up">THE SMPLE DIFFERENCE</span>
+      <h2 class="fade-up fade-up-delay-1" style="max-width:600px;margin:8px auto 10px;">
+        Your competitors are still typing.<br>You're already done.
+      </h2>
+      <p class="fade-up fade-up-delay-1 hindi" style="font-size:20px;color:rgba(255,255,255,0.80);font-weight:500;">
+        टाइपिंग नहीं — बस एक टैप।
+      </p>
+    </div>
+
+    <div class="comparison-grid">
+      <div class="comparison-card old-way-card fade-up fade-up-delay-1">
+        <div class="comparison-card-title">❌ Traditional billing software</div>
+        <div class="comparison-list">
+          <div class="comparison-item"><span class="ci-bad">✗</span> Type item name manually every bill</div>
+          <div class="comparison-item"><span class="ci-bad">✗</span> Remember prices by heart</div>
+          <div class="comparison-item"><span class="ci-bad">✗</span> 1–2 minutes per transaction</div>
+          <div class="comparison-item"><span class="ci-bad">✗</span> Staff needs weeks of training</div>
+          <div class="comparison-item"><span class="ci-bad">✗</span> Errors during rush hours</div>
+          <div class="comparison-item"><span class="ci-bad">✗</span> Customer queue grows longer</div>
+        </div>
+      </div>
+      <div class="comparison-card smple-way-card fade-up fade-up-delay-2">
+        <div class="comparison-card-title">✅ Smple Billing</div>
+        <div class="comparison-list">
+          <div class="comparison-item"><span class="ci-good">✓</span> Tap an image card — item added instantly</div>
+          <div class="comparison-item"><span class="ci-good">✓</span> Prices pre-set, auto-calculated</div>
+          <div class="comparison-item"><span class="ci-good">✓</span> Bill printed in under 3 seconds</div>
+          <div class="comparison-item"><span class="ci-good">✓</span> Zero training — anyone can use it in minutes</div>
+          <div class="comparison-item"><span class="ci-good">✓</span> Zero errors — no manual calculations</div>
+          <div class="comparison-item"><span class="ci-good">✓</span> Queue clears faster, customers happy</div>
+        </div>
       </div>
     </div>
-  </section>
+
+    <div class="big-stat-block fade-up">
+      <div class="big-stat-num" data-count="83" data-suffix="%">83%</div>
+      <div class="big-stat-label">faster than keyboard-based billing</div>
+      <div class="big-stat-sub">Average across 1,000+ Smple Billing users</div>
+      <a href="https://play.google.com/store" target="_blank" rel="noopener" class="btn-white">
+        See it in action — Download Free
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SECTION 4: HOW IT WORKS ===================== -->
+<section class="section" id="how-it-works" style="background:var(--bg-light);">
+  <div class="container">
+    <div style="text-align:center;">
+      <span class="section-tag fade-up">AS SIMPLE AS 1-2-3</span>
+      <h2 class="fade-up fade-up-delay-1">Start billing in minutes, not days</h2>
+    </div>
+
+    <div class="steps-flow">
+      <div class="step fade-up fade-up-delay-1">
+        <div class="step-icon-circle">📱</div>
+        <span class="step-num">Step 1</span>
+        <h4>Download &amp; Setup</h4>
+        <p>Install Smple Billing from Play Store. Add your shop name and logo in 2 minutes.</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step fade-up fade-up-delay-2">
+        <div class="step-icon-circle">🖼️</div>
+        <span class="step-num">Step 2</span>
+        <h4>Add Items as Image Cards</h4>
+        <p>Upload a photo for each item — or use the built-in emoji. Set the price once. Never type it again.</p>
+        <span class="no-type-badge" style="font-size:12px;padding:5px 12px;">👆 Zero Typing. Just Tap.</span>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step fade-up fade-up-delay-3">
+        <div class="step-icon-circle">🖨️</div>
+        <span class="step-num">Step 3</span>
+        <h4>Tap. Confirm. Print.</h4>
+        <p>Cashier taps the item image. Bill totals automatically. Bluetooth printer prints the receipt in under 3 seconds.</p>
+      </div>
+    </div>
+
+    <div style="text-align:center;" class="fade-up">
+      <a href="https://play.google.com/store" target="_blank" rel="noopener" class="btn-primary-lg">Download Free Trial</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SECTION 5: FEATURES GRID ===================== -->
+<section class="section" id="features" style="background:#fff;">
+  <div class="container">
+    <div style="text-align:center;">
+      <span class="section-tag fade-up">FEATURES</span>
+      <h2 class="fade-up fade-up-delay-1">
+        Everything your <span class="gradient-text">business</span> needs
+      </h2>
+    </div>
+
+    <div class="features-grid">
+
+      <!-- Card 1: Zero Typing (FEATURED) -->
+      <div class="feature-card featured fade-up fade-up-delay-1">
+        <div class="feature-icon-circle icon-blue">👆</div>
+        <h5>Zero Typing. Always.</h5>
+        <p>Every item is an image card. Tap to add. Tap +/− for quantity. That's the entire billing flow. No keyboard ever appears during a sale.</p>
+        <span class="no-type-badge" style="font-size:12px;padding:5px 12px;align-self:flex-start;">👆 Zero Typing. Just Tap.</span>
+      </div>
+
+      <!-- Card 2: 3-Second Bill -->
+      <div class="feature-card fade-up fade-up-delay-2">
+        <div class="feature-icon-circle icon-orange">⚡</div>
+        <h5>Bill Printed in 3 Seconds</h5>
+        <p>From first tap to printed receipt — under 3 seconds. Handle 200+ customers daily without any slowdown.</p>
+      </div>
+
+      <!-- Card 3: KOT Printing -->
+      <div class="feature-card fade-up fade-up-delay-3">
+        <div class="feature-icon-circle icon-green">🍳</div>
+        <h5>Kitchen Order Tickets</h5>
+        <p>KOT prints to a second kitchen printer the moment the order is confirmed. Cook starts before billing is even complete.</p>
+      </div>
+
+      <!-- Card 4: Offline First -->
+      <div class="feature-card fade-up fade-up-delay-1">
+        <div class="feature-icon-circle icon-purple">📡</div>
+        <h5>Works Without Internet</h5>
+        <p>Bills save locally first. Syncs to cloud when connected. Never lose a transaction, even during network outages.</p>
+      </div>
+
+      <!-- Card 5: Weight & Kg Billing -->
+      <div class="feature-card fade-up fade-up-delay-2">
+        <div class="feature-icon-circle icon-teal">⚖️</div>
+        <h5>Weight &amp; Kg Billing</h5>
+        <p>Enter weight in kg or by rupee amount. Price is calculated automatically. Perfect for chicken centres, meat shops, and kirana stores.</p>
+      </div>
+
+      <!-- Card 6: Daily Reports -->
+      <div class="feature-card fade-up fade-up-delay-3">
+        <div class="feature-icon-circle icon-navy">📊</div>
+        <h5>Daily Sales Reports</h5>
+        <p>Total sales, payment-wise breakup, top-selling items, bill history. Share your day's report on WhatsApp in one tap.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SECTION 6: INDUSTRIES ===================== -->
+<section class="section" style="background:var(--bg-light);">
+  <div class="container">
+    <div style="text-align:center;">
+      <span class="section-tag fade-up">INDUSTRIES WE SERVE</span>
+      <h2 class="fade-up fade-up-delay-1">Built for every Indian business</h2>
+      <p class="fade-up fade-up-delay-1 hindi" style="font-size:20px;color:var(--brand-blue);font-weight:500;margin-top:6px;">
+        हर व्यापार के लिए बना
+      </p>
+    </div>
+
+    <div class="industries-row">
+      <a href="./food-business.html" class="industry-card fade-up fade-up-delay-1" style="--accent:#F97316;">
+        <div class="industry-emoji">🍽️</div>
+        <div class="industry-stat">Bill 200+ customers/day</div>
+        <div class="industry-sub">Zero typing, even at peak hours</div>
+        <div class="industry-cta">See how →</div>
+      </a>
+      <a href="./fashion.html" class="industry-card fade-up fade-up-delay-2" style="--accent:#EC4899;">
+        <div class="industry-emoji">👗</div>
+        <div class="industry-stat">GST billing + barcode</div>
+        <div class="industry-sub">Image cards for every outfit</div>
+        <div class="industry-cta">See how →</div>
+      </a>
+      <a href="./retail.html" class="industry-card fade-up fade-up-delay-3" style="--accent:#10B981;">
+        <div class="industry-emoji">🛒</div>
+        <div class="industry-stat">10,000+ items supported</div>
+        <div class="industry-sub">Search, tap, done</div>
+        <div class="industry-cta">See how →</div>
+      </a>
+      <a href="./services.html" class="industry-card fade-up fade-up-delay-4" style="--accent:#8B5CF6;">
+        <div class="industry-emoji">✂️</div>
+        <div class="industry-stat">Digital receipts, pro branding</div>
+        <div class="industry-sub">Service cards, one tap billing</div>
+        <div class="industry-cta">See how →</div>
+      </a>
+      <a href="./wholesale.html" class="industry-card fade-up fade-up-delay-5" style="--accent:#1B2B6B;">
+        <div class="industry-emoji">📦</div>
+        <div class="industry-stat" style="font-size:13px;color:var(--text-muted);">Wholesale &amp; Distributors</div>
+        <div class="industry-sub">GST invoices in seconds</div>
+        <div class="industry-cta">See how →</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SECTION 7: METRICS ===================== -->
+<section class="section metrics-section">
+  <div class="container">
+    <div style="text-align:center;">
+      <span class="section-tag fade-up">BY THE NUMBERS</span>
+      <h2 class="fade-up fade-up-delay-1">Businesses across India trust Smple Billing</h2>
+    </div>
+
+    <div class="metrics-grid">
+      <div class="metric-card fade-up fade-up-delay-1">
+        <div class="metric-num" data-count="100000" data-suffix="+">1,00,000+</div>
+        <div class="metric-label">Businesses<br>Empowered</div>
+      </div>
+      <div class="metric-card zero-keys fade-up fade-up-delay-2">
+        <div class="metric-num" style="font-size:56px;">0</div>
+        <span class="metric-underline"></span>
+        <div class="metric-label">Keys Typed<br>Per Bill</div>
+        <div class="zero-badge">👆 The world's first truly zero-typing POS</div>
+      </div>
+      <div class="metric-card fade-up fade-up-delay-3">
+        <div class="metric-num">&lt;3 Sec</div>
+        <div class="metric-label">Average Bill<br>Print Speed</div>
+      </div>
+      <div class="metric-card fade-up fade-up-delay-4">
+        <div class="metric-num" data-count="4.8" data-suffix="/5">4.8/5</div>
+        <div class="metric-label">App<br>Rating</div>
+      </div>
+    </div>
+
+    <div class="testimonials-grid">
+      <div class="testimonial-card fade-up fade-up-delay-1">
+        <div class="testimonial-quote">Billing jo pehle 10 minute leta tha, ab 30 second mein hota hai. Staff ko sikhana bhi nahi pada.</div>
+        <div class="testimonial-author">— Ravi Kumar, Restaurant Owner, Hyderabad</div>
+      </div>
+      <div class="testimonial-card fade-up fade-up-delay-2">
+        <div class="testimonial-quote">Meri dukaan mein koi bhi cashier ban sakta hai — bas photo pe tap karo, bill print ho jaata hai.</div>
+        <div class="testimonial-author">— Priya Sharma, Salon Owner, Chennai</div>
+      </div>
+      <div class="testimonial-card fade-up fade-up-delay-3">
+        <div class="testimonial-quote">Pehle customers queue mein frustrate hote the. Ab bill itni jaldi aata hai, unhe pata bhi nahi chalta.</div>
+        <div class="testimonial-author">— Suresh Patel, Kirana Owner, Surat</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SECTION 8: PRICING TEASER ===================== -->
+<section class="section" style="background:var(--bg-light);">
+  <div class="container">
+    <div style="text-align:center;">
+      <span class="section-tag fade-up">PRICING</span>
+      <h2 class="fade-up fade-up-delay-1">Simple pricing. No hidden charges.</h2>
+      <p class="fade-up fade-up-delay-1 hindi" style="font-size:18px;color:var(--brand-blue);font-weight:500;margin-top:6px;">
+        साफ दाम, कोई छुपा हुआ चार्ज नहीं।
+      </p>
+    </div>
+
+    <div class="pricing-grid">
+      <!-- Basic -->
+      <div class="pricing-card fade-up fade-up-delay-1">
+        <div class="pricing-plan-name">Basic</div>
+        <div class="pricing-price-placeholder">Contact Us <span>for pricing</span></div>
+        <div class="pricing-divider"></div>
+        <div class="pricing-feature-list">
+          <div class="pricing-feature"><span class="pricing-check">✓</span> Up to 100 items</div>
+          <div class="pricing-feature"><span class="pricing-check">✓</span> Single device billing</div>
+          <div class="pricing-feature"><span class="pricing-check">✓</span> Basic sales reports</div>
+          <div class="pricing-feature"><span class="pricing-check">✓</span> Bluetooth printing</div>
+          <div class="pricing-feature"><span class="pricing-check">✓</span> Email support</div>
+        </div>
+        <a href="./contact.html" class="btn-secondary" style="width:100%;height:44px;font-size:14px;">Get Started</a>
+      </div>
+
+      <!-- Pro (Popular) -->
+      <div class="pricing-card popular fade-up fade-up-delay-2">
+        <div class="most-popular-badge">⭐ Most Popular</div>
+        <div class="pricing-plan-name">Pro</div>
+        <div class="pricing-price-placeholder">Contact Us <span>for pricing</span></div>
+        <div class="pricing-divider"></div>
+        <div class="pricing-feature-list">
+          <div class="pricing-feature"><span class="pricing-check">✓</span> Up to 1,000 items</div>
+          <div class="pricing-feature"><span class="pricing-check">✓</span> 3 devices included</div>
+          <div class="pricing-feature"><span class="pricing-check">✓</span> KOT kitchen printing</div>
+          <div class="pricing-feature"><span class="pricing-check">✓</span> WhatsApp daily reports</div>
+          <div class="pricing-feature"><span class="pricing-check">✓</span> GST billing support</div>
+          <div class="pricing-feature"><span class="pricing-check">✓</span> Priority support</div>
+        </div>
+        <a href="./contact.html" class="btn-primary" style="width:100%;height:44px;font-size:14px;">Get Started</a>
+      </div>
+
+      <!-- Business -->
+      <div class="pricing-card fade-up fade-up-delay-3">
+        <div class="pricing-plan-name">Business</div>
+        <div class="pricing-price-placeholder">Contact Us <span>for pricing</span></div>
+        <div class="pricing-divider"></div>
+        <div class="pricing-feature-list">
+          <div class="pricing-feature"><span class="pricing-check">✓</span> Unlimited items</div>
+          <div class="pricing-feature"><span class="pricing-check">✓</span> Unlimited devices</div>
+          <div class="pricing-feature"><span class="pricing-check">✓</span> Custom branding</div>
+          <div class="pricing-feature"><span class="pricing-check">✓</span> Advanced analytics</div>
+          <div class="pricing-feature"><span class="pricing-check">✓</span> API access</div>
+          <div class="pricing-feature"><span class="pricing-check">✓</span> Dedicated onboarding</div>
+        </div>
+        <a href="./contact.html" class="btn-secondary" style="width:100%;height:44px;font-size:14px;">Talk to Sales</a>
+      </div>
+    </div>
+
+    <p class="fade-up" style="text-align:center;font-size:14px;color:var(--text-muted);margin-top:24px;">
+      All plans include a 14-day free trial. No credit card required.
+    </p>
+  </div>
+</section>
+
+<!-- ===================== SECTION 9: FINAL CTA ===================== -->
+<section class="final-cta fade-up">
+  <div class="container">
+    <h2>Ready to go digital?</h2>
+    <span class="hindi-sub hindi">आज ही शुरू करें — मुफ्त में।</span>
+    <p class="cta-body">
+      No keyboard. No training. No complexity.<br>
+      Just tap, print, and bill — from day one.
+    </p>
+    <div class="final-cta-buttons">
+      <a href="https://play.google.com/store" target="_blank" rel="noopener" class="btn-white">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.18 23.76c.28.16.6.24.93.24.36 0 .72-.1 1.04-.3L17 16.56l-3.03-3.03-10.79 10.23zm-1.55-20.4C1.24 3.7 1 4.13 1 4.6V19.4c0 .47.24.9.63 1.24l.1.08 8.26-8.26v-.2L1.73 3.28l-.1.08zm17.33 7.07l-2.36-1.33-3.37 3.38 3.37 3.37 2.38-1.34c.68-.38.68-1.7-.02-2.08zM4.11.54C3.79.34 3.43.24 3.07.24c-.33 0-.65.08-.93.24L13.9 11.24l3.03-3.03L4.11.54z"/></svg>
+        Download on Play Store
+      </a>
+      <a href="https://wa.me/918790085011" target="_blank" rel="noopener" class="btn-whatsapp">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Talk to us on WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
 </main>
 
-<!-- FOOTER -->
+<!-- ===================== FOOTER ===================== -->
 <footer class="footer">
   <div class="container">
     <div class="footer-grid">
@@ -132,7 +575,7 @@
       <div class="footer-col">
         <h4>Product</h4>
         <ul>
-          <li><a href="./index.html#features">Features</a></li>
+          <li><a href="#features">Features</a></li>
           <li><a href="./pricing.html">Pricing</a></li>
           <li><a href="https://play.google.com/store" target="_blank" rel="noopener">Download App</a></li>
         </ul>
