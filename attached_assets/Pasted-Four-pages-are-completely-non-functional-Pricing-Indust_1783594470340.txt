@@ -1,0 +1,95 @@
+Four pages are completely non-functional:
+Pricing, Industries dropdown, About, Contact.
+Fix all of them. This is likely a combination 
+of missing files, incorrect href paths, and 
+possibly JS errors blocking navigation.
+
+Do NOT redesign these pages — just make them 
+load correctly first.
+
+# STEP 1: Audit what files actually exist
+
+Run: ls -la *.html
+
+Paste the complete output. This tells us 
+immediately which pages are missing files 
+vs which have broken links.
+
+# STEP 2: Audit all navigation links
+
+Open the shared navbar (in index.html or 
+a shared nav include) and paste every 
+href value for:
+  - Pricing link
+  - Industries dropdown links (all 5)
+  - About link
+  - Contact link
+
+Check: do these href values exactly match 
+the filenames from Step 1?
+Example mismatches to look for:
+  href="about.html" but file is "About.html"
+  href="/pricing" but file is "pricing.html"
+  href="food-business" but file is 
+  "food-business.html"
+
+List every mismatch found.
+
+# STEP 3: Check for JS errors blocking navigation
+
+Open browser console on index.html.
+Click each broken nav link and note any 
+JS errors that appear.
+Paste complete console output.
+
+# STEP 4: Fix all issues found
+
+Based on Steps 1-3:
+
+  If files are missing: create them.
+    Each missing page needs at minimum:
+    - Correct navbar with working links
+    - A placeholder hero section with the 
+      page title and "Coming Soon" or 
+      actual content
+    - Footer
+    No broken page should be a 404 or blank.
+
+  If hrefs are wrong: fix all href values 
+  in the navbar to exactly match actual 
+  filenames. Fix in every HTML file since 
+  navbar is duplicated across pages.
+
+  If JS errors: fix the specific error 
+  before touching anything else.
+
+# STEP 5: Test every link manually
+
+After fixes, click every navigation item:
+  Home ✓
+  Features → scrolls to #features on index.html ✓
+  Pricing → pricing.html loads ✓
+  Industries → dropdown appears ✓
+  Industries > Food Business → 
+    food-business.html loads ✓
+  Industries > Fashion → fashion.html loads ✓
+  Industries > Retail → retail.html loads ✓
+  Industries > Services → services.html loads ✓
+  Industries > Wholesale → wholesale.html loads ✓
+  About → about.html loads ✓
+  Contact → contact.html loads ✓
+
+Report which ones pass and which still fail 
+after your fixes. Do not mark this complete 
+until all 11 above return a loaded page 
+with no 404 or blank screen.
+
+# STEP 6: Ensure navbar is consistent
+
+Once all pages load, confirm the navbar 
+on EVERY page has identical, correct links.
+If the navbar is copy-pasted across files 
+(not a shared include), update it in all 
+files simultaneously — not just index.html.
+
+List every file you updated the navbar in.

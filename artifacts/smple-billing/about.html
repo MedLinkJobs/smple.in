@@ -4,9 +4,245 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>About — Smple Billing</title>
+  <meta name="description" content="We built Smple Billing so Indian shop owners never have to type a price again." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
   <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .page-hero { background: var(--grad-hero); padding: 140px 0 80px; position: relative; overflow: hidden; text-align: center; }
+    .values-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-top: 56px; }
+    .value-card { text-align: center; padding: 32px 24px; border: 1px solid var(--light-border); border-radius: var(--radius-lg); background: #fff; box-shadow: var(--shadow-card); }
+    .value-icon { font-size: 36px; margin-bottom: 16px; }
+    .value-title { font-size: 18px; font-weight: 700; color: var(--text-primary); margin-bottom: 8px; }
+    .value-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+    .story-section { background: var(--brand-dark); padding: 80px 0; position: relative; overflow: hidden; }
+    .story-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .story-stat-row { display: flex; gap: 40px; margin-top: 40px; flex-wrap: wrap; }
+    .story-stat { text-align: left; }
+    .story-stat-num { font-size: 40px; font-weight: 700; letter-spacing: -1px; }
+    .story-stat-label { font-size: 13px; color: var(--text-on-dark-muted); margin-top: 4px; }
+    @media (max-width: 768px) { .values-grid { grid-template-columns: 1fr; } .story-inner { grid-template-columns: 1fr; gap: 40px; } }
+  </style>
 </head>
 <body>
-  <script src="./main.js"></script>
+
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="./index.html" class="nav-logo">
+        <img src="./assets/logo.svg" alt="Smple Billing" height="36"
+          onerror="this.style.display='none';document.getElementById('logo-fallback').style.display='inline';" />
+        <span class="logo-text" id="logo-fallback" style="display:none;">smple<span>billing</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="./index.html">Home</a>
+        <a href="./index.html#features">Features</a>
+        <a href="./pricing.html">Pricing</a>
+        <div class="nav-dropdown">
+          <button class="nav-dropdown-toggle">Industries <i class="ti ti-chevron-down" style="font-size:11px;"></i></button>
+          <div class="nav-dropdown-menu">
+            <a href="./food-business.html"><i class="ti ti-tools-kitchen-2"></i> Food Business</a>
+            <a href="./fashion.html"><i class="ti ti-hanger"></i> Fashion</a>
+            <a href="./retail.html"><i class="ti ti-shopping-cart"></i> Retail</a>
+            <a href="./services.html"><i class="ti ti-scissors"></i> Services</a>
+            <a href="./wholesale.html"><i class="ti ti-package"></i> Wholesale</a>
+          </div>
+        </div>
+        <a href="./about.html" class="active">About</a>
+        <a href="./contact.html">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <a href="./contact.html" class="btn btn-glass">Contact Sales</a>
+        <a href="https://play.google.com/store" target="_blank" rel="noopener" class="btn btn-primary">
+          <i class="ti ti-brand-google-play"></i> Download App
+        </a>
+      </div>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <i class="ti ti-menu-2"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <div class="mobile-menu-links">
+    <a href="./index.html">Home</a>
+    <a href="./index.html#features">Features</a>
+    <a href="./pricing.html">Pricing</a>
+    <button class="mobile-submenu-toggle" id="mobile-industries-toggle">Industries <i class="ti ti-chevron-down"></i></button>
+    <div class="mobile-submenu" id="mobile-industries-submenu">
+      <a href="./food-business.html">🍽️&nbsp; Food Business</a>
+      <a href="./fashion.html">👗&nbsp; Fashion</a>
+      <a href="./retail.html">🛒&nbsp; Retail</a>
+      <a href="./services.html">✂️&nbsp; Services</a>
+      <a href="./wholesale.html">📦&nbsp; Wholesale</a>
+    </div>
+    <a href="./about.html" class="active">About</a>
+    <a href="./contact.html">Contact</a>
+  </div>
+  <div class="mobile-menu-actions">
+    <a href="./contact.html" class="btn btn-glass">Contact Sales</a>
+    <a href="https://play.google.com/store" target="_blank" rel="noopener" class="btn btn-primary">
+      <i class="ti ti-brand-google-play"></i> Download App
+    </a>
+  </div>
+</div>
+
+<main>
+
+<section class="page-hero noise-overlay">
+  <div class="glow-orb glow-blue" style="width:500px;height:500px;top:-100px;left:-100px;opacity:0.4;position:absolute;"></div>
+  <div class="container" style="position:relative;z-index:1;">
+    <span class="eyebrow reveal">OUR STORY</span>
+    <h1 class="headline-hero reveal reveal-delay-1" style="font-size:clamp(36px,5vw,64px);">
+      Built for the<br><span class="text-gradient">corner shop.</span>
+    </h1>
+    <p class="body-dark reveal reveal-delay-2" style="margin:16px auto 0;text-align:center;max-width:540px;">
+      We watched shop owners type item names, forget prices, and keep customers waiting. We built Smple Billing so they never have to again.
+    </p>
+  </div>
+</section>
+
+<!-- Values -->
+<section class="section" style="background:var(--light-surface);">
+  <div class="container">
+    <div style="text-align:center;">
+      <span class="eyebrow eyebrow-dark reveal">OUR VALUES</span>
+      <h2 class="headline-section reveal reveal-delay-1" style="font-size:clamp(28px,3vw,44px);">What we stand for</h2>
+    </div>
+    <div class="values-grid">
+      <div class="value-card reveal reveal-delay-1">
+        <div class="value-icon">🇮🇳</div>
+        <div class="value-title">Made for Bharat</div>
+        <div class="value-desc">Built ground-up for Indian SMBs — works in Hindi, works offline, prints on Bluetooth printers.</div>
+      </div>
+      <div class="value-card reveal reveal-delay-2">
+        <div class="value-icon">⚡</div>
+        <div class="value-title">Speed first</div>
+        <div class="value-desc">Every design decision starts with one question: does this make billing faster? If not, it doesn't ship.</div>
+      </div>
+      <div class="value-card reveal reveal-delay-3">
+        <div class="value-icon">🤝</div>
+        <div class="value-title">Owner-friendly</div>
+        <div class="value-desc">No complicated onboarding. If a new staff member can't use it in 5 minutes, we've failed.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Story -->
+<section class="story-section">
+  <div class="glow-orb glow-blue" style="width:400px;height:400px;top:50%;left:-100px;transform:translateY(-50%);opacity:0.3;position:absolute;"></div>
+  <div class="container" style="position:relative;z-index:1;">
+    <div class="story-inner">
+      <div class="reveal">
+        <span class="eyebrow">THE MISSION</span>
+        <h2 style="font-size:clamp(28px,3vw,44px);font-weight:700;color:#fff;line-height:1.1;margin-top:12px;">
+          Zero typing for<br>every Indian business.
+        </h2>
+        <p style="color:var(--text-on-dark-secondary);font-size:16px;line-height:1.7;margin-top:16px;">
+          India has over 60 million small businesses. Most still bill manually — typing names, remembering prices, making mistakes. We're fixing that one tap at a time.
+        </p>
+        <p class="hindi" style="color:var(--text-on-dark-muted);font-size:16px;margin-top:12px;">
+          "हर दुकानदार का सपना — बिना टाइपिंग के, बिना गलती के।"
+        </p>
+        <div class="story-stat-row">
+          <div class="story-stat">
+            <div class="story-stat-num text-gradient" data-count="100000" data-suffix="+">1,00,000+</div>
+            <div class="story-stat-label">businesses using Smple</div>
+          </div>
+          <div class="story-stat">
+            <div class="story-stat-num" style="color:#4DABF7;">4.8★</div>
+            <div class="story-stat-label">Play Store rating</div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <div class="glass-card" style="padding:32px;">
+          <div style="font-size:40px;margin-bottom:16px;">💡</div>
+          <p style="font-size:16px;color:var(--text-on-dark-secondary);line-height:1.7;font-style:italic;">
+            "I saw a restaurant owner in Hyderabad typing each dish name while 8 customers waited. She was stressed, making mistakes, losing customers. That moment is why we built this."
+          </p>
+          <p style="font-size:13px;color:var(--text-on-dark-muted);margin-top:16px;font-weight:600;">— Founder, Smple Billing</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="final-cta noise-overlay">
+  <div class="container" style="position:relative;z-index:1;">
+    <span class="cta-eyebrow reveal">JOIN US</span>
+    <h2 class="cta-headline reveal reveal-delay-1">1,00,000+ businesses.<br><span class="text-gradient">Be next.</span></h2>
+    <div class="cta-buttons reveal reveal-delay-2">
+      <a href="https://play.google.com/store" target="_blank" rel="noopener" class="btn btn-white">
+        <i class="ti ti-brand-google-play"></i> Download Free
+      </a>
+      <a href="./contact.html" class="btn btn-whatsapp">
+        <i class="ti ti-brand-whatsapp"></i> WhatsApp Us
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="./index.html" class="nav-logo">
+          <img src="./assets/logo.svg" alt="Smple Billing" height="32"
+            onerror="this.style.display='none';document.getElementById('footer-logo-fallback').style.display='inline';" />
+          <span class="logo-text" id="footer-logo-fallback" style="display:none;font-size:18px;">smple<span>billing</span></span>
+        </a>
+        <p class="footer-tagline">Digital billing for every Indian business.</p>
+        <span class="footer-hindi hindi">हर दुकान के लिए डिजिटल बिलिंग।</span>
+        <div class="footer-social">
+          <a href="#" class="social-btn" aria-label="Instagram"><i class="ti ti-brand-instagram"></i></a>
+          <a href="#" class="social-btn" aria-label="LinkedIn"><i class="ti ti-brand-linkedin"></i></a>
+          <a href="#" class="social-btn" aria-label="YouTube"><i class="ti ti-brand-youtube"></i></a>
+        </div>
+      </div>
+      <div>
+        <span class="footer-heading">Product</span>
+        <div class="footer-links">
+          <a href="./index.html#features" class="footer-link">Features</a>
+          <a href="./pricing.html" class="footer-link">Pricing</a>
+          <a href="https://play.google.com/store" target="_blank" rel="noopener" class="footer-link">Download App</a>
+        </div>
+      </div>
+      <div>
+        <span class="footer-heading">Industries</span>
+        <div class="footer-links">
+          <a href="./food-business.html" class="footer-link">Food Business</a>
+          <a href="./fashion.html" class="footer-link">Fashion</a>
+          <a href="./retail.html" class="footer-link">Retail</a>
+          <a href="./services.html" class="footer-link">Services</a>
+          <a href="./wholesale.html" class="footer-link">Wholesale</a>
+        </div>
+      </div>
+      <div>
+        <span class="footer-heading">Support</span>
+        <div class="footer-links">
+          <a href="./about.html" class="footer-link">About Us</a>
+          <a href="./contact.html" class="footer-link">Contact Us</a>
+          <a href="tel:+918790085011" class="footer-link"><i class="ti ti-phone"></i> +91 87900 85011</a>
+          <a href="mailto:support@smple.in" class="footer-link"><i class="ti ti-mail"></i> support@smple.in</a>
+          <a href="https://wa.me/918790085011" target="_blank" rel="noopener" class="footer-link footer-link-whatsapp"><i class="ti ti-brand-whatsapp"></i> WhatsApp</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Smple Billing. All rights reserved.</p>
+      <p>Made with ❤️ in India 🇮🇳</p>
+    </div>
+  </div>
+</footer>
+
+<script src="./animations.js"></script>
 </body>
 </html>

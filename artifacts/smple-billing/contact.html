@@ -4,9 +4,273 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Contact — Smple Billing</title>
+  <meta name="description" content="Get in touch with the Smple Billing team. Call, WhatsApp or email us." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
   <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .page-hero { background: var(--grad-hero); padding: 140px 0 80px; position: relative; overflow: hidden; text-align: center; }
+    .contact-section { background: var(--light-surface); padding: 80px 0; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 48px; align-items: start; margin-top: 56px; }
+    .contact-info-card { background: #fff; border: 1px solid var(--light-border); border-radius: var(--radius-lg); padding: 32px; box-shadow: var(--shadow-card); }
+    .contact-info-item { display: flex; align-items: flex-start; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--light-border); }
+    .contact-info-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .contact-info-icon { width: 40px; height: 40px; border-radius: 50%; background: var(--grad-brand); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .contact-info-icon i { color: #fff; font-size: 18px; }
+    .contact-info-label { font-size: 12px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+    .contact-info-value { font-size: 15px; font-weight: 500; color: var(--text-primary); text-decoration: none; }
+    .contact-info-value:hover { color: var(--brand-blue); }
+    .contact-form-card { background: #fff; border: 1px solid var(--light-border); border-radius: var(--radius-lg); padding: 36px; box-shadow: var(--shadow-card); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { margin-bottom: 20px; }
+    .form-label { display: block; font-size: 13px; font-weight: 600; color: var(--text-secondary); margin-bottom: 6px; }
+    .form-input { width: 100%; padding: 12px 16px; border: 1px solid var(--light-border); border-radius: var(--radius-sm); font-family: 'Inter', sans-serif; font-size: 14px; color: var(--text-primary); background: #fff; outline: none; transition: border-color 0.2s; }
+    .form-input:focus { border-color: var(--brand-blue); box-shadow: 0 0 0 3px rgba(59,91,219,0.08); }
+    .form-input::placeholder { color: var(--text-muted); }
+    textarea.form-input { min-height: 120px; resize: vertical; }
+    select.form-input { cursor: pointer; }
+    @media (max-width: 768px) { .contact-grid { grid-template-columns: 1fr; } .form-row { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body>
-  <script src="./main.js"></script>
+
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="./index.html" class="nav-logo">
+        <img src="./assets/logo.svg" alt="Smple Billing" height="36"
+          onerror="this.style.display='none';document.getElementById('logo-fallback').style.display='inline';" />
+        <span class="logo-text" id="logo-fallback" style="display:none;">smple<span>billing</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="./index.html">Home</a>
+        <a href="./index.html#features">Features</a>
+        <a href="./pricing.html">Pricing</a>
+        <div class="nav-dropdown">
+          <button class="nav-dropdown-toggle">Industries <i class="ti ti-chevron-down" style="font-size:11px;"></i></button>
+          <div class="nav-dropdown-menu">
+            <a href="./food-business.html"><i class="ti ti-tools-kitchen-2"></i> Food Business</a>
+            <a href="./fashion.html"><i class="ti ti-hanger"></i> Fashion</a>
+            <a href="./retail.html"><i class="ti ti-shopping-cart"></i> Retail</a>
+            <a href="./services.html"><i class="ti ti-scissors"></i> Services</a>
+            <a href="./wholesale.html"><i class="ti ti-package"></i> Wholesale</a>
+          </div>
+        </div>
+        <a href="./about.html">About</a>
+        <a href="./contact.html" class="active">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <a href="./contact.html" class="btn btn-glass">Contact Sales</a>
+        <a href="https://play.google.com/store" target="_blank" rel="noopener" class="btn btn-primary">
+          <i class="ti ti-brand-google-play"></i> Download App
+        </a>
+      </div>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <i class="ti ti-menu-2"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <div class="mobile-menu-links">
+    <a href="./index.html">Home</a>
+    <a href="./index.html#features">Features</a>
+    <a href="./pricing.html">Pricing</a>
+    <button class="mobile-submenu-toggle" id="mobile-industries-toggle">Industries <i class="ti ti-chevron-down"></i></button>
+    <div class="mobile-submenu" id="mobile-industries-submenu">
+      <a href="./food-business.html">🍽️&nbsp; Food Business</a>
+      <a href="./fashion.html">👗&nbsp; Fashion</a>
+      <a href="./retail.html">🛒&nbsp; Retail</a>
+      <a href="./services.html">✂️&nbsp; Services</a>
+      <a href="./wholesale.html">📦&nbsp; Wholesale</a>
+    </div>
+    <a href="./about.html">About</a>
+    <a href="./contact.html" class="active">Contact</a>
+  </div>
+  <div class="mobile-menu-actions">
+    <a href="./contact.html" class="btn btn-glass">Contact Sales</a>
+    <a href="https://play.google.com/store" target="_blank" rel="noopener" class="btn btn-primary">
+      <i class="ti ti-brand-google-play"></i> Download App
+    </a>
+  </div>
+</div>
+
+<main>
+
+<section class="page-hero noise-overlay">
+  <div class="glow-orb glow-blue" style="width:500px;height:500px;top:-100px;left:-100px;opacity:0.4;position:absolute;"></div>
+  <div class="container" style="position:relative;z-index:1;">
+    <span class="eyebrow reveal">CONTACT US</span>
+    <h1 class="headline-hero reveal reveal-delay-1" style="font-size:clamp(36px,5vw,64px);">
+      We're here to<br><span class="text-gradient">help you bill.</span>
+    </h1>
+    <p class="body-dark reveal reveal-delay-2" style="margin:16px auto 0;text-align:center;">
+      Call, WhatsApp, or email — we respond within 2 hours.
+    </p>
+  </div>
+</section>
+
+<section class="contact-section">
+  <div class="container">
+    <div class="contact-grid">
+
+      <!-- Contact info -->
+      <div class="reveal">
+        <div class="contact-info-card">
+          <h2 style="font-size:20px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">Get in touch</h2>
+          <p style="font-size:14px;color:var(--text-secondary);margin-bottom:24px;">Fastest response via WhatsApp.</p>
+
+          <div class="contact-info-item">
+            <div class="contact-info-icon"><i class="ti ti-brand-whatsapp"></i></div>
+            <div>
+              <div class="contact-info-label">WhatsApp (fastest)</div>
+              <a href="https://wa.me/918790085011" target="_blank" rel="noopener" class="contact-info-value" style="color:#25D366;">+91 87900 85011</a>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <div class="contact-info-icon"><i class="ti ti-phone"></i></div>
+            <div>
+              <div class="contact-info-label">Phone</div>
+              <a href="tel:+918790085011" class="contact-info-value">+91 87900 85011</a>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <div class="contact-info-icon"><i class="ti ti-mail"></i></div>
+            <div>
+              <div class="contact-info-label">Email</div>
+              <a href="mailto:support@smple.in" class="contact-info-value">support@smple.in</a>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <div class="contact-info-icon"><i class="ti ti-clock"></i></div>
+            <div>
+              <div class="contact-info-label">Support hours</div>
+              <div class="contact-info-value" style="cursor:default;">Mon – Sat, 9 AM – 7 PM IST</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:20px;padding:20px 24px;background:var(--light-surface);border-radius:var(--radius-md);border:1px solid var(--light-border);">
+          <p style="font-size:14px;color:var(--text-secondary);">
+            💬 <strong>Quick question?</strong> Most issues are resolved in a single WhatsApp message. We speak Hindi and English.
+          </p>
+        </div>
+      </div>
+
+      <!-- Contact form -->
+      <div class="contact-form-card reveal reveal-delay-2">
+        <h2 style="font-size:20px;font-weight:700;color:var(--text-primary);margin-bottom:24px;">Send us a message</h2>
+        <form onsubmit="handleContactForm(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="name">Your name *</label>
+              <input class="form-input" type="text" id="name" name="name" placeholder="Ravi Kumar" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="phone">Phone *</label>
+              <input class="form-input" type="tel" id="phone" name="phone" placeholder="+91 98765 43210" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="email">Email</label>
+            <input class="form-input" type="email" id="email" name="email" placeholder="you@example.com" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="business">Business type</label>
+            <select class="form-input" id="business" name="business">
+              <option value="">Select your business type</option>
+              <option>Restaurant / Food</option>
+              <option>Fashion / Clothing</option>
+              <option>Kirana / Retail</option>
+              <option>Salon / Services</option>
+              <option>Wholesale / Distribution</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="message">Message *</label>
+            <textarea class="form-input" id="message" name="message" placeholder="Tell us how we can help..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">
+            <i class="ti ti-send"></i> Send Message
+          </button>
+        </form>
+        <p id="form-success" style="display:none;margin-top:16px;text-align:center;color:#10B981;font-weight:600;">
+          ✓ Message sent! We'll reply within 2 hours.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="./index.html" class="nav-logo">
+          <img src="./assets/logo.svg" alt="Smple Billing" height="32"
+            onerror="this.style.display='none';document.getElementById('footer-logo-fallback').style.display='inline';" />
+          <span class="logo-text" id="footer-logo-fallback" style="display:none;font-size:18px;">smple<span>billing</span></span>
+        </a>
+        <p class="footer-tagline">Digital billing for every Indian business.</p>
+        <span class="footer-hindi hindi">हर दुकान के लिए डिजिटल बिलिंग।</span>
+        <div class="footer-social">
+          <a href="#" class="social-btn" aria-label="Instagram"><i class="ti ti-brand-instagram"></i></a>
+          <a href="#" class="social-btn" aria-label="LinkedIn"><i class="ti ti-brand-linkedin"></i></a>
+          <a href="#" class="social-btn" aria-label="YouTube"><i class="ti ti-brand-youtube"></i></a>
+        </div>
+      </div>
+      <div>
+        <span class="footer-heading">Product</span>
+        <div class="footer-links">
+          <a href="./index.html#features" class="footer-link">Features</a>
+          <a href="./pricing.html" class="footer-link">Pricing</a>
+          <a href="https://play.google.com/store" target="_blank" rel="noopener" class="footer-link">Download App</a>
+        </div>
+      </div>
+      <div>
+        <span class="footer-heading">Industries</span>
+        <div class="footer-links">
+          <a href="./food-business.html" class="footer-link">Food Business</a>
+          <a href="./fashion.html" class="footer-link">Fashion</a>
+          <a href="./retail.html" class="footer-link">Retail</a>
+          <a href="./services.html" class="footer-link">Services</a>
+          <a href="./wholesale.html" class="footer-link">Wholesale</a>
+        </div>
+      </div>
+      <div>
+        <span class="footer-heading">Support</span>
+        <div class="footer-links">
+          <a href="./about.html" class="footer-link">About Us</a>
+          <a href="./contact.html" class="footer-link">Contact Us</a>
+          <a href="tel:+918790085011" class="footer-link"><i class="ti ti-phone"></i> +91 87900 85011</a>
+          <a href="mailto:support@smple.in" class="footer-link"><i class="ti ti-mail"></i> support@smple.in</a>
+          <a href="https://wa.me/918790085011" target="_blank" rel="noopener" class="footer-link footer-link-whatsapp"><i class="ti ti-brand-whatsapp"></i> WhatsApp</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Smple Billing. All rights reserved.</p>
+      <p>Made with ❤️ in India 🇮🇳</p>
+    </div>
+  </div>
+</footer>
+
+<script src="./animations.js"></script>
+<script>
+function handleContactForm(e) {
+  e.preventDefault();
+  document.getElementById('form-success').style.display = 'block';
+  e.target.reset();
+}
+</script>
 </body>
 </html>
