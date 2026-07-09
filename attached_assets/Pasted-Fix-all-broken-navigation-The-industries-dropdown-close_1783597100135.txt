@@ -1,0 +1,228 @@
+Fix all broken navigation. The industries 
+dropdown closes on click without navigating.
+About and Contact pages may also be missing 
+or broken. Fix everything systematically.
+
+# STEP 1: Diagnose with evidence first
+
+Run these commands and paste ALL output:
+
+  ls -la *.html
+  (shows exactly which files exist)
+
+  grep -n "href" index.html | grep -E 
+  "food|fashion|retail|service|wholesale|
+  about|contact|pricing"
+  (shows exact href values in nav)
+
+Do not fix anything yet. 
+Report findings first.
+
+# STEP 2: Fix the industries dropdown 
+CSS pointer-events bug
+
+This is the most likely cause of dropdown 
+links not working — the dropdown closes 
+before the click registers on the link.
+
+Find the CSS for the industries dropdown 
+in styles.css. Apply these specific fixes:
+
+  /* Prevent dropdown from closing too fast */
+  .nav-dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 200px;
+    z-index: 200;
+    /* Add padding-top so mouse can travel 
+       from trigger to dropdown without gap */
+    padding-top: 8px;
+  }
+
+  /* Show dropdown on hover of parent */
+  .nav-item-has-dropdown:hover .nav-dropdown,
+  .nav-dropdown:hover {
+    display: block;
+  }
+
+  /* Critical: ensure links inside dropdown 
+     are fully clickable */
+  .nav-dropdown a {
+    display: block;
+    width: 100%;
+    padding: 12px 16px;
+    cursor: pointer;
+    pointer-events: all;
+    text-decoration: none;
+    position: relative;
+    z-index: 201;
+  }
+
+  /* If dropdown is currently JS-toggled 
+     (click to open), ensure it stays open 
+     long enough for the link click to fire */
+  .nav-dropdown.open {
+    display: block;
+  }
+
+If the dropdown is currently JS-controlled 
+(click to toggle), modify the JS so:
+  - Click on "Industries" opens dropdown
+  - Clicking a link inside navigates FIRST, 
+    then dropdown closes
+  - Add a 150ms delay before hiding dropdown 
+    on blur/mouseleave so click registers
+
+# STEP 3: Create any missing page files
+
+Based on Step 1 findings, create any 
+missing HTML files from this list:
+  food-business.html
+  fashion.html
+  retail.html
+  services.html
+  wholesale.html
+  about.html
+  contact.html
+  pricing.html
+
+For each missing file, create a COMPLETE 
+page (not a placeholder) with:
+  - Shared navbar (copy exactly from 
+    index.html, all links correct)
+  - Page-specific hero section
+  - Footer
+
+INDUSTRY PAGE HEROES (if files missing):
+
+  food-business.html:
+    Dark hero bg
+    Eyebrow: "FOOD BUSINESS"
+    H1: "Bill 200 customers.
+         Type nothing."
+    Stat: "< 3 seconds per bill"
+    [Download App] + [Contact Sales] buttons
+
+  fashion.html:
+    Eyebrow: "FASHION & GARMENTS"
+    H1: "Every outfit.
+         One tap to bill."
+    Stat: "GST billing built in"
+
+  retail.html:
+    Eyebrow: "KIRANA & RETAIL"
+    H1: "10,000 items.
+         Zero typing."
+    Stat: "Always works offline"
+
+  services.html:
+    Eyebrow: "SALONS & SERVICES"
+    H1: "Professional bills.
+         60 seconds."
+    Stat: "Zero training needed"
+
+  wholesale.html:
+    Eyebrow: "WHOLESALE"
+    H1: "GST invoices.
+         In seconds."
+    Stat: "Unlimited devices"
+
+  about.html:
+    Eyebrow: "ABOUT US"
+    H1: "Built in India.
+         For India."
+    Body: "Smple Billing exists because 
+    millions of Indian shop owners deserve 
+    better than a manual calculator."
+
+  contact.html:
+    Eyebrow: "CONTACT"
+    H1: "Let's talk."
+    Body: "WhatsApp, call, or email — 
+    we respond within 4 hours."
+    Contact cards:
+      WhatsApp: +91 87900 85011
+        → https://wa.me/918790085011
+      Email: support@smple.in
+        → mailto:support@smple.in
+      Phone: +91 87900 85011
+        → tel:+918790085011
+    Contact form (same fields as 
+    pricing modal):
+      Name*, Business Name*, Phone*, 
+      Email, Business Type, Message
+      [Send Message] button
+      Success state on valid submit
+
+# STEP 4: Fix all navbar href values
+
+In EVERY HTML file, ensure these exact 
+href values are used (case-sensitive, 
+must match filenames exactly):
+
+  Home:         index.html
+  Features:     index.html#features
+  Pricing:      pricing.html
+  Industries:   (dropdown trigger, no href)
+  Food Business: food-business.html
+  Fashion:      fashion.html
+  Retail:       retail.html
+  Services:     services.html
+  Wholesale:    wholesale.html
+  About:        about.html
+  Contact:      contact.html
+
+Fix these in ALL files simultaneously:
+  index.html, pricing.html, about.html,
+  contact.html, food-business.html,
+  fashion.html, retail.html,
+  services.html, wholesale.html
+
+# STEP 5: Verify every link manually
+
+After all fixes, test each navigation item 
+and confirm:
+
+  [ ] Home → loads index.html
+  [ ] Features → scrolls to #features 
+      on index.html
+  [ ] Pricing → loads pricing.html with 
+      2-plan layout
+  [ ] Industries → dropdown appears on hover/click
+  [ ] Food Business → food-business.html loads
+  [ ] Fashion → fashion.html loads
+  [ ] Retail → retail.html loads
+  [ ] Services → services.html loads
+  [ ] Wholesale → wholesale.html loads
+  [ ] About → about.html loads
+  [ ] Contact → contact.html loads
+
+Report which pass and which still fail.
+Do not close this task until all 11 pass.
+
+# STEP 6: Add active state to nav
+
+On each page, add the "active" class to 
+the correct nav link so the user knows 
+which page they are on:
+
+  .nav-link.active {
+    color: white;
+    font-weight: 600;
+  }
+
+Set via a small inline script at the 
+bottom of each page:
+  <script>
+    const path = window.location.pathname;
+    document.querySelectorAll('.nav-link')
+    .forEach(link => {
+      if (link.href.includes(path) && 
+          path !== '/') {
+        link.classList.add('active');
+      }
+    });
+  </script>

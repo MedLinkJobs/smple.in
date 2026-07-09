@@ -80,6 +80,50 @@ function initMobileMenu() {
   );
 }
 
+/* 4b. Desktop dropdown — click-toggle for the Industries button.
+   CSS :hover handles the primary UX; this adds click support
+   and ensures links inside navigate correctly before close. */
+function initDesktopDropdown() {
+  const dropdown = document.querySelector('.nav-dropdown');
+  const toggle   = document.querySelector('.nav-dropdown-toggle');
+  if (!dropdown || !toggle) return;
+
+  /* Click toggle — opens/closes on button click */
+  toggle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    dropdown.classList.toggle('open');
+  });
+
+  /* Links inside: navigate first, then close (no timing fight) */
+  dropdown.querySelectorAll('.nav-dropdown-menu a').forEach(link => {
+    link.addEventListener('click', () => {
+      /* Remove open class after a short tick so navigation fires first */
+      setTimeout(() => dropdown.classList.remove('open'), 50);
+    });
+  });
+
+  /* Close on any outside click */
+  document.addEventListener('click', (e) => {
+    if (!dropdown.contains(e.target)) {
+      dropdown.classList.remove('open');
+    }
+  });
+}
+
+/* 4c. Active nav link — highlight the link matching the current page */
+function initActiveNav() {
+  const path = window.location.pathname;
+  /* Determine the current page filename */
+  const page = path.split('/').pop() || 'index.html';
+
+  document.querySelectorAll('.nav-links > a').forEach(link => {
+    const linkPage = link.getAttribute('href').split('/').pop().split('#')[0];
+    if (linkPage === page || (page === '' && linkPage === 'index.html')) {
+      link.classList.add('active');
+    }
+  });
+}
+
 /* 5. Global qty adjust (called from item card inline onclick) */
 window.adjQty = function(id, delta) {
   const el = document.getElementById(id + '-q');
@@ -173,6 +217,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initReveal();
   initCounters();
   initMobileMenu();
+  initDesktopDropdown();
+  initActiveNav();
   initIndustryTabs();
   initTapSimulation();
 });
