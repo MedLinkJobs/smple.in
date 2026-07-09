@@ -148,98 +148,219 @@
         </div>
       </div>
 
-      <!-- RIGHT: Animated Phone -->
-      <div class="hero-right reveal reveal-delay-2">
-        <div class="phone-wrap">
-          <div class="phone-frame">
-            <div class="phone-notch"></div>
-            <div class="phone-screen">
-              <div class="phone-screen-inner">
+      <!-- RIGHT: Tab Switcher + Premium Phone -->
+      <div class="hero-right reveal reveal-delay-2" style="display:flex;flex-direction:column;align-items:center;">
 
-                <!-- Top bar -->
-                <div class="pscreen-topbar">
-                  <span class="pscreen-topbar-title">Fast Billing</span>
-                  <div class="pscreen-dots">
-                    <div class="pscreen-dot active"></div>
-                    <div class="pscreen-dot"></div>
-                  </div>
-                </div>
-
-                <!-- Category chips -->
-                <div class="pscreen-chips-row">
-                  <span class="pscreen-chip selected">⭐ Best</span>
-                  <span class="pscreen-chip unsel">🍽️ Tiffins</span>
-                  <span class="pscreen-chip unsel">🥗 Lunch</span>
-                </div>
-
-                <!-- Item grid -->
-                <div class="pscreen-grid">
-                  <!-- Card 1: animated tap -->
-                  <div class="pscreen-item" style="border-color:#3B5BDB;">
-                    <div class="tap-ring"></div>
-                    <span class="qty-badge">×2</span>
-                    <div class="pscreen-item-emoji">🍚</div>
-                    <div class="pscreen-item-name">Idli</div>
-                    <div class="pscreen-item-price">₹50</div>
-                  </div>
-                  <div class="pscreen-item">
-                    <div class="pscreen-item-emoji">🥞</div>
-                    <div class="pscreen-item-name">Dosa</div>
-                    <div class="pscreen-item-price">₹100</div>
-                  </div>
-                  <div class="pscreen-item">
-                    <div class="pscreen-item-emoji">☕</div>
-                    <div class="pscreen-item-name">Tea</div>
-                    <div class="pscreen-item-price">₹20</div>
-                  </div>
-                  <div class="pscreen-item">
-                    <div class="pscreen-item-emoji">🍗</div>
-                    <div class="pscreen-item-name">Chicken</div>
-                    <div class="pscreen-item-price">₹280/kg</div>
-                  </div>
-                  <div class="pscreen-item">
-                    <div class="pscreen-item-emoji">🥚</div>
-                    <div class="pscreen-item-name">Eggs</div>
-                    <div class="pscreen-item-price">₹7/egg</div>
-                  </div>
-                  <div class="pscreen-item">
-                    <div class="pscreen-item-emoji">🍱</div>
-                    <div class="pscreen-item-name">Thali</div>
-                    <div class="pscreen-item-price">₹120</div>
-                  </div>
-                </div>
-
-                <!-- Bottom bar -->
-                <div class="pscreen-bottom">
-                  <div class="pscreen-row">
-                    <button class="pscreen-btn btn-upi">UPI</button>
-                    <button class="pscreen-btn btn-cash">Cash</button>
-                  </div>
-                  <div class="pscreen-row">
-                    <button class="pscreen-btn btn-kot">🍳 KOT</button>
-                    <button class="pscreen-btn btn-bill">🖨️ Bill</button>
-                  </div>
-                </div>
-
-              </div>
-            </div>
-          </div>
+        <!-- Industry tab switcher (above phone) -->
+        <div class="industry-tabs" id="industry-tabs">
+          <button class="ind-tab active" data-panel="food">🍽️ Food</button>
+          <button class="ind-tab" data-panel="fashion">👗 Fashion</button>
+          <button class="ind-tab" data-panel="kirana">🛒 Kirana</button>
+          <button class="ind-tab" data-panel="services">✂️ Services</button>
+          <button class="ind-tab" data-panel="wholesale">📦 Wholesale</button>
         </div>
 
-        <!-- Floating receipt -->
-        <div class="floating-receipt">
+        <div class="phone-wrap">
+          <div class="phone-frame">
+            <div class="phone-screen">
+
+              <!-- Shared status bar -->
+              <div class="sb">
+                <span>9:41</span>
+                <span style="letter-spacing:1px;">▪▪▪ 📶 🔋</span>
+              </div>
+
+              <!-- ===== FOOD PANEL (default) ===== -->
+              <div class="menu-panel" id="panel-food">
+                <div class="app-topbar">
+                  <span class="app-brand"><span class="ab-s">smple</span><span class="ab-b">billing</span></span>
+                  <div class="apd-row"><span class="apd apd-g"></span><span class="apd apd-gr"></span></div>
+                </div>
+                <div class="cat-strip">
+                  <span class="cat-chip cat-on">⭐ Best</span>
+                  <span class="cat-chip">🍽️ Tiffins</span>
+                  <span class="cat-chip">🥗 Lunch</span>
+                </div>
+                <div class="item-grid">
+                  <div class="ic" id="fc-1">
+                    <div class="ic-img"><div class="ic-circle" style="background:#FFF3E0;"><span class="ic-em">🥞</span></div></div>
+                    <div class="ic-body"><div class="ic-name">Masala Dosa</div><div class="ic-price">₹80</div>
+                      <div class="ic-qty"><button class="qb" onclick="adjQty('fc-1',-1)">−</button><span class="qn" id="fc-1-q">0</span><button class="qb" onclick="adjQty('fc-1',1)">+</button></div>
+                    </div><div class="ic-ring" id="fc-1-r"></div>
+                  </div>
+                  <div class="ic" id="fc-2">
+                    <div class="ic-img"><div class="ic-circle" style="background:#F0FDF4;"><span class="ic-em">🍚</span></div></div>
+                    <div class="ic-body"><div class="ic-name">Idli Sambar</div><div class="ic-price">₹50</div>
+                      <div class="ic-qty"><button class="qb" onclick="adjQty('fc-2',-1)">−</button><span class="qn" id="fc-2-q">0</span><button class="qb" onclick="adjQty('fc-2',1)">+</button></div>
+                    </div><div class="ic-ring" id="fc-2-r"></div>
+                  </div>
+                  <div class="ic" id="fc-3">
+                    <div class="ic-img"><div class="ic-circle" style="background:#FEF3C7;"><span class="ic-em">🍩</span></div></div>
+                    <div class="ic-body"><div class="ic-name">Medu Vada</div><div class="ic-price">₹40</div>
+                      <div class="ic-qty"><button class="qb" onclick="adjQty('fc-3',-1)">−</button><span class="qn" id="fc-3-q">0</span><button class="qb" onclick="adjQty('fc-3',1)">+</button></div>
+                    </div><div class="ic-ring" id="fc-3-r"></div>
+                  </div>
+                  <div class="ic" id="fc-4">
+                    <div class="ic-img"><div class="ic-circle" style="background:#FDF2F8;"><span class="ic-em">☕</span></div></div>
+                    <div class="ic-body"><div class="ic-name">Filter Coffee</div><div class="ic-price">₹30</div>
+                      <div class="ic-qty"><button class="qb" onclick="adjQty('fc-4',-1)">−</button><span class="qn" id="fc-4-q">0</span><button class="qb" onclick="adjQty('fc-4',1)">+</button></div>
+                    </div><div class="ic-ring" id="fc-4-r"></div>
+                  </div>
+                  <div class="ic" id="fc-5">
+                    <div class="ic-img"><div class="ic-circle" style="background:#FFF7ED;"><span class="ic-em">🍗</span></div></div>
+                    <div class="ic-body"><div class="ic-name">Chkn Biryani</div><div class="ic-price">₹180</div>
+                      <div class="ic-qty"><button class="qb" onclick="adjQty('fc-5',-1)">−</button><span class="qn" id="fc-5-q">0</span><button class="qb" onclick="adjQty('fc-5',1)">+</button></div>
+                    </div><div class="ic-ring" id="fc-5-r"></div>
+                  </div>
+                  <div class="ic" id="fc-6">
+                    <div class="ic-img"><div class="ic-circle" style="background:#ECFDF5;"><span class="ic-em">🍱</span></div></div>
+                    <div class="ic-body"><div class="ic-name">Veg Thali</div><div class="ic-price">₹120</div>
+                      <div class="ic-qty"><button class="qb" onclick="adjQty('fc-6',-1)">−</button><span class="qn" id="fc-6-q">0</span><button class="qb" onclick="adjQty('fc-6',1)">+</button></div>
+                    </div><div class="ic-ring" id="fc-6-r"></div>
+                  </div>
+                  <div class="ic" id="fc-7">
+                    <div class="ic-img"><div class="ic-circle" style="background:#FFFBEB;"><span class="ic-em">🫓</span></div></div>
+                    <div class="ic-body"><div class="ic-name">Butter Naan</div><div class="ic-price">₹40</div>
+                      <div class="ic-qty"><button class="qb" onclick="adjQty('fc-7',-1)">−</button><span class="qn" id="fc-7-q">0</span><button class="qb" onclick="adjQty('fc-7',1)">+</button></div>
+                    </div><div class="ic-ring" id="fc-7-r"></div>
+                  </div>
+                  <div class="ic" id="fc-8">
+                    <div class="ic-img"><div class="ic-circle" style="background:#FFF0F0;"><span class="ic-em">🍛</span></div></div>
+                    <div class="ic-body"><div class="ic-name">Paneer Curry</div><div class="ic-price">₹130</div>
+                      <div class="ic-qty"><button class="qb" onclick="adjQty('fc-8',-1)">−</button><span class="qn" id="fc-8-q">0</span><button class="qb" onclick="adjQty('fc-8',1)">+</button></div>
+                    </div><div class="ic-ring" id="fc-8-r"></div>
+                  </div>
+                  <div class="ic" id="fc-9">
+                    <div class="ic-img"><div class="ic-circle" style="background:#EFF6FF;"><span class="ic-em">🧃</span></div></div>
+                    <div class="ic-body"><div class="ic-name">Fresh Juice</div><div class="ic-price">₹60</div>
+                      <div class="ic-qty"><button class="qb" onclick="adjQty('fc-9',-1)">−</button><span class="qn" id="fc-9-q">0</span><button class="qb" onclick="adjQty('fc-9',1)">+</button></div>
+                    </div><div class="ic-ring" id="fc-9-r"></div>
+                  </div>
+                </div>
+                <div class="bottom-bar">
+                  <div class="bb-r1"><button class="bb-cash">💵 Cash</button><button class="bb-upi">📱 UPI</button><button class="bb-bank">🏦 Bank</button></div>
+                  <div class="bb-r2"><button class="bb-kot">🍳 KOT</button><button class="bb-bill" id="food-bill-btn">🖨️ Bill</button></div>
+                </div>
+              </div>
+
+              <!-- ===== FASHION PANEL ===== -->
+              <div class="menu-panel" id="panel-fashion" style="display:none;">
+                <div class="app-topbar">
+                  <span class="app-brand"><span class="ab-s">smple</span><span class="ab-b">billing</span></span>
+                  <div class="apd-row"><span class="apd apd-g"></span><span class="apd apd-gr"></span></div>
+                </div>
+                <div class="cat-strip">
+                  <span class="cat-chip cat-on">👗 All</span><span class="cat-chip">👕 Tops</span><span class="cat-chip">👖 Bottoms</span>
+                </div>
+                <div class="item-grid">
+                  <div class="ic"><div class="ic-img"><div class="ic-circle" style="background:#FDF2F8;"><span class="ic-em">🥻</span></div></div><div class="ic-body"><div class="ic-name">Kurti</div><div class="ic-price">₹599</div><div class="ic-qty"><button class="qb">−</button><span class="qn">0</span><button class="qb">+</button></div></div></div>
+                  <div class="ic"><div class="ic-img"><div class="ic-circle" style="background:#FFF0F0;"><span class="ic-em">👘</span></div></div><div class="ic-body"><div class="ic-name">Saree</div><div class="ic-price">₹1,299</div><div class="ic-qty"><button class="qb">−</button><span class="qn">0</span><button class="qb">+</button></div></div></div>
+                  <div class="ic"><div class="ic-img"><div class="ic-circle" style="background:#EFF6FF;"><span class="ic-em">👖</span></div></div><div class="ic-body"><div class="ic-name">Jeans</div><div class="ic-price">₹899</div><div class="ic-qty"><button class="qb">−</button><span class="qn">0</span><button class="qb">+</button></div></div></div>
+                  <div class="ic"><div class="ic-img"><div class="ic-circle" style="background:#F0FDF4;"><span class="ic-em">👕</span></div></div><div class="ic-body"><div class="ic-name">T-Shirt</div><div class="ic-price">₹349</div><div class="ic-qty"><button class="qb">−</button><span class="qn">0</span><button class="qb">+</button></div></div></div>
+                  <div class="ic"><div class="ic-img"><div class="ic-circle" style="background:#FDF4FF;"><span class="ic-em">💃</span></div></div><div class="ic-body"><div class="ic-name">Lehenga</div><div class="ic-price">₹2,499</div><div class="ic-qty"><button class="qb">−</button><span class="qn">0</span><button class="qb">+</button></div></div></div>
+                  <div class="ic"><div class="ic-img"><div class="ic-circle" style="background:#ECFDF5;"><span class="ic-em">👔</span></div></div><div class="ic-body"><div class="ic-name">Shirt</div><div class="ic-price">₹499</div><div class="ic-qty"><button class="qb">−</button><span class="qn">0</span><button class="qb">+</button></div></div></div>
+                  <div class="ic"><div class="ic-img"><div class="ic-circle" style="background:#FFFBEB;"><span class="ic-em">🧣</span></div></div><div class="ic-body"><div class="ic-name">Dupatta</div><div class="ic-price">₹249</div><div class="ic-qty"><button class="qb">−</button><span class="qn">0</span><button class="qb">+</button></div></div></div>
+                  <div class="ic"><div class="ic-img"><div class="ic-circle" style="background:#F8FAFF;"><span class="ic-em">🧥</span></div></div><div class="ic-body"><div class="ic-name">Blazer</div><div class="ic-price">₹1,799</div><div class="ic-qty"><button class="qb">−</button><span class="qn">0</span><button class="qb">+</button></div></div></div>
+                  <div class="ic"><div class="ic-img"><div class="ic-circle" style="background:#FFF7ED;"><span class="ic-em">👡</span></div></div><div class="ic-body"><div class="ic-name">Sandals</div><div class="ic-price">₹399</div><div class="ic-qty"><button class="qb">−</button><span class="qn">0</span><button class="qb">+</button></div></div></div>
+                </div>
+                <div class="bottom-bar">
+                  <div class="bb-r1"><button class="bb-cash">💵 Cash</button><button class="bb-upi">📱 UPI</button><button class="bb-bank">🏦 Bank</button></div>
+                  <div class="bb-r2"><button class="bb-kot">🏷️ KOT</button><button class="bb-bill">🖨️ Bill</button></div>
+                </div>
+              </div>
+
+              <!-- ===== KIRANA PANEL ===== -->
+              <div class="menu-panel" id="panel-kirana" style="display:none;">
+                <div class="app-topbar">
+                  <span class="app-brand"><span class="ab-s">smple</span><span class="ab-b">billing</span></span>
+                  <div class="apd-row"><span class="apd apd-g"></span><span class="apd apd-gr"></span></div>
+                </div>
+                <div class="cat-strip">
+                  <span class="cat-chip cat-on">⭐ Top</span><span class="cat-chip">🌾 Grains</span><span class="cat-chip">🧴 Daily</span>
+                </div>
+                <div class="item-grid">
+                  <div class="ic"><div class="ic-img"><div class="ic-circle" style="background:#FFFBEB;"><span class="ic-em">🌾</span></div></div><div class="ic-body"><div class="ic-name">Atta 5kg</div><div class="ic-price">₹220</div><div class="ic-qty"><button class="qb">−</button><span class="qn">0</span><button class="qb">+</button></div></div></div>
+                  <div class="ic"><div class="ic-img"><div class="ic-circle" style="background:#F0FDF4;"><span class="ic-em">🍚</span></div></div><div class="ic-body"><div class="ic-name">Rice 1kg</div><div class="ic-price">₹65</div><div class="ic-qty"><button class="qb">−</button><span class="qn">0</span><button class="qb">+</button></div></div></div>
+                  <div class="ic"><div class="ic-img"><div class="ic-circle" style="background:#FFF7ED;"><span class="ic-em">🫘</span></div></div><div class="ic-body"><div class="ic-name">Dal 500g</div><div class="ic-price">₹85</div><div class="ic-qty"><button class="qb">−</button><span class="qn">0</span><button class="qb">+</button></div></div></div>
+                  <div class="ic"><div class="ic-img"><div class="ic-circle" style="background:#EFF6FF;"><span class="ic-em">🥛</span></div></div><div class="ic-body"><div class="ic-name">Milk 1L</div><div class="ic-price">₹28</div><div class="ic-qty"><button class="qb">−</button><span class="qn">0</span><button class="qb">+</button></div></div></div>
+                  <div class="ic"><div class="ic-img"><div class="ic-circle" style="background:#FDF2F8;"><span class="ic-em">🍬</span></div></div><div class="ic-body"><div class="ic-name">Sugar 1kg</div><div class="ic-price">₹45</div><div class="ic-qty"><button class="qb">−</button><span class="qn">0</span><button class="qb">+</button></div></div></div>
+                  <div class="ic"><div class="ic-img"><div class="ic-circle" style="background:#FEF3C7;"><span class="ic-em">🫙</span></div></div><div class="ic-body"><div class="ic-name">Oil 1L</div><div class="ic-price">₹140</div><div class="ic-qty"><button class="qb">−</button><span class="qn">0</span><button class="qb">+</button></div></div></div>
+                  <div class="ic"><div class="ic-img"><div class="ic-circle" style="background:#ECFDF5;"><span class="ic-em">🧼</span></div></div><div class="ic-body"><div class="ic-name">Soap</div><div class="ic-price">₹35</div><div class="ic-qty"><button class="qb">−</button><span class="qn">0</span><button class="qb">+</button></div></div></div>
+                  <div class="ic"><div class="ic-img"><div class="ic-circle" style="background:#FFF0F0;"><span class="ic-em">🍪</span></div></div><div class="ic-body"><div class="ic-name">Biscuits</div><div class="ic-price">₹30</div><div class="ic-qty"><button class="qb">−</button><span class="qn">0</span><button class="qb">+</button></div></div></div>
+                  <div class="ic"><div class="ic-img"><div class="ic-circle" style="background:#FDF4FF;"><span class="ic-em">🍵</span></div></div><div class="ic-body"><div class="ic-name">Tea 250g</div><div class="ic-price">₹95</div><div class="ic-qty"><button class="qb">−</button><span class="qn">0</span><button class="qb">+</button></div></div></div>
+                </div>
+                <div class="bottom-bar">
+                  <div class="bb-r1"><button class="bb-cash">💵 Cash</button><button class="bb-upi">📱 UPI</button><button class="bb-bank">🏦 Bank</button></div>
+                  <div class="bb-r2"><button class="bb-kot">🧾 KOT</button><button class="bb-bill">🖨️ Bill</button></div>
+                </div>
+              </div>
+
+              <!-- ===== SERVICES PANEL ===== -->
+              <div class="menu-panel" id="panel-services" style="display:none;">
+                <div class="app-topbar">
+                  <span class="app-brand"><span class="ab-s">smple</span><span class="ab-b">billing</span></span>
+                  <div class="apd-row"><span class="apd apd-g"></span><span class="apd apd-gr"></span></div>
+                </div>
+                <div class="cat-strip">
+                  <span class="cat-chip cat-on">✂️ Hair</span><span class="cat-chip">💅 Skin</span><span class="cat-chip">🧖 Spa</span>
+                </div>
+                <div class="item-grid">
+                  <div class="ic"><div class="ic-img"><div class="ic-circle" style="background:#FDF2F8;"><span class="ic-em">✂️</span></div></div><div class="ic-body"><div class="ic-name">Haircut</div><div class="ic-price">₹150</div><div class="ic-qty"><button class="qb">−</button><span class="qn">0</span><button class="qb">+</button></div></div></div>
+                  <div class="ic"><div class="ic-img"><div class="ic-circle" style="background:#EFF6FF;"><span class="ic-em">🪒</span></div></div><div class="ic-body"><div class="ic-name">Beard Trim</div><div class="ic-price">₹80</div><div class="ic-qty"><button class="qb">−</button><span class="qn">0</span><button class="qb">+</button></div></div></div>
+                  <div class="ic"><div class="ic-img"><div class="ic-circle" style="background:#FFF0F0;"><span class="ic-em">💆</span></div></div><div class="ic-body"><div class="ic-name">Facial</div><div class="ic-price">₹500</div><div class="ic-qty"><button class="qb">−</button><span class="qn">0</span><button class="qb">+</button></div></div></div>
+                  <div class="ic"><div class="ic-img"><div class="ic-circle" style="background:#FDF4FF;"><span class="ic-em">🎨</span></div></div><div class="ic-body"><div class="ic-name">Hair Colour</div><div class="ic-price">₹800</div><div class="ic-qty"><button class="qb">−</button><span class="qn">0</span><button class="qb">+</button></div></div></div>
+                  <div class="ic"><div class="ic-img"><div class="ic-circle" style="background:#FFFBEB;"><span class="ic-em">💅</span></div></div><div class="ic-body"><div class="ic-name">Waxing</div><div class="ic-price">₹300</div><div class="ic-qty"><button class="qb">−</button><span class="qn">0</span><button class="qb">+</button></div></div></div>
+                  <div class="ic"><div class="ic-img"><div class="ic-circle" style="background:#F0FDF4;"><span class="ic-em">🧖</span></div></div><div class="ic-body"><div class="ic-name">Head Massage</div><div class="ic-price">₹200</div><div class="ic-qty"><button class="qb">−</button><span class="qn">0</span><button class="qb">+</button></div></div></div>
+                  <div class="ic"><div class="ic-img"><div class="ic-circle" style="background:#FFF7ED;"><span class="ic-em">💅</span></div></div><div class="ic-body"><div class="ic-name">Manicure</div><div class="ic-price">₹250</div><div class="ic-qty"><button class="qb">−</button><span class="qn">0</span><button class="qb">+</button></div></div></div>
+                  <div class="ic"><div class="ic-img"><div class="ic-circle" style="background:#FEF3C7;"><span class="ic-em">🦶</span></div></div><div class="ic-body"><div class="ic-name">Pedicure</div><div class="ic-price">₹300</div><div class="ic-qty"><button class="qb">−</button><span class="qn">0</span><button class="qb">+</button></div></div></div>
+                  <div class="ic"><div class="ic-img"><div class="ic-circle" style="background:#ECFDF5;"><span class="ic-em">🌿</span></div></div><div class="ic-body"><div class="ic-name">Hair Spa</div><div class="ic-price">₹600</div><div class="ic-qty"><button class="qb">−</button><span class="qn">0</span><button class="qb">+</button></div></div></div>
+                </div>
+                <div class="bottom-bar">
+                  <div class="bb-r1"><button class="bb-cash">💵 Cash</button><button class="bb-upi">📱 UPI</button><button class="bb-bank">🏦 Bank</button></div>
+                  <div class="bb-r2"><button class="bb-kot">📋 KOT</button><button class="bb-bill">🖨️ Bill</button></div>
+                </div>
+              </div>
+
+              <!-- ===== WHOLESALE PANEL ===== -->
+              <div class="menu-panel" id="panel-wholesale" style="display:none;">
+                <div class="app-topbar">
+                  <span class="app-brand"><span class="ab-s">smple</span><span class="ab-b">billing</span></span>
+                  <div class="apd-row"><span class="apd apd-g"></span><span class="apd apd-gr"></span></div>
+                </div>
+                <div class="cat-strip">
+                  <span class="cat-chip cat-on">📦 All</span><span class="cat-chip">🌾 Grains</span><span class="cat-chip">🧴 FMCG</span>
+                </div>
+                <div class="item-grid">
+                  <div class="ic"><div class="ic-img"><div class="ic-circle" style="background:#FFFBEB;"><span class="ic-em">🌾</span></div></div><div class="ic-body"><div class="ic-name">Rice 50kg</div><div class="ic-price">₹2,200</div><div class="ic-qty"><button class="qb">−</button><span class="qn">0</span><button class="qb">+</button></div></div></div>
+                  <div class="ic"><div class="ic-img"><div class="ic-circle" style="background:#FFF7ED;"><span class="ic-em">🌾</span></div></div><div class="ic-body"><div class="ic-name">Wheat 50kg</div><div class="ic-price">₹1,800</div><div class="ic-qty"><button class="qb">−</button><span class="qn">0</span><button class="qb">+</button></div></div></div>
+                  <div class="ic"><div class="ic-img"><div class="ic-circle" style="background:#FDF2F8;"><span class="ic-em">🍬</span></div></div><div class="ic-body"><div class="ic-name">Sugar 50kg</div><div class="ic-price">₹2,100</div><div class="ic-qty"><button class="qb">−</button><span class="qn">0</span><button class="qb">+</button></div></div></div>
+                  <div class="ic"><div class="ic-img"><div class="ic-circle" style="background:#F0FDF4;"><span class="ic-em">🫘</span></div></div><div class="ic-body"><div class="ic-name">Dal 25kg</div><div class="ic-price">₹3,500</div><div class="ic-qty"><button class="qb">−</button><span class="qn">0</span><button class="qb">+</button></div></div></div>
+                  <div class="ic"><div class="ic-img"><div class="ic-circle" style="background:#FEF3C7;"><span class="ic-em">🫙</span></div></div><div class="ic-body"><div class="ic-name">Oil 15L tin</div><div class="ic-price">₹1,650</div><div class="ic-qty"><button class="qb">−</button><span class="qn">0</span><button class="qb">+</button></div></div></div>
+                  <div class="ic"><div class="ic-img"><div class="ic-circle" style="background:#EFF6FF;"><span class="ic-em">🧂</span></div></div><div class="ic-body"><div class="ic-name">Salt 25kg</div><div class="ic-price">₹380</div><div class="ic-qty"><button class="qb">−</button><span class="qn">0</span><button class="qb">+</button></div></div></div>
+                  <div class="ic"><div class="ic-img"><div class="ic-circle" style="background:#ECFDF5;"><span class="ic-em">🧼</span></div></div><div class="ic-body"><div class="ic-name">Soap carton</div><div class="ic-price">₹1,200</div><div class="ic-qty"><button class="qb">−</button><span class="qn">0</span><button class="qb">+</button></div></div></div>
+                  <div class="ic"><div class="ic-img"><div class="ic-circle" style="background:#FFF0F0;"><span class="ic-em">🍪</span></div></div><div class="ic-body"><div class="ic-name">Biscuit case</div><div class="ic-price">₹840</div><div class="ic-qty"><button class="qb">−</button><span class="qn">0</span><button class="qb">+</button></div></div></div>
+                  <div class="ic"><div class="ic-img"><div class="ic-circle" style="background:#FDF4FF;"><span class="ic-em">🍵</span></div></div><div class="ic-body"><div class="ic-name">Tea 5kg</div><div class="ic-price">₹1,750</div><div class="ic-qty"><button class="qb">−</button><span class="qn">0</span><button class="qb">+</button></div></div></div>
+                </div>
+                <div class="bottom-bar">
+                  <div class="bb-r1"><button class="bb-cash">💵 Cash</button><button class="bb-upi">📱 UPI</button><button class="bb-bank">🏦 Bank</button></div>
+                  <div class="bb-r2"><button class="bb-kot">📦 KOT</button><button class="bb-bill">🖨️ Bill</button></div>
+                </div>
+              </div>
+
+            </div><!-- /.phone-screen -->
+          </div><!-- /.phone-frame -->
+        </div><!-- /.phone-wrap -->
+
+        <!-- Animated receipt (shown during tap sequence) -->
+        <div class="floating-receipt" id="mockup-receipt"
+             style="opacity:0;pointer-events:none;transition:opacity 0.4s ease;">
           <div class="receipt-title">SMPLE BILLING</div>
           <div class="receipt-divider"></div>
-          <div class="receipt-row">
-            <span>Idli × 2</span><span>₹100</span>
-          </div>
-          <div class="receipt-row">
-            <span>Dosa × 1</span><span>₹100</span>
-          </div>
+          <div class="receipt-row"><span>Masala Dosa</span><span>₹80</span></div>
+          <div class="receipt-row"><span>Idli Sambar</span><span>₹50</span></div>
+          <div class="receipt-row"><span>Filter Coffee</span><span>₹30</span></div>
           <div class="receipt-divider"></div>
-          <div class="receipt-row receipt-total">
-            <span>TOTAL</span><span>₹200</span>
-          </div>
+          <div class="receipt-row receipt-total"><span>TOTAL</span><span>₹160</span></div>
           <div class="receipt-printed">✓ Printed</div>
         </div>
 

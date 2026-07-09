@@ -42,13 +42,15 @@ function initCounters() {
       const start    = performance.now();
       const tick = (now) => {
         const t       = Math.min((now - start) / duration, 1);
-        const eased   = 1 - Math.pow(1 - t, 3);       // ease-out cubic
+        const eased   = 1 - Math.pow(1 - t, 3);
         const current = target * eased;
-        const display = isFloat
-          ? current.toFixed(1)
-          : Math.floor(current).toLocaleString('en-IN');
-        e.target.textContent = prefix + display + suffix;
+        const raw     = isFloat ? current.toFixed(1) : Math.floor(current).toLocaleString('en-IN');
+        e.target.textContent = prefix + raw + suffix;
         if (t < 1) requestAnimationFrame(tick);
+        else {
+          /* For the 1 Cr+ stat, show "1 Cr+" as final display text */
+          if (target === 100000) e.target.textContent = '1 Cr+';
+        }
       };
       requestAnimationFrame(tick);
     });
@@ -67,19 +69,102 @@ function initMobileMenu() {
     hamburger.setAttribute('aria-expanded', open);
   });
 
-  /* Industries sub-toggle */
   const subToggle = document.getElementById('mobile-industries-toggle');
   const subMenu   = document.getElementById('mobile-industries-submenu');
   if (subToggle && subMenu) {
-    subToggle.addEventListener('click', () => {
-      subMenu.classList.toggle('open');
-    });
+    subToggle.addEventListener('click', () => subMenu.classList.toggle('open'));
   }
 
-  /* Close on any link click */
   menu.querySelectorAll('a').forEach(a =>
     a.addEventListener('click', () => menu.classList.remove('open'))
   );
+}
+
+/* 5. Global qty adjust (called from item card inline onclick) */
+window.adjQty = function(id, delta) {
+  const el = document.getElementById(id + '-q');
+  if (!el) return;
+  el.textContent = Math.max(0, (parseInt(el.textContent) || 0) + delta);
+};
+
+/* 6. Industry tab switcher */
+function initIndustryTabs() {
+  const tabs = document.querySelectorAll('.ind-tab');
+  if (!tabs.length) return;
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+
+      const panel = tab.dataset.panel;
+      document.querySelectorAll('.menu-panel').forEach(p => { p.style.display = 'none'; });
+      const target = document.getElementById('panel-' + panel);
+      if (target) target.style.display = 'flex';
+
+      stopTapSequence();
+      if (panel === 'food') startTapSequence();
+    });
+  });
+}
+
+/* 7. Animated tap simulation (Food panel) */
+const _tapTimers = [];
+
+function stopTapSequence() {
+  _tapTimers.forEach(t => clearTimeout(t));
+  _tapTimers.length = 0;
+  ['fc-1', 'fc-2', 'fc-4'].forEach(id => {
+    const q = document.getElementById(id + '-q');
+    if (q) q.textContent = '0';
+    const r = document.getElementById(id + '-r');
+    if (r) r.classList.remove('tapping');
+  });
+  const receipt = document.getElementById('mockup-receipt');
+  if (receipt) receipt.style.opacity = '0';
+}
+
+function tapCard(id) {
+  const ring = document.getElementById(id + '-r');
+  const qty  = document.getElementById(id + '-q');
+  if (ring) {
+    ring.classList.remove('tapping');
+    void ring.offsetWidth; /* force reflow so animation restarts */
+    ring.classList.add('tapping');
+    _tapTimers.push(setTimeout(() => ring.classList.remove('tapping'), 700));
+  }
+  if (qty) qty.textContent = String((parseInt(qty.textContent) || 0) + 1);
+}
+
+function startTapSequence() {
+  function sched(fn, delay) { _tapTimers.push(setTimeout(fn, delay)); }
+
+  sched(() => tapCard('fc-1'), 400);
+  sched(() => tapCard('fc-2'), 1900);
+  sched(() => tapCard('fc-4'), 3400);
+  sched(() => {
+    const btn = document.getElementById('food-bill-btn');
+    if (btn) {
+      btn.classList.add('pulsing');
+      setTimeout(() => btn.classList.remove('pulsing'), 900);
+    }
+    const r = document.getElementById('mockup-receipt');
+    if (r) r.style.opacity = '1';
+  }, 4900);
+  sched(() => {
+    ['fc-1','fc-2','fc-4'].forEach(id => {
+      const q = document.getElementById(id + '-q');
+      if (q) q.textContent = '0';
+    });
+    const r = document.getElementById('mockup-receipt');
+    if (r) r.style.opacity = '0';
+    _tapTimers.push(setTimeout(startTapSequence, 700));
+  }, 6600);
+}
+
+function initTapSimulation() {
+  if (!document.getElementById('panel-food')) return;
+  startTapSequence();
 }
 
 /* Init everything on DOM ready */
@@ -88,4 +173,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initReveal();
   initCounters();
   initMobileMenu();
+  initIndustryTabs();
+  initTapSimulation();
 });

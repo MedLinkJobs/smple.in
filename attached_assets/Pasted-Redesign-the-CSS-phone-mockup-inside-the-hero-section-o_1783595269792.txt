@@ -1,0 +1,340 @@
+Redesign the CSS phone mockup inside the hero section 
+of index.html. Replace the current generic mockup with 
+a premium, elevated design that showcases the food 
+business menu by default, with a tab switcher above 
+the phone that lets website visitors preview different 
+industry menus.
+
+This mockup must look dramatically better than the 
+EZO Billing competitor screenshot — cleaner cards, 
+richer item imagery, more premium feel.
+
+# PHONE FRAME REDESIGN
+
+Keep the existing .phone-wrap floating animation.
+Upgrade the phone frame itself:
+
+  .phone-frame:
+    width: 300px
+    height: 580px
+    background: #0F0F1A
+    border-radius: 48px
+    border: 2px solid rgba(255,255,255,0.12)
+    box-shadow:
+      0 40px 100px rgba(0,0,0,0.6),
+      0 0 0 1px rgba(255,255,255,0.05),
+      inset 0 1px 0 rgba(255,255,255,0.1),
+      0 0 120px rgba(75,108,247,0.25)
+    overflow: hidden
+
+  Add a subtle reflection line at the top of 
+  the frame:
+    .phone-frame::before:
+      content: ''
+      position: absolute
+      top: 0, left: 20%, right: 20%
+      height: 1px
+      background: linear-gradient(90deg,
+        transparent, rgba(255,255,255,0.3),
+        transparent)
+
+# INDUSTRY TAB SWITCHER
+
+Position ABOVE the phone mockup
+(not inside it — outside, above the .phone-wrap):
+
+  5 small pill tabs in a row:
+    [🍽️ Food] [👗 Fashion] [🛒 Kirana] 
+    [✂️ Services] [📦 Wholesale]
+
+  Style:
+    background: rgba(255,255,255,0.06)
+    border: 1px solid rgba(255,255,255,0.10)
+    border-radius: 9999px
+    padding: 6px 14px
+    font-size: 12px
+    font-weight: 500
+    color: rgba(255,255,255,0.60)
+    cursor: pointer
+    transition: all 0.2s ease
+
+  Active tab:
+    background: var(--grad-brand)
+    border-color: transparent
+    color: white
+    box-shadow: 0 4px 12px rgba(75,108,247,0.4)
+
+  Default active: Food tab
+  On click: swap the phone screen content to 
+  that industry's menu (via JS class toggle)
+
+# PHONE SCREEN CONTENT
+
+The phone screen (.phone-screen) shows one of 5 
+industry menus. Each menu is a complete HTML 
+structure inside a .menu-panel div with an 
+industry-specific id.
+
+Only the active panel is visible (display:block).
+Others: display:none.
+JS toggles active panel on tab click.
+
+## MENU PANEL STRUCTURE (shared across all industries)
+
+  PHONE STATUS BAR (height: 28px, 
+  background matches phone frame #0F0F1A,
+  color white, font-size: 10px, 
+  padding: 0 20px,
+  display flex, justify-content space-between):
+    Left: "9:41"
+    Right: icons representing signal/wifi/battery 
+    (simple CSS shapes or ▪▪▪ 📶 🔋 text)
+
+  APP TOP BAR (height: 52px,
+  background: white,
+  border-bottom: 1px solid #F1F5F9,
+  padding: 0 14px,
+  display flex, align-items center,
+  justify-content space-between):
+    Left: "smple" text (14px, weight 700,
+          color: #1B2B6B)
+          "billing" (14px, weight 700,
+          color: #3B5BDB)
+    Right: two small colored dots 
+    (8px circles: green + grey = printer status)
+
+  CATEGORY STRIP (height: 40px,
+  background: white,
+  padding: 0 10px,
+  display flex, gap: 6px, align-items center,
+  overflow-x: auto, scrollbar-width: none):
+    Chips: height 26px, border-radius 13px,
+    font-size: 10px, font-weight: 600,
+    padding: 0 10px, white-space: nowrap
+    Active chip: background #1B2B6B, color white
+    Inactive: background #F1F5F9, color #64748B
+
+  ITEM GRID (padding: 10px, 
+  display grid, grid-template-columns: 1fr 1fr 1fr,
+  gap: 8px, background: #F8FAFF):
+    9 item cards visible (3×3 grid)
+    overflow: hidden
+
+    Each item card:
+      background: white
+      border-radius: 12px
+      border: 1px solid #F1F5F9
+      overflow: hidden
+      transition: transform 0.15s ease
+
+    Card structure:
+      IMAGE AREA (height: 72px, 
+      background: #F8FAFF,
+      display flex, align-items center,
+      justify-content center):
+        Use a food/product emoji (40px font-size)
+        Centered in a colored circle:
+          width: 52px, height: 52px,
+          border-radius: 50%,
+          margin: auto
+        Each item has its own circle color 
+        (see industry data below)
+
+      CARD BODY (padding: 6px 8px 8px):
+        Item name: 10px, weight 600, 
+        color: #0F172A, 1 line, truncated
+        Price: 11px, weight 700, 
+        color: #3B5BDB
+
+        QUANTITY ROW (display flex, 
+        justify-content space-between,
+        align-items center, margin-top: 4px):
+
+          MINUS BUTTON (LEFT SIDE):
+            width: 20px, height: 20px,
+            border-radius: 50%,
+            background: #3B5BDB,
+            color: white, font-size: 14px,
+            font-weight: 700, line-height: 20px,
+            text-align: center,
+            cursor: pointer
+            Content: "−"
+
+          Quantity count (center):
+            font-size: 11px, weight: 600,
+            color: #0F172A
+            Content: "0" by default
+
+          PLUS BUTTON (RIGHT SIDE):
+            Same style as minus button
+            Content: "+"
+
+  BOTTOM BILLING BAR (height: 72px,
+  background: white,
+  border-top: 1px solid #F1F5F9,
+  padding: 8px 10px,
+  display flex, flex-direction: column, gap: 6px):
+
+    ROW 1 (payment chips, flex, gap 6px):
+      [💵 Cash] — filled #1B2B6B, white,
+        flex:1, height: 26px, border-radius: 13px,
+        font-size: 10px, font-weight: 600
+      [📱 UPI] — outlined, border #3B5BDB,
+        color #3B5BDB, same dimensions
+      [🏦 Bank] — outlined, border #E2E8F0,
+        color #64748B, same dimensions
+
+    ROW 2 (action buttons, flex, gap 6px):
+      [🍳 KOT] — background: #059669,
+        color white, flex:1, height: 26px,
+        border-radius: 13px, font-size: 10px,
+        font-weight: 600
+      [🖨️ Bill] — background: #1B2B6B,
+        color white, flex:1, height: 26px,
+        border-radius: 13px, font-size: 10px,
+        font-weight: 600
+
+# INDUSTRY MENU DATA
+
+## FOOD BUSINESS (default active)
+
+Category chips: [⭐ Best] [🍽️ Tiffins] [🥗 Lunch]
+
+9 items (3×3 grid):
+
+  1. Masala Dosa
+     Emoji: 🥞  Circle: #FFF3E0 (warm orange)
+     Price: ₹80
+
+  2. Idli Sambar
+     Emoji: 🍚  Circle: #F0FDF4 (soft green)
+     Price: ₹50
+
+  3. Medu Vada
+     Emoji: 🍩  Circle: #FEF3C7 (warm yellow)
+     Price: ₹40
+
+  4. Filter Coffee
+     Emoji: ☕  Circle: #FDF2F8 (soft pink)
+     Price: ₹30
+
+  5. Chicken Biryani
+     Emoji: 🍗  Circle: #FFF7ED (deep orange)
+     Price: ₹180
+
+  6. Veg Thali
+     Emoji: 🍱  Circle: #ECFDF5 (mint)
+     Price: ₹120
+
+  7. Butter Naan
+     Emoji: 🫓  Circle: #FFFBEB (cream)
+     Price: ₹40
+
+  8. Paneer Curry
+     Emoji: 🍛  Circle: #FFF0F0 (blush)
+     Price: ₹130
+
+  9. Fresh Juice
+     Emoji: 🧃  Circle: #EFF6FF (sky)
+     Price: ₹60
+
+## FASHION
+
+Category chips: [👗 All] [👕 Tops] [👖 Bottoms]
+
+9 items:
+  1. Kurti  🥻  #FDF2F8   ₹599
+  2. Saree  👘  #FFF0F0   ₹1,299
+  3. Jeans  👖  #EFF6FF   ₹899
+  4. T-Shirt 👕  #F0FDF4  ₹349
+  5. Lehenga 💃  #FDF4FF  ₹2,499
+  6. Shirt   👔  #ECFDF5  ₹499
+  7. Dupatta 🧣  #FFFBEB  ₹249
+  8. Blazer  🧥  #F8FAFF  ₹1,799
+  9. Sandals 👡  #FFF7ED  ₹399
+
+## KIRANA / RETAIL
+
+Category chips: [⭐ Top] [🌾 Grains] [🧴 Daily]
+
+9 items:
+  1. Atta 5kg    🌾  #FFFBEB  ₹220
+  2. Rice 1kg    🍚  #F0FDF4  ₹65
+  3. Dal 500g    🫘  #FFF7ED  ₹85
+  4. Milk 1L     🥛  #EFF6FF  ₹28
+  5. Sugar 1kg   🍬  #FDF2F8  ₹45
+  6. Oil 1L      🫙  #FEF3C7  ₹140
+  7. Soap        🧼  #ECFDF5  ₹35
+  8. Biscuits    🍪  #FFF0F0  ₹30
+  9. Tea 250g    🍵  #FDF4FF  ₹95
+
+## SERVICES (Salon)
+
+Category chips: [✂️ Hair] [💅 Skin] [🧖 Spa]
+
+9 items:
+  1. Haircut      ✂️  #FDF2F8  ₹150
+  2. Beard Trim   🪒  #EFF6FF  ₹80
+  3. Facial       💆  #FFF0F0  ₹500
+  4. Hair Colour  🎨  #FDF4FF  ₹800
+  5. Waxing       💅  #FFFBEB  ₹300
+  6. Head Massage 🧖  #F0FDF4  ₹200
+  7. Manicure     💅  #FFF7ED  ₹250
+  8. Pedicure     🦶  #FEF3C7  ₹300
+  9. Hair Spa     🌿  #ECFDF5  ₹600
+
+## WHOLESALE
+
+Category chips: [📦 All] [🌾 Grains] [🧴 FMCG]
+
+9 items:
+  1. Rice 50kg bag   🌾  #FFFBEB  ₹2,200
+  2. Wheat 50kg      🌾  #FFF7ED  ₹1,800
+  3. Sugar 50kg      🍬  #FDF2F8  ₹2,100
+  4. Dal 25kg        🫘  #F0FDF4  ₹3,500
+  5. Oil 15L tin     🫙  #FEF3C7  ₹1,650
+  6. Salt 25kg       🧂  #EFF6FF  ₹380
+  7. Soap (carton)   🧼  #ECFDF5  ₹1,200
+  8. Biscuits (case) 🍪  #FFF0F0  ₹840
+  9. Tea 5kg         🍵  #FDF4FF  ₹1,750
+
+# ANIMATED TAP SIMULATION
+
+On the Food panel (default), animate a 
+simulated tapping sequence on 3 cards 
+(Masala Dosa, Idli Sambar, Filter Coffee):
+
+  Sequence (repeating loop, JS setInterval):
+    t=0s:  Tap ring appears on card 1 (Dosa)
+           Card 1 qty changes from 0 → 1
+    t=1.5s: Tap ring appears on card 2 (Idli)
+            Card 2 qty changes from 0 → 1
+    t=3s:  Tap ring appears on card 4 (Coffee)
+           Card 4 qty changes from 0 → 1
+    t=4.5s: Bill button pulses
+            Receipt card appears with:
+              Masala Dosa  1  ₹80
+              Idli Sambar  1  ₹50
+              Filter Coffee 1 ₹30
+              TOTAL        ₹160
+    t=6s:  Reset all quantities to 0
+           Receipt card fades out
+           Loop restarts
+
+  Tap ring CSS (same as before, 
+  color: var(--brand-blue)):
+    @keyframes tapRing expands 0→40px, 
+    opacity 1→0, duration: 0.6s
+
+# STAT UPDATE
+
+Update the main hero stat from 
+"1,00,000+" to 
+"1 Crore+" (data-count value stays for animation)
+Label: "businesses — designed for"
+(Makes it aspirational not a current user claim)
+
+Build these changes into index.html only.
+Confirm floating phone, tab switcher, 
+animated tap sequence, and receipt card 
+all work without console errors.
