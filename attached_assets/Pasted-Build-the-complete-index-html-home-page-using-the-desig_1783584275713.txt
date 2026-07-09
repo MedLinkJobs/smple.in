@@ -1,0 +1,573 @@
+Build the complete index.html home page using the 
+design system from Prompt 1.
+Stripe/Linear aesthetic. Dark hero. Light content 
+below. Medium animation level.
+Headlines + one stat per section. Minimal text.
+
+# SECTION 1 — HERO
+
+Full viewport (min-height: 100vh)
+Background: var(--grad-hero)
+Position: relative, overflow: hidden
+Add class .noise-overlay for subtle texture.
+
+BACKGROUND DECORATION (absolutely positioned, 
+behind all content, pointer-events: none):
+
+  Glow orb 1 (blue):
+    width/height: 600px
+    top: -100px, left: -100px
+    class: glow-orb glow-blue
+
+  Glow orb 2 (sky):
+    width/height: 400px
+    bottom: 100px, right: 200px
+    class: glow-orb glow-sky
+
+  Grid lines overlay (CSS only):
+    position absolute, inset 0
+    background-image: 
+      linear-gradient(rgba(255,255,255,0.03) 1px,
+        transparent 1px),
+      linear-gradient(90deg,
+        rgba(255,255,255,0.03) 1px, transparent 1px)
+    background-size: 72px 72px
+
+HERO INNER LAYOUT:
+  Flex row, align-items: center
+  min-height: 100vh
+  padding-top: 72px (nav offset)
+  gap: 80px
+
+LEFT SIDE (flex: 1, max-width 600px):
+
+  .badge-notap with pulsing glow animation:
+    "👆 Zero Typing. Just Tap."
+    Add CSS animation: 
+      @keyframes badgePulse
+      box-shadow oscillates from
+      0 0 0 0 rgba(75,108,247,0) to
+      0 0 0 8px rgba(75,108,247,0)
+      2s infinite
+
+  H1 .headline-hero (margin-top: 20px):
+    Line 1: "Bill Faster."
+    Line 2 (class .text-gradient): "Type Never."
+
+  Hindi (class .hindi, 
+  color: var(--text-on-dark-secondary),
+  font-size: 22px, margin-top: 12px):
+    "हर दुकान के लिए — बिना टाइपिंग के।"
+
+  Single stat (margin-top: 32px):
+    Flex row, gap: 48px, 3 items:
+
+    Item 1:
+      Number: <span data-count="3" 
+               data-suffix=" sec">3 sec</span>
+      class .stat-number .text-gradient
+      Label: "per bill" 
+      (--text-on-dark-muted, 13px)
+
+    Divider: 1px vertical, 40px height,
+    var(--glass-border)
+
+    Item 2:
+      Number: "0"
+      class .stat-number, color: #4DABF7
+      Label: "keys typed"
+      (--text-on-dark-muted, 13px)
+
+    Divider
+
+    Item 3:
+      Number: <span data-count="100000" 
+               data-suffix="+">1,00,000+</span>
+      class .stat-number .text-gradient
+      Label: "businesses"
+      (--text-on-dark-muted, 13px)
+
+  BUTTONS row (margin-top: 40px, gap: 16px):
+    [Download on Play Store] .btn-primary
+      SVG Play Store icon (simple triangle
+      in rectangle, white, 18px) inline
+      → https://play.google.com/store
+
+    [Watch Demo] .btn-glass
+      ti-player-play icon
+      → #how-it-works
+
+RIGHT SIDE (position: relative):
+
+  CSS ANIMATED PHONE MOCKUP:
+    class .phone-wrap (floating animation)
+
+    Phone frame (.phone-frame):
+      Inside .phone-screen, build a 
+      pixel-perfect mini billing UI:
+
+      PHONE TOP BAR (height 48px, 
+      background #1A237E, white text):
+        Left: "Fast Billing" 14px bold
+        Right: two dots (printer status)
+
+      CATEGORY STRIP (height 36px, white bg,
+      overflow hidden, flex row, gap 6px,
+      padding 0 8px):
+        3 chips, height 24px, border-radius 12px,
+        font-size 10px:
+        [⭐ Best] — filled navy bg, white text
+        [🍽️ Tiffins] — light gray bg
+        [🥗 Lunch] — light gray bg
+
+      ITEM GRID (flex-wrap, padding 8px, gap 6px):
+        6 item cards (2 per row × 3 rows):
+        Each card: 
+          width: calc(33% - 4px)
+          background: white
+          border: 1px solid #eee
+          border-radius: 8px
+          padding: 6px
+          text-align: center
+
+        Card contents (use colored emoji circles):
+          Card 1: 🍚 "Idli" "₹50"
+          Card 2: 🥞 "Dosa" "₹100"
+          Card 3: ☕ "Tea" "₹20"
+          Card 4: 🍗 "Chicken" "₹280/kg"
+          Card 5: 🥚 "Eggs" "₹7/egg"
+          Card 6: 🍱 "Thali" "₹120"
+
+        ANIMATED TAP EFFECT on Card 1 (Idli):
+          CSS animation: .tap-ring
+          A circle expands from center of 
+          card 1 and fades out, 2s interval
+          @keyframes tapRing:
+            0%:  width 0, height 0, opacity 1,
+                 border 2px solid #3B5BDB
+            100%: width 40px, height 40px,
+                  opacity 0,
+                  border 2px solid #3B5BDB
+          This simulates a finger tap
+          continuously on the first card
+
+        Card 1 also shows a qty badge:
+          "×2" pill, top-right corner,
+          background: #3B5BDB, white text, 
+          10px, border-radius 9999px
+
+      BOTTOM BAR (position absolute, bottom 0,
+      width 100%, background white, 
+      border-top 1px solid #eee,
+      padding 8px, display flex, 
+      flex-direction column, gap 6px):
+        Row 1 (flex, gap 6px):
+          [UPI] filled navy chip flex:1 h-28px
+          [Cash] outlined chip flex:1 h-28px
+
+        Row 2 (flex, gap 6px):
+          [🍳 KOT] green bg flex:1 h-28px 
+                    font 10px
+          [🖨️ Bill] navy bg flex:1 h-28px 
+                    font 10px
+
+    FLOATING RECEIPT CARD 
+    (absolute, right: -60px, top: 80px,
+    animation: receiptFloat 3s ease-in-out 
+    infinite 1s):
+      @keyframes receiptFloat:
+        0%,100%: transform translateY(0)
+        50%: transform translateY(-10px)
+
+      width: 140px
+      background: white
+      border-radius: 12px
+      padding: 12px
+      box-shadow: 0 8px 32px rgba(0,0,0,0.2)
+
+      Content (font-size 9px, color #333):
+        "SMPLE BILLING" bold centered 10px
+        thin divider
+        "Idli × 2 ₹100" left-right
+        "Dosa × 1 ₹100" left-right
+        thin divider
+        "TOTAL ₹200" bold
+        Green chip centered: "✓ Printed"
+
+    FLOATING STAT PILL
+    (absolute, left: -40px, bottom: 120px,
+    animation: receiptFloat 3s ease-in-out 
+    infinite 0.5s):
+      background: rgba(75,108,247,0.15)
+      border: 1px solid rgba(75,108,247,0.35)
+      border-radius: 9999px
+      padding: 8px 16px
+      color: white
+      font-size: 12px
+      font-weight: 600
+      white-space: nowrap
+      Content: "⚡ Billed in 2.4 sec"
+
+# SECTION 2 — TRUST BAR
+
+Background: #F8FAFF
+Border: top + bottom 1px solid var(--light-border)
+Padding: 28px 0
+
+Single centered row, flex, gap: 64px,
+justify-content: center, flex-wrap: wrap
+
+5 items, each: flex row, gap 10px, align center
+  Icon: Unsplash image, 40px × 40px circle,
+        object-fit: cover, border-radius 50%
+        Use these Unsplash photo IDs:
+        Restaurant: photo-1414235077428-338989a2e8c0
+        Fashion: photo-1441986300917-64674bd600d8
+        Kirana: photo-1578916171728-46686eac8d58
+        Salon: photo-1560066984-138dadb4c035
+        Wholesale: photo-1586528116311-ad8dd3c8310d
+        Format: 
+        https://images.unsplash.com/photo-ID?
+        w=80&h=80&fit=crop&auto=format
+
+  Text: industry name
+    font-size: 14px
+    font-weight: 500
+    color: var(--text-secondary)
+
+# SECTION 3 — ZERO TYPING STATEMENT
+
+Background: var(--brand-dark)
+Overflow: hidden, position: relative
+
+Glow orb (blue, 500px, centered, opacity 0.3)
+
+CENTERED CONTENT, text-align: center:
+
+  .eyebrow: "THE SMPLE DIFFERENCE"
+
+  .headline-section (color: white, 
+  font-size clamp(40px,6vw,72px),
+  letter-spacing: -2px):
+    Line 1: "Your competitors"
+    Line 2: "are still"
+    Line 3 (.text-gradient): "typing."
+
+  Single line below (--text-on-dark-secondary,
+  font-size: 20px, margin-top: 16px):
+    "Your cashier just taps."
+
+  LARGE STAT (margin-top: 64px):
+    "83%" .stat-number .text-gradient
+    font-size: 96px
+    "faster than keyboard billing"
+    (--text-on-dark-secondary, 18px)
+
+  TWO-COLUMN COMPARISON 
+  (margin-top: 64px, gap: 24px,
+  max-width: 800px, margin-inline: auto):
+
+    LEFT .glass-card:
+      Header: "❌ Old way" 
+        (color: #F87171, 14px, weight 600)
+      List (no bullets, gap: 12px,
+      color: --text-on-dark-secondary, 14px):
+        Type item name manually
+        Remember every price
+        2 minutes per transaction
+        Weeks of staff training
+
+    RIGHT .glass-card:
+      Header: "✅ Smple Billing"
+        (color: #4ADE80, 14px, weight 600)
+      List (same style, color: white):
+        Tap an image card
+        Prices set once, auto-calculated
+        Under 3 seconds
+        Zero training needed
+
+# SECTION 4 — HOW IT WORKS
+
+id="how-it-works"
+Background: white
+
+.eyebrow-dark: "HOW IT WORKS"
+
+.headline-section:
+  "3 taps. 1 printed bill."
+
+3 STEPS (flex row desktop, column mobile,
+gap: 0, connecting line between):
+
+  Each step: flex-1, text-align: center,
+  position: relative
+
+  Connecting line (desktop only):
+    ::after pseudo on steps 1 and 2
+    width: 100%, height: 1px
+    background: linear-gradient(90deg,
+      var(--brand-blue), var(--brand-sky))
+    position: absolute, top: 40px, left: 50%
+
+  STEP ICON:
+    80px × 80px circle
+    background: var(--grad-brand)
+    box-shadow: var(--shadow-glow)
+    margin: 0 auto 20px
+    display: flex, align-items: center,
+    justify-content: center
+    font-size: 32px (emoji)
+
+  STEP TITLE (18px, weight 700, 
+  var(--text-primary)):
+    Step 1: "Tap the item"
+    Step 2: "Adjust quantity"
+    Step 3: "Print in 3 sec"
+
+  STEP STAT (24px, weight 700, 
+  var(--text-accent), margin-top: 8px):
+    Step 1: "1 tap"
+    Step 2: "+ or −"
+    Step 3: "< 3 sec"
+
+# SECTION 5 — FEATURES
+
+Background: var(--light-surface)
+.eyebrow-dark: "FEATURES"
+.headline-section: "Built for the counter,
+                    not the office."
+
+6-card grid (3 col desktop, 2 tablet, 1 mobile)
+gap: 20px
+
+Each .light-card:
+  Icon: 48px circle, gradient bg, 
+        tabler icon centered, 20px white
+  Title: 18px, weight 700, 
+         var(--text-primary), margin-top: 16px
+  Stat: 28px, weight 700, 
+        var(--text-accent), margin-top: 8px
+  No body text — just icon + title + one stat
+
+  Card 1 — Zero Typing (first, special border):
+    border: 2px solid var(--brand-blue)
+    box-shadow: 0 0 0 4px rgba(59,91,219,0.08)
+    Icon circle: var(--grad-brand)
+    Icon: ti-hand-click (or 👆 emoji)
+    Title: "Zero Typing"
+    Stat: "0 keys per bill"
+    .badge-notap-light below stat
+
+  Card 2 — Speed:
+    Icon: ⚡ in orange circle (#F97316)
+    Title: "Blazing Fast"
+    Stat: "< 3 seconds"
+
+  Card 3 — KOT:
+    Icon: 🍳 in green circle (#10B981)
+    Title: "Kitchen Tickets"
+    Stat: "Instant KOT"
+
+  Card 4 — Offline:
+    Icon: ti-wifi-off in purple circle (#8B5CF6)
+    Title: "Always On"
+    Stat: "100% offline"
+
+  Card 5 — Weight Billing:
+    Icon: ⚖️ in teal circle (#0D9488)
+    Title: "Weight Billing"
+    Stat: "kg or ₹ entry"
+
+  Card 6 — Reports:
+    Icon: ti-chart-bar in navy circle
+    Title: "Daily Reports"
+    Stat: "1-tap summary"
+
+# SECTION 6 — INDUSTRIES
+
+Background: white
+.eyebrow-dark: "INDUSTRIES"
+.headline-section: "Every shop. Every size."
+Hindi (.hindi, var(--text-accent), 18px):
+  "हर व्यापार के लिए।"
+
+5-card horizontal grid 
+(scroll on mobile, 5-col desktop)
+gap: 16px
+
+Each card:
+  overflow: hidden, border-radius: var(--radius-lg)
+  position: relative, height: 320px
+  cursor: pointer
+
+  BACKGROUND IMAGE (Unsplash, full cover):
+    position: absolute, inset: 0
+    object-fit: cover, width: 100%, height: 100%
+    transition: transform 0.5s ease
+  card:hover img: transform scale(1.06)
+
+  OVERLAY gradient:
+    position: absolute, inset: 0
+    background: linear-gradient(to top,
+      rgba(10,15,30,0.90) 0%,
+      rgba(10,15,30,0.30) 50%,
+      transparent 100%)
+
+  CONTENT (position: absolute, bottom: 0,
+  padding: 24px, width: 100%):
+    Emoji (32px): 🍽️ 👗 🛒 ✂️ 📦
+    Name (16px, weight 700, white, 
+    margin-top: 8px)
+    Stat (13px, var(--brand-sky), 
+    margin-top: 4px)
+    Arrow link (→, white, opacity 0.7,
+    hover opacity 1, transition 0.2s)
+
+  Images (Unsplash):
+    Food: photo-1414235077428-338989a2e8c0
+    Fashion: photo-1441986300917-64674bd600d8
+    Retail: photo-1578916171728-46686eac8d58
+    Services: photo-1560066984-138dadb4c035
+    Wholesale: photo-1586528116311-ad8dd3c8310d
+    Format: https://images.unsplash.com/
+    photo-{ID}?w=600&h=700&fit=crop&auto=format
+
+  Industry data:
+    Food: "🍽️ Food Business" | "200+ bills/day"
+      → food-business.html
+    Fashion: "👗 Fashion" | "GST ready"
+      → fashion.html
+    Retail: "🛒 Kirana & Retail" | "10,000+ items"
+      → retail.html
+    Services: "✂️ Services" | "60-sec billing"
+      → services.html
+    Wholesale: "📦 Wholesale" | "GST invoices"
+      → wholesale.html
+
+# SECTION 7 — METRICS
+
+Background: var(--brand-dark)
+Overflow: hidden, position: relative
+
+Glow orbs (blue top-left, sky bottom-right)
+
+CONTENT centered:
+  .eyebrow: "BY THE NUMBERS"
+  .headline-section (white): 
+    "India is billing smarter."
+
+4 STATS (flex row, gap: 64px,
+justify-content: center, flex-wrap: wrap,
+margin-top: 64px):
+
+  Each stat item: text-align center
+
+  Stat 1:
+    "1,00,000+"
+    data-count="100000" data-suffix="+"
+    .stat-number .text-gradient
+    Label: "businesses"
+    (--text-on-dark-secondary, 14px)
+
+  Stat 2:
+    "0"
+    .stat-number, color: #4DABF7
+    Label: "keys per bill"
+    (--text-on-dark-secondary, 14px)
+
+  Stat 3:
+    "3"
+    data-count="3" data-suffix=" sec"
+    .stat-number .text-gradient
+    Label: "average bill time"
+
+  Stat 4:
+    "4.8★"
+    .stat-number, color: #FCD34D
+    Label: "app rating"
+
+  Vertical dividers (1px, 60px height,
+  var(--glass-border)) between each stat
+
+3 TESTIMONIAL CARDS below stats
+(margin-top: 64px, 3-col desktop, 
+1-col mobile, gap: 20px):
+
+Each .glass-card:
+  Quote mark " (48px, var(--brand-sky), 
+  line-height 1, margin-bottom: 12px)
+  Quote text (14px, --text-on-dark-secondary,
+  line-height: 1.7, font-style: italic)
+  Author (12px, --text-on-dark-muted,
+  margin-top: 16px, font-weight: 600)
+
+  Card 1:
+    "Billing jo pehle 10 minute leta tha, 
+    ab 30 second mein hota hai."
+    — Ravi Kumar, Restaurant Owner, Hyderabad
+
+  Card 2:
+    "Staff ko training nahi dena pada. 
+    Photo dekhi, tap kiya, bill print."
+    — Priya Sharma, Salon Owner, Chennai
+
+  Card 3:
+    "Queue clear hoti hai itni jaldi — 
+    customers khush, hum khush."
+    — Suresh Patel, Kirana Owner, Surat
+
+# SECTION 8 — FINAL CTA
+
+Background: position relative, overflow hidden
+Background: var(--grad-cta)
+Add noise overlay
+Padding: 120px 0
+
+Centered content:
+
+  .eyebrow (white, 60% opacity):
+    "GET STARTED TODAY"
+
+  .headline-hero (white, 
+  font-size clamp(44px,6vw,72px)):
+    "No keyboard."
+  Second line: "No training."
+  Third line .text-gradient: "Just tap."
+
+  Hindi (.hindi, white, 70% opacity, 
+  22px, margin-top: 16px):
+    "आज ही शुरू करें — मुफ्त में।"
+
+  BUTTONS (margin-top: 40px, gap: 16px,
+  justify-content: center, flex-wrap: wrap):
+    [Download on Play Store]
+      .btn (white bg, --brand-dark text)
+      Play Store SVG icon
+      → https://play.google.com/store
+
+    [WhatsApp Us]
+      .btn (background: #25D366, white text)
+      WhatsApp icon (W in circle, 18px)
+      → https://wa.me/918790085011
+
+  Trust line (margin-top: 24px,
+  white, 70% opacity, 14px):
+    "14-day free trial · No credit card 
+     · Works offline"
+
+Build complete index.html now.
+All .reveal classes added to every section.
+All data-count attributes wired for counters.
+animations.js called at bottom of body.
+No placeholder text anywhere —
+every stat, every label, every quote exactly 
+as written above.
+Hard-refresh test after build to confirm:
+  ✓ Hero phone mockup floats
+  ✓ Receipt and stat pill float independently
+  ✓ Tap ring animates on Idli card
+  ✓ Nav turns frosted on scroll
+  ✓ Sections fade up on scroll
+  ✓ Counters count up when in view
+  ✓ Industry images load from Unsplash
+  ✓ Zero console errors
