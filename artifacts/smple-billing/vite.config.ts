@@ -1,35 +1,31 @@
 import { defineConfig } from "vite";
 import path from "path";
 
-const rawPort = process.env.PORT;
+// Replit provides these.
+// Vercel doesn't.
+// Use sensible defaults when they are missing.
 
-if (!rawPort) {
-  throw new Error("PORT environment variable is required but was not provided.");
-}
+const port = Number(process.env.PORT ?? 5173);
 
-const port = Number(rawPort);
-
-if (Number.isNaN(port) || port <= 0) {
-  throw new Error(`Invalid PORT value: "${rawPort}"`);
-}
-
-const basePath = process.env.BASE_PATH;
-
-if (!basePath) {
-  throw new Error("BASE_PATH environment variable is required but was not provided.");
-}
+const basePath = process.env.BASE_PATH ?? "/";
 
 export default defineConfig({
   base: basePath,
+
   root: path.resolve(import.meta.dirname),
+
   build: {
     outDir: path.resolve(import.meta.dirname, "dist/public"),
     emptyOutDir: true,
+
     rollupOptions: {
       input: {
         main: path.resolve(import.meta.dirname, "index.html"),
         pricing: path.resolve(import.meta.dirname, "pricing.html"),
-        "food-business": path.resolve(import.meta.dirname, "food-business.html"),
+        "food-business": path.resolve(
+          import.meta.dirname,
+          "food-business.html",
+        ),
         fashion: path.resolve(import.meta.dirname, "fashion.html"),
         retail: path.resolve(import.meta.dirname, "retail.html"),
         services: path.resolve(import.meta.dirname, "services.html"),
@@ -39,12 +35,14 @@ export default defineConfig({
       },
     },
   },
+
   server: {
     port,
     strictPort: true,
     host: "0.0.0.0",
     allowedHosts: true,
   },
+
   preview: {
     port,
     host: "0.0.0.0",
