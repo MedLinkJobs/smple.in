@@ -1,0 +1,39 @@
+I'm deploying the artifacts/smple-billing website to Vercel using Vite. 
+The Vercel build log shows this warning for every HTML page:
+
+<script src="./animations.js"> in "/index.html" can't be bundled without type="module" attribute
+
+Because of this, animations.js is NOT being included in the production build 
+(confirmed: visiting the deployed site directly for /animations.js returns a 404). 
+This is causing text, buttons, and other content on the site to stay invisible, 
+since animations.js is responsible for revealing them.
+
+Please do the following:
+
+1. List the full file structure of artifacts/smple-billing, especially showing 
+   where animations.js currently lives, and show me the exact <script> tag lines 
+   in index.html and any other HTML file that reference it.
+
+2. Fix this properly so animations.js is correctly included in the Vite production 
+   build (dist/public) and works when deployed. You can either:
+   a) Move animations.js into a folder called "public" inside artifacts/smple-billing, 
+      so Vite copies it automatically as a static file, OR
+   b) Add type="module" to the script tag if animations.js is written to support 
+      that (only do this if it won't break the animation logic).
+   Pick whichever approach is correct for how animations.js is actually written — 
+   check if it uses "export", "import", or relies on being a plain global script 
+   before deciding.
+
+3. Do NOT change vite.config.ts's outDir or any other build settings — those are 
+   already correct and working (files are already landing in dist/public).
+
+4. After fixing, show me exactly what changed (which files were moved/edited) so 
+   I can verify.
+
+5. Make sure the fix applies to ALL the html pages (index.html, pricing.html, 
+   about.html, contact.html, food-business.html, fashion.html, retail.html, 
+   services.html, wholesale.html), not just index.html, since they all reference 
+   animations.js the same way.
+
+Please commit these changes to the main branch on GitHub once done, since Vercel 
+auto-deploys from main.
