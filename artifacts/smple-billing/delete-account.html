@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delete Your Account — Smple Billing</title>
+  <meta name="description" content="Request deletion of your Smple Billing account and all associated data." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .page-hero {
+      background: var(--grad-hero);
+      padding: 140px 0 72px;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+    .policy-body {
+      background: var(--light-surface);
+      padding: 72px 0 96px;
+    }
+    .policy-card {
+      background: #fff;
+      border: 1px solid var(--light-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 56px 64px;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .policy-card h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 40px 0 12px;
+      padding-top: 8px;
+      border-top: 1px solid var(--light-border);
+    }
+    .policy-card h2:first-of-type {
+      border-top: none;
+      margin-top: 0;
+    }
+    .policy-card p {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.75;
+      margin: 0 0 14px;
+    }
+    .policy-card ul {
+      margin: 8px 0 16px 0;
+      padding-left: 0;
+      list-style: none;
+    }
+    .policy-card ul li {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      padding: 6px 0 6px 24px;
+      position: relative;
+    }
+    .policy-card ul li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 14px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--brand-blue);
+      opacity: 0.7;
+    }
+    .policy-note {
+      font-size: 14px;
+      color: var(--text-secondary);
+      font-style: italic;
+      border-left: 3px solid var(--brand-blue);
+      padding: 10px 16px;
+      background: rgba(77,171,247,0.06);
+      border-radius: 0 6px 6px 0;
+      margin: 16px 0;
+    }
+    .policy-contact-box {
+      background: var(--brand-dark);
+      border-radius: var(--radius-lg);
+      padding: 28px 32px;
+      margin-top: 40px;
+    }
+    .policy-contact-box p {
+      color: var(--text-on-dark-secondary);
+      margin-bottom: 8px;
+    }
+    .policy-contact-box p:last-child {
+      margin-bottom: 0;
+    }
+    .policy-contact-box a {
+      color: #4DABF7;
+      text-decoration: none;
+    }
+    .policy-contact-box a:hover {
+      text-decoration: underline;
+    }
+    .email-block {
+      background: rgba(77,171,247,0.08);
+      border: 1px solid rgba(77,171,247,0.25);
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin: 20px 0;
+    }
+    .email-block p {
+      margin: 0 0 6px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+    .email-block p:last-child { margin: 0; }
+    .email-block strong { color: var(--text-primary); }
+    .email-block a { color: var(--brand-blue); text-decoration: none; }
+    .email-block a:hover { text-decoration: underline; }
+    .warning-box {
+      background: #fff8f0;
+      border: 1px solid #ffd8a8;
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin: 20px 0;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .warning-box .warn-icon {
+      font-size: 20px;
+      color: #e8590c;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .warning-box p {
+      margin: 0;
+      font-size: 14px;
+      color: #7c3300;
+      line-height: 1.6;
+    }
+    @media (max-width: 768px) {
+      .policy-card { padding: 32px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ==================== NAVBAR ==================== -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="./index.html" class="nav-logo">
+        <img src="./assets/logo.svg" alt="Smple Billing" height="40"
+          style="height:40px;width:auto;display:block;object-fit:contain;"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <span style="display:none;font-weight:700;font-size:20px;color:white;align-items:center;">smple<span style="color:#4DABF7;">billing</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="./index.html">Home</a>
+        <a href="./index.html#features">Features</a>
+        <a href="./pricing.html">Pricing</a>
+        <div class="nav-dropdown">
+          <button class="nav-dropdown-toggle">Industries <i class="ti ti-chevron-down" style="font-size:11px;"></i></button>
+          <div class="nav-dropdown-menu">
+            <a href="./food-business.html"><i class="ti ti-tools-kitchen-2"></i> Food Business</a>
+            <a href="./fashion.html"><i class="ti ti-hanger"></i> Fashion</a>
+            <a href="./retail.html"><i class="ti ti-shopping-cart"></i> Retail</a>
+            <a href="./services.html"><i class="ti ti-scissors"></i> Services</a>
+            <a href="./wholesale.html"><i class="ti ti-package"></i> Wholesale</a>
+          </div>
+        </div>
+        <a href="./about.html">About</a>
+        <a href="./contact.html">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <a href="./contact.html" class="btn btn-glass">Contact Sales</a>
+        <a href="https://play.google.com/store" target="_blank" rel="noopener" class="btn btn-primary">
+          <i class="ti ti-brand-google-play"></i> Download App
+        </a>
+      </div>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <i class="ti ti-menu-2"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ==================== MOBILE MENU ==================== -->
+<div class="mobile-menu" id="mobile-menu">
+  <div class="mobile-menu-links">
+    <a href="./index.html">Home</a>
+    <a href="./index.html#features">Features</a>
+    <a href="./pricing.html">Pricing</a>
+    <button class="mobile-submenu-toggle" id="mobile-industries-toggle">Industries <i class="ti ti-chevron-down"></i></button>
+    <div class="mobile-submenu" id="mobile-industries-submenu">
+      <a href="./food-business.html">🍽️&nbsp; Food Business</a>
+      <a href="./fashion.html">👗&nbsp; Fashion</a>
+      <a href="./retail.html">🛒&nbsp; Retail</a>
+      <a href="./services.html">✂️&nbsp; Services</a>
+      <a href="./wholesale.html">📦&nbsp; Wholesale</a>
+    </div>
+    <a href="./about.html">About</a>
+    <a href="./contact.html">Contact</a>
+  </div>
+  <div class="mobile-menu-actions">
+    <a href="./contact.html" class="btn btn-glass">Contact Sales</a>
+    <a href="https://play.google.com/store" target="_blank" rel="noopener" class="btn btn-primary">
+      <i class="ti ti-brand-google-play"></i> Download App
+    </a>
+  </div>
+</div>
+
+<main>
+
+<!-- Hero -->
+<section class="page-hero noise-overlay">
+  <div class="glow-orb glow-blue" style="width:500px;height:500px;top:-100px;right:-100px;opacity:0.3;position:absolute;"></div>
+  <div class="container" style="position:relative;z-index:1;">
+    <span class="eyebrow">ACCOUNT MANAGEMENT</span>
+    <h1 class="headline-hero" style="font-size:clamp(32px,5vw,60px);">
+      Delete Your <span class="text-gradient">Account</span>
+    </h1>
+    <p class="body-dark" style="margin:16px auto 0;text-align:center;max-width:520px;">
+      You have full control over your data. Request account deletion at any time — no questions asked.
+    </p>
+  </div>
+</section>
+
+<!-- Content -->
+<section class="policy-body">
+  <div class="container">
+    <div class="policy-card">
+
+      <!-- Intro -->
+      <h2>Delete Your Account and Data</h2>
+      <p>Users of Smple Billing can request the deletion of their account and all associated data at any time. We respect your right to data privacy and will process all deletion requests promptly and securely.</p>
+
+      <div class="warning-box">
+        <i class="ti ti-alert-triangle warn-icon"></i>
+        <p><strong>This action is permanent and cannot be undone.</strong> Once your account is deleted, your business data, customer records, and transaction history cannot be recovered. Please ensure you have exported or saved any records you need before submitting your request.</p>
+      </div>
+
+      <!-- How to Request -->
+      <h2>How to Request Account Deletion</h2>
+      <p>To request deletion of your account and data, send an email to our support team with the following details:</p>
+
+      <div class="email-block">
+        <p><strong>Email:</strong> <a href="mailto:support@smple.in">support@smple.in</a></p>
+        <p><strong>Subject line:</strong> Account Deletion Request</p>
+        <p><strong>Include in the email:</strong></p>
+        <p>— Your registered business name</p>
+        <p>— The username, phone number, or email address used to sign up</p>
+      </div>
+
+      <p>Our support team will verify your identity before processing the request to ensure the security of your account.</p>
+
+      <!-- What Gets Deleted -->
+      <h2>What Gets Deleted</h2>
+      <p>Upon confirmation, the following data associated with your account will be permanently deleted:</p>
+      <ul>
+        <li>Business profile information (shop name, address, GSTIN, UPI ID, logo)</li>
+        <li>Customer records (names, phone numbers, credit balances)</li>
+        <li>Invoice and transaction history (bills, items, payment records)</li>
+        <li>Login credentials (username, hashed password, authentication tokens)</li>
+        <li>Device identifiers linked to your account</li>
+        <li>Any inventory categories and item data you entered</li>
+      </ul>
+
+      <!-- Processing Time -->
+      <h2>Processing Time</h2>
+      <p>Deletion requests will be acknowledged within <strong>1–2 business days</strong> and fully processed within <strong>7 business days</strong> of verification. You will receive a confirmation email once the deletion is complete.</p>
+
+      <!-- Retention Note -->
+      <h2>Data Retention Notice</h2>
+      <p>In certain circumstances, some transaction or billing records may be retained for a limited period after account deletion if required by applicable legal, tax, or accounting compliance obligations. Any such retained data will be:</p>
+      <ul>
+        <li>Kept strictly isolated and not used for any other purpose</li>
+        <li>Retained only for the minimum period required by law</li>
+        <li>Permanently and securely deleted once the retention period expires</li>
+      </ul>
+      <p class="policy-note">If you have questions about what data may be subject to legal retention in your specific case, please contact us at <a href="mailto:support@smple.in" style="color:var(--brand-blue);">support@smple.in</a> before submitting your deletion request.</p>
+
+      <!-- Contact -->
+      <h2>Contact Us</h2>
+      <p>If you have any questions about the account deletion process or need assistance, please reach out:</p>
+
+      <div class="policy-contact-box">
+        <p><i class="ti ti-mail" style="color:#4DABF7;margin-right:8px;"></i><strong style="color:#fff;">Email:</strong> <a href="mailto:support@smple.in">support@smple.in</a></p>
+        <p><i class="ti ti-brand-whatsapp" style="color:#4DABF7;margin-right:8px;"></i><strong style="color:#fff;">WhatsApp:</strong> <a href="https://wa.me/918790085011" target="_blank" rel="noopener">+91 87900 85011</a></p>
+        <p><i class="ti ti-map-pin" style="color:#4DABF7;margin-right:8px;"></i><strong style="color:#fff;">Address:</strong> South Western Portion, 1st Floor, Bhavyas Akhila Exotica, Sy No 132 of MCH Block No 2, Hyder Nagar Village, Tirumalagiri, KPHB Colony, Hyderabad, Telangana – 500085</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="./index.html" class="nav-logo">
+          <img src="./assets/logo.svg" alt="Smple Billing" height="36"
+            style="height:36px;width:auto;display:block;object-fit:contain;"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+          <span style="display:none;font-weight:700;font-size:18px;color:white;align-items:center;">smple<span style="color:#4DABF7;">billing</span></span>
+        </a>
+        <p class="footer-tagline">Digital billing for every Indian business.</p>
+        <span class="footer-hindi hindi">हर दुकान के लिए डिजिटल बिलिंग।</span>
+        <div class="footer-social">
+          <a href="#" class="social-btn" aria-label="Instagram"><i class="ti ti-brand-instagram"></i></a>
+          <a href="#" class="social-btn" aria-label="LinkedIn"><i class="ti ti-brand-linkedin"></i></a>
+          <a href="#" class="social-btn" aria-label="YouTube"><i class="ti ti-brand-youtube"></i></a>
+        </div>
+      </div>
+      <div>
+        <span class="footer-heading">Product</span>
+        <div class="footer-links">
+          <a href="./index.html#features" class="footer-link">Features</a>
+          <a href="./pricing.html" class="footer-link">Pricing</a>
+          <a href="https://play.google.com/store" target="_blank" rel="noopener" class="footer-link">Download App</a>
+        </div>
+      </div>
+      <div>
+        <span class="footer-heading">Industries</span>
+        <div class="footer-links">
+          <a href="./food-business.html" class="footer-link">Food Business</a>
+          <a href="./fashion.html" class="footer-link">Fashion</a>
+          <a href="./retail.html" class="footer-link">Retail</a>
+          <a href="./services.html" class="footer-link">Services</a>
+          <a href="./wholesale.html" class="footer-link">Wholesale</a>
+        </div>
+      </div>
+      <div>
+        <span class="footer-heading">Support</span>
+        <div class="footer-links">
+          <a href="./about.html" class="footer-link">About Us</a>
+          <a href="./contact.html" class="footer-link">Contact Us</a>
+          <a href="./privacy.html" class="footer-link">Privacy Policy</a>
+          <a href="./delete-account.html" class="footer-link">Delete Account</a>
+          <a href="tel:+918790085011" class="footer-link"><i class="ti ti-phone"></i> +91 87900 85011</a>
+          <a href="mailto:support@smple.in" class="footer-link"><i class="ti ti-mail"></i> support@smple.in</a>
+          <a href="https://wa.me/918790085011" target="_blank" rel="noopener" class="footer-link footer-link-whatsapp"><i class="ti ti-brand-whatsapp"></i> WhatsApp</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Smple Billing. All rights reserved.</p>
+      <p>Made with ❤️ in India 🇮🇳</p>
+    </div>
+  </div>
+</footer>
+
+<script src="./animations.js"></script>
+</body>
+</html>

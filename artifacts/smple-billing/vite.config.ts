@@ -33,6 +33,7 @@ export default defineConfig({
         about: path.resolve(import.meta.dirname, "about.html"),
         contact: path.resolve(import.meta.dirname, "contact.html"),
         privacy: path.resolve(import.meta.dirname, "privacy.html"),
+        "delete-account": path.resolve(import.meta.dirname, "delete-account.html"),
       },
     },
   },
