@@ -32,6 +32,7 @@ export default defineConfig({
         wholesale: path.resolve(import.meta.dirname, "wholesale.html"),
         about: path.resolve(import.meta.dirname, "about.html"),
         contact: path.resolve(import.meta.dirname, "contact.html"),
+        privacy: path.resolve(import.meta.dirname, "privacy.html"),
       },
     },
   },
