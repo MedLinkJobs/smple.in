@@ -1,5 +1,23 @@
 {
   "outputDirectory": "dist/public",
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/owner-portal/assets/:path*",
+      "destination": "https://smple-owner-portal.vercel.app/owner-portal/assets/:path*"
+    },
+    {
+      "source": "/owner-portal/:path*",
+      "destination": "https://smple-owner-portal.vercel.app/owner-portal/:path*"
+    },
+    {
+      "source": "/admin/assets/:path*",
+      "destination": "https://fastbilling-admin.vercel.app/admin/assets/:path*"
+    },
+    {
+      "source": "/admin/:path*",
+      "destination": "https://fastbilling-admin.vercel.app/admin/:path*"
+    }
+  ]
 }
